@@ -55,7 +55,7 @@ class Test_Udp_TransPortation_Datagram {
 
         if (!flag) {
             var data = Array<Byte>(65507, repeat: 20)
-            var data000 = Array<Byte>(65508, repeat: 20)
+            var data000 = Array<Byte>(65528, repeat: 20)
             var buf = Array<Byte>(105535, repeat: 0)
 
             udpsocket.send(data)
@@ -70,7 +70,7 @@ class Test_Udp_TransPortation_Datagram {
                 udpsocket.send(data000)
             } catch (e: SocketException) {
                 sum += 1
-                @Expect(e.message, "Cannot send datagram larger than 65507 bytes.")
+                @Expect(e.message, "Cannot send datagram larger than 65527 bytes in a single send.")
             }
             @Expect(sum, 1)
         }
