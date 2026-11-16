@@ -1,10 +1,9 @@
-// Copyright (c) Huawei Technologies Co., Ltd. 2025. All rights reserved.
+// Copyright (c) Huawei Technologies Co., Ltd. 2026. All rights reserved.
 // This source file is part of the Cangjie project, licensed under Apache-2.0
 // with Runtime Library Exception.
 //
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
-// Regression for https://gitcode.com/Cangjie/cangjie_compiler/issues/1278
 // `-O2` and `-O0` produce different results for the nested float comparisons
 // `x < 1.0` / `x > 0.0` (in either nesting order). In the backend, the
 // CJSimpleRangeAnalysis pass (enabled only via `--cangjie-pipeline` at -O2)
@@ -14,8 +13,8 @@
 // only apply the integer model when the compared value is proven to be
 // integer-valued.
 
-// EXEC: %compiler %cmp_opt %n.cj -O2 -o %n.%suffix
-// EXEC: %run %run_opt %n.%suffix | compare %f
+// EXEC: %compiler %cmp_opt %f -o %output
+// RUN-EXEC-PIPE: %run %run_opt %output 2>&1 | compare %f
 // ASSERT: scan-begin 33792.000000
 // ASSERT: scan-next 33792.000000
 // ASSERT: scan-next 1213.848285
