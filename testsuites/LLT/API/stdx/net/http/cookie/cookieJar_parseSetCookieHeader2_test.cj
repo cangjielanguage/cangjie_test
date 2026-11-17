@@ -99,7 +99,10 @@ class TestCookieJarParseSetCookieHeader2 {
 
         @Expect(resultCookies[0].others.isEmpty(), true)
         @Expect(resultCookies[1].toSetCookieString(), "a=b; Expires=Sun, 23 Apr 2023 04:12:34 UTC")
-        @Expect(resultCookies[2].toSetCookieString(), "a=b")
+        // the date "S, 23 Apr 2023 04:12:34 UTC" is parsed by the lenient
+        // algorithm of RFC 6265 5.1.1: the one-letter token "S" matches no
+        // production and is skipped, the remaining tokens form a valid date
+        @Expect(resultCookies[2].toSetCookieString(), "a=b; Expires=Sun, 23 Apr 2023 04:12:34 UTC")
         @Expect(resultCookies[3].toSetCookieString(), "a=b; Expires=Fri, 12 Jan 1601 12:12:12 UTC")
         @Expect(resultCookies[4].toSetCookieString(), "a=b")
         @Expect(resultCookies[5].toSetCookieString(), "a=b")
