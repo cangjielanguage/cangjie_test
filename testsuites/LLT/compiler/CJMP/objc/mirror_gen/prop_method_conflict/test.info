@@ -12,21 +12,21 @@
 /* SCAN-IN
 @ObjC
 public open foreign class A {
-    @ForeignName["foo:"] public open func foo_(x: Int32): Unit
-    public open mut prop foo: Int32
+    @ForeignName["foo:"] public open func foo(x: Int32): Unit
+    @ForeignName["foo"] public open mut prop fooProp: Int32
     @ForeignName["bar:"] public open func bar(x: Int32): Unit
     public open mut prop baz: Int32
 }
 
 @ObjC
 public open foreign class M <: A {
-    public open func foo_(x: Int32): Unit
+    public open func foo(x: Int32): Unit
     @ForeignName["bar"] public open mut prop bar_: Int32
     @ForeignName["baz:"] public open func baz_(x: Int32): Unit
     @ForeignName["baz:"] public static func bazStatic_(x: Int32): Unit
     public open func bazStatic(): Unit
-    @ForeignName["qux:"] public open func qux__(x: Int32): Unit
-    public open mut prop qux: Int32
-    public open func qux_(): Unit
+    @ForeignName["qux:"] public open func qux(x: Int32): Unit
+    @ForeignName["qux"] public open mut prop quxProp_: Int32
+    public open func quxProp(): Unit
 }
 */
