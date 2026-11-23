@@ -16,5 +16,9 @@ main() {
     if (v != 2) {
         return 1
     }
+    let value = identity(1)
+    if (value + 1 != 2) {
+        return 2
+    }
     return 0
 }
