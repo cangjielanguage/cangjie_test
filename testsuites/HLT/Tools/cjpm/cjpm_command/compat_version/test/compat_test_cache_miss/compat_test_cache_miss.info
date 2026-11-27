@@ -1,0 +1,16 @@
+// Copyright (c) Huawei Technologies Co., Ltd. 2026. All rights reserved.
+// This source file is part of the Cangjie project, licensed under Apache-2.0
+// with Runtime Library Exception.
+//
+// See https://cangjie-lang.cn/pages/LICENSE for license information.
+
+// Intent: 验证兼容目标变化后 cjpm test 测试缓存失效并重编
+
+// LEVEL: 0
+
+// DEPENDENCE: ../%n
+// (native_compilation)EXEC: cd %n && %cjpm test %cjpm_opt --no-run -i --compat-version 1.3
+// (native_compilation)EXEC: cd %n && %cjpm test %cjpm_opt --no-run -i -V 2>&1 | compare %f
+// (native_compilation)ASSERT: scan Compiling
+// (native_compilation)ASSERT: scan cjc
+// (native_compilation)ASSERT: scan cjpm test success

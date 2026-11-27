@@ -1,0 +1,17 @@
+// Copyright (c) Huawei Technologies Co., Ltd. 2026. All rights reserved.
+// This source file is part of the Cangjie project, licensed under Apache-2.0
+// with Runtime Library Exception.
+//
+// See https://cangjie-lang.cn/pages/LICENSE for license information.
+
+// Intent: 验证 override-compile-option 是额外一次传参，由 cjc 判定
+
+// LEVEL: 0
+
+// override-compile-option is an additional occurrence; cjc decides validity.
+// DEPENDENCE: ../%n
+// EXEC: cd %n && %cjpm build --compat-version 1.3 -V 2>&1 | compare %f
+// ASSERT: scan --compat-version=1.3
+// ASSERT: scan --compat-version 1.2
+// ASSERT: scan invalid compat version, supported compatible versions: [1.3]
+// ASSERT: scan cjpm build failed

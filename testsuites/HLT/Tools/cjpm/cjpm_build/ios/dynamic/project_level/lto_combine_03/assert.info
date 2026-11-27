@@ -1,0 +1,12 @@
+// Copyright (c) Huawei Technologies Co., Ltd. 2026. All rights reserved.
+// This source file is part of the Cangjie project, licensed under Apache-2.0
+// with Runtime Library Exception.
+//
+// See https://cangjie-lang.cn/pages/LICENSE for license information.
+
+// ASSERT: regex Compiling package `b`: [\s\S]*.*target[\s\S]*release[/|\\]aoo[/|\\]aoo.bc .*
+// (target_ios_simulator)ASSERT: regex-not Compiling package `b`: [\s\S]*--link-option=-force_load [\s\S]*aoo.bc
+// ASSERT: regex-not Compiling package `b`: [\s\S]*.*target[\s\S]*release[/|\\]doo[/|\\]doo.bc .*
+// ASSERT: regex Compiling package `b`: [\s\S]*libb.(dylib|so)
+// ASSERT: regex-not Compiling package `b`: [\s\S]*--lto-staticlib-format[ =]native
+// ASSERT: scan cjpm build success

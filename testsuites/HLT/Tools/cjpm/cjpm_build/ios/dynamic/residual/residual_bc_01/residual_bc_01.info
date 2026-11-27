@@ -1,0 +1,16 @@
+// Copyright (c) Huawei Technologies Co., Ltd. 2026. All rights reserved.
+// This source file is part of the Cangjie project, licensed under Apache-2.0
+// with Runtime Library Exception.
+//
+// See https://cangjie-lang.cn/pages/LICENSE for license information.
+// LEVEL: 0
+// DEPENDENCE: ../%n
+// INTENT: 验证残留 .bc/.a 存在或删除时 dynamic 构建不误用残留 bitcode；combined=b=dynamic；output-type=executable；lto=full
+// CONFIG: lto=full; output-type=executable; combined=b=dynamic
+// (target_ios_simulator)EXEC: cd %n/dep/inner_dep && %cjpm build %cjpm_opt
+// (target_ios_simulator)EXEC: cd %n/dep && %cjpm build %cjpm_opt
+// (target_ios_simulator)EXEC: cd %n/dep1 && %cjpm build %cjpm_opt
+// (target_ios_simulator)EXEC: cd %n && %cp cjpm_static.toml cjpm.toml && %cjpm build %cjpm_opt
+// (target_ios_simulator)EXEC: cd %n && %cp cjpm_dynamic.toml cjpm.toml && %cjpm build %cjpm_opt -V 2>&1 | compare dynamic.info
+// (target_ios_simulator)EXEC: cd %n && find target/%target_triple/release/b -type f \( -name '*.bc' -o -name '*.a' \) -delete
+// (target_ios_simulator)EXEC: cd %n && %cjpm build %cjpm_opt -V 2>&1 | compare dynamic.info

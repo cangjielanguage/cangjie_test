@@ -1,0 +1,18 @@
+// Copyright (c) Huawei Technologies Co., Ltd. 2026. All rights reserved.
+// This source file is part of the Cangjie project, licensed under Apache-2.0
+// with Runtime Library Exception.
+//
+// See https://cangjie-lang.cn/pages/LICENSE for license information.
+
+// Intent: 验证 run --skip-build 不重建、不调用 cjc
+
+// LEVEL: 0
+
+// run --skip-build must not rebuild or invoke cjc.
+// DEPENDENCE: ../%n
+// (native_compilation)EXEC: cd %n && %cjpm build --compat-version 1.3
+// (native_compilation)EXEC: cd %n && %cjpm run --skip-build 2>&1 | compare %f
+// (native_compilation)ASSERT: scan hello world
+// (native_compilation)ASSERT: scan cjpm run finished
+// (native_compilation)ASSERT: scan-not cjc
+// (native_compilation)ASSERT: scan-not Compiling package

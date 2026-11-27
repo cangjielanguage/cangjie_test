@@ -1,0 +1,26 @@
+// Copyright (c) Huawei Technologies Co., Ltd. 2026. All rights reserved.
+// This source file is part of the Cangjie project, licensed under Apache-2.0
+// with Runtime Library Exception.
+//
+// See https://cangjie-lang.cn/pages/LICENSE for license information.
+
+// LEVEL: 0
+// DEPENDENCE: ../%n
+// INTENT: 验证 iOS LTO 可见性（keep-pkg-visibility）场景的符号保留与裁剪；combined=b=dynamic；visibility=[b]；output-type=dynamic；lto=thin
+// CONFIG: lto=thin; keep-pkg-visibility=[b]; output-type=dynamic; combined=b=dynamic
+// (target_ios_simulator)EXEC: cd %n/dep/inner_dep && %cjpm build %cjpm_opt
+// (target_ios_simulator)EXEC: cd %n/dep && %cjpm build %cjpm_opt
+// (target_ios_simulator)EXEC: cd %n/dep1 && %cjpm build %cjpm_opt
+// (target_ios_simulator)EXEC: cd %n && %cjpm build %cjpm_opt -V 2>&1 | compare %f
+// ASSERT: regex Compiling package `b`: [\s\S]*libb.(dylib|so)
+// (target_ios_simulator)ASSERT: regex-not Compiling package `b`: [\s\S]*--link-option=--whole-archive
+// ASSERT: regex-not Compiling package `b`: [\s\S]*--lto-staticlib-format[ =]native
+// ASSERT: scan cjpm build success
+// ASSERT: scan --lto-keep-pkg-visibility b
+// (target_ios_simulator)EXEC: cd %n && cd dep/%release_dir/dep && (nm libdep.aoo.dylib 2>/dev/null || nm libdep.aoo.so) | grep -E "T.*(testaoo)"
+// (target_ios_simulator)EXEC: cd %n && cd dep/%release_dir/dep && (nm libdep.coo.dylib 2>/dev/null || nm libdep.coo.so) | grep -E "D.*(coo)"
+// (target_ios_simulator)EXEC: cd %n && cd dep/%release_dir/dep && (nm libdep.dylib 2>/dev/null || nm libdep.so) | grep -E "T.*(testdepmain)"
+// (target_ios_simulator)EXEC: cd %n && cd dep/inner_dep/%release_dir/inner_dep && nm libinner_dep.a | grep -E "T.*(testinner_dep)"
+
+// (target_ios_simulator)EXEC: cd %n && cd %release_dir/b && (nm libb.dylib 2>/dev/null || nm libb.so) | grep -E "T.*(testmain)"
+// (target_ios_simulator)EXEC-1: cd %n && cd %release_dir/b && nm libb.aoo.dylib | grep -E "D.*(ppa)"
