@@ -22,31 +22,31 @@ public class Test_ArrayList_Init_Capacity {
 
     @Bench
     func BenchmarkArrayListInitCapacity_N16(): Unit {
-        blackBox(ArrayList<Int64>())
+        blackBox(ArrayList<Int32>(16))
     }
 
     @Bench
     func BenchmarkArrayListInitCapacity_N128(): Unit {
-        blackBox(ArrayList<Int64>(128))
+        blackBox(ArrayList<Int32>(128))
     }
 
     @Bench
     func BenchmarkArrayListInitCapacity_N1024(): Unit {
-        blackBox(ArrayList<Int64>(1024))
+        blackBox(ArrayList<Int32>(1024))
     }
 
     @Bench
     func BenchmarkArrayListInitCapacity_N8192(): Unit {
-        blackBox(ArrayList<Int64>(8192))
+        blackBox(ArrayList<Int32>(8192))
     }
 
     @Bench
     func BenchmarkArrayListInitCapacity_N65536(): Unit {
-        blackBox(ArrayList<Int64>(65536))
+        blackBox(ArrayList<Int32>(65536))
     }
 
     @Bench
     func BenchmarkArrayListInitCapacity_N1048576(): Unit {
-        blackBox(ArrayList<Int64>(1048576))
+        blackBox(ArrayList<Int32>(1048576))
     }
 }

@@ -9,6 +9,7 @@
 package array;
 
 import org.openjdk.jmh.annotations.*;
+import org.openjdk.jmh.infra.BenchmarkParams;
 import org.openjdk.jmh.runner.Runner;
 import org.openjdk.jmh.runner.RunnerException;
 import org.openjdk.jmh.runner.options.Options;
@@ -39,28 +40,29 @@ public class BenchmarkArraySortD1 {
     static int[] arr1048576 = new int[num1048576];
     static int[] arr8388608 = new int[num8388608];
 
+    static void fillRandom(int[] arr) {
+        for (int i = 0; i < arr.length; i++) {
+            arr[i] = (int) (Math.random() * 2147483647);
+        }
+    }
+
     @Setup(Level.Invocation)
-    public void setup() {
-        for (int i = 0; i < arr32.length; i++) {
-            arr32[i] = (int) (Math.random() * 2147483647);
-        }
-        for (int i = 0; i < arr256.length; i++) {
-            arr256[i] = (int) (Math.random() * 2147483647);
-        }
-        for (int i = 0; i < arr2048.length; i++) {
-            arr2048[i] = (int) (Math.random() * 2147483647);
-        }
-        for (int i = 0; i < arr16384.length; i++) {
-            arr16384[i] = (int) (Math.random() * 2147483647);
-        }
-        for (int i = 0; i < arr131072.length; i++) {
-            arr131072[i] = (int) (Math.random() * 2147483647);
-        }
-        for (int i = 0; i < arr1048576.length; i++) {
-            arr1048576[i] = (int) (Math.random() * 2147483647);
-        }
-        for (int i = 0; i < arr8388608.length; i++) {
-            arr8388608[i] = (int) (Math.random() * 2147483647);
+    public void setup(BenchmarkParams params) {
+        String benchmark = params.getBenchmark();
+        if (benchmark.endsWith("_N32")) {
+            fillRandom(arr32);
+        } else if (benchmark.endsWith("_N256")) {
+            fillRandom(arr256);
+        } else if (benchmark.endsWith("_N2048")) {
+            fillRandom(arr2048);
+        } else if (benchmark.endsWith("_N16384")) {
+            fillRandom(arr16384);
+        } else if (benchmark.endsWith("_N131072")) {
+            fillRandom(arr131072);
+        } else if (benchmark.endsWith("_N1048576")) {
+            fillRandom(arr1048576);
+        } else if (benchmark.endsWith("_N8388608")) {
+            fillRandom(arr8388608);
         }
     }
 

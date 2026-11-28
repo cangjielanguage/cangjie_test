@@ -46,7 +46,7 @@ public class BenchmarkArrayInitializationD2 {
     public long[][] BenchmarkArrayInitDataD2_N32() {
         long[][] arr = new long[num32][num32];
         for (long[] singleArray : arr) {
-            Arrays.fill(singleArray, 0);
+            Arrays.setAll(singleArray, i -> i);
         }
         return arr;
     }
@@ -55,7 +55,7 @@ public class BenchmarkArrayInitializationD2 {
     public long[][] BenchmarkArrayInitDataD2_N256() {
         long[][] arr = new long[num256][num256];
         for (long[] singleArray : arr) {
-            Arrays.fill(singleArray, 0);
+            Arrays.setAll(singleArray, i -> i);
         }
         return arr;
     }
@@ -64,7 +64,7 @@ public class BenchmarkArrayInitializationD2 {
     public long[][] BenchmarkArrayInitDataD2_N2048() {
         long[][] arr = new long[num2048][num2048];
         for (long[] singleArray : arr) {
-            Arrays.fill(singleArray, 0);
+            Arrays.setAll(singleArray, i -> i);
         }
         return arr;
     }

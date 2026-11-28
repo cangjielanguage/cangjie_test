@@ -9,6 +9,7 @@
 // LEVEL: 3
 // EXEC: %compiler %cmp_opt %import-cangjie-stdx -O2 %overflow_wrapping --no-sub-pkg %cmp_utest_opt -Woff=all %f -o %output
 // RUN-EXEC: %export cjHeapSize=16gb && %export cjStackSize=64mb && %export JETVMPROP="-Xmx16G -Djet.cj.use.fibers -Djet.fiber.stack.size=64M" && %run_stdx %output %run_utest_opt %run_args --bench --no-color
+// TIMEOUT: 1800
 
 import stdx.encoding.json.stream.*
 import std.io.*
@@ -17,7 +18,6 @@ import std.collection.*
 import std.random.*
 import std.unittest.*
 
-let string_size = [4, 8, 16, 64, 256, 1024, 4 * 1024, 16 * 1024, 128 * 1024]
 let random = Random()
 
 func buildString(length: Int64): String {
@@ -50,7 +50,7 @@ func getWriter(): JsonWriter {
 @Measure[TimeNow(Nanos)]
 public class Test_Json_Write_String {
 
-    @Strategy[len in [4, 8, 16, 64, 256, 1024, 4096, 16384, 131072]]
+    @Strategy[len in [4, 8, 16, 64, 256, 1024, 4096, 16384, 131072, 1048576]]
     func writerData(len: Int64): BatchSizeOneInputProvider<(JsonWriter, String, Int64)> {
         BatchSizeOneInputProvider { => (getWriter(), buildString(len), 10) } // G10: 10 strings per invocation
     }

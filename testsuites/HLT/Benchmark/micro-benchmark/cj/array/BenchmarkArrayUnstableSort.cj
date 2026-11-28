@@ -24,24 +24,24 @@ public class Test_Array_Unstable_Sort {
 
     static let r = Random()
 
-    @Strategy[len in [32, 256, 2048, 16384, 131072/* , 1048576 */]]
-    func arrayStrategyD1(len: Int64): GenerateEachInputProvider<Array<Int64>>{
-        let arr = Array<Int64>(len, {i => r.nextInt64()})
+    @Strategy[len in [32, 256, 2048, 16384, 131072, 1048576, 8388608]]
+    func arrayStrategyD1(len: Int64): GenerateEachInputProvider<Array<Int32>>{
+        let arr = Array<Int32>(len, {i => r.nextInt32(Int32.Max)})
         GenerateEachInputProvider{ =>
             for (i in 0..arr.size) {
-                arr[i] = r.nextInt64()
+                arr[i] = r.nextInt32(Int32.Max)
             }
             arr
         }
     }
 
     @Strategy[len in [32, 256, 2048]]
-    func arrayStrategyD2(len: Int64): GenerateEachInputProvider<Array<Array<Int64>>> {
-        let arr = Array<Array<Int64>>(len, {i => Array<Int64>(len, {i => r.nextInt64()})})
+    func arrayStrategyD2(len: Int64): GenerateEachInputProvider<Array<Array<Int32>>> {
+        let arr = Array<Array<Int32>>(len, {i => Array<Int32>(len, {i => r.nextInt32(Int32.Max)})})
         GenerateEachInputProvider{ =>
             for (i in 0..arr.size) {
                 for (j in 0..arr.size) {
-                    arr[i][j] = r.nextInt64()
+                    arr[i][j] = r.nextInt32(Int32.Max)
                 }
             }
             arr
@@ -49,13 +49,13 @@ public class Test_Array_Unstable_Sort {
     }
 
     @Strategy[len in [32, 256]]
-    func arrayStrategyD3(len: Int64): GenerateEachInputProvider<Array<Array<Array<Int64>>>> {
-        let arr = Array<Array<Array<Int64>>>(len, {i => Array<Array<Int64>>(len, {i => Array<Int64>(len, {i => r.nextInt64()})})})
+    func arrayStrategyD3(len: Int64): GenerateEachInputProvider<Array<Array<Array<Int32>>>> {
+        let arr = Array<Array<Array<Int32>>>(len, {i => Array<Array<Int32>>(len, {i => Array<Int32>(len, {i => r.nextInt32(Int32.Max)})})})
         GenerateEachInputProvider{ =>
             for (i in 0..arr.size) {
                 for (j in 0..arr.size) {
                     for (k in 0..arr.size) {
-                        arr[i][j][k] = r.nextInt64()
+                        arr[i][j][k] = r.nextInt32(Int32.Max)
                     }
                 }
             }
@@ -64,19 +64,19 @@ public class Test_Array_Unstable_Sort {
     }
 
     @Bench[x in arrayStrategyD1]
-    func BenchmarkArrayUnstableSortD1_N(x: Array<Int64>): Unit {
+    func BenchmarkArrayUnstableSortD1_N(x: Array<Int32>): Unit {
         x.sort(stable: false)
     }
 
     @Bench[x in arrayStrategyD2]
-    func BenchmarkArrayUnstableSortD2_N(x: Array<Array<Int64>>): Unit {
+    func BenchmarkArrayUnstableSortD2_N(x: Array<Array<Int32>>): Unit {
         for (i in 0..x.size) {
             x[i].sort(stable: false)
         } 
     }
 
     @Bench[x in arrayStrategyD3]
-    func BenchmarkArrayUnstableSortD3_N(x: Array<Array<Array<Int64>>>): Unit {
+    func BenchmarkArrayUnstableSortD3_N(x: Array<Array<Array<Int32>>>): Unit {
         for (i in 0..x.size) {
             for (j in 0..x.size) {
                 x[i][j].sort(stable: false)

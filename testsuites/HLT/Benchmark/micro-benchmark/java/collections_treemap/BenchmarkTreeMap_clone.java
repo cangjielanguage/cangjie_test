@@ -26,12 +26,21 @@ import java.util.concurrent.TimeUnit;
 @State(Scope.Benchmark)
 @Fork(1)
 public class BenchmarkTreeMap_clone {
+    // Match Cangjie TreeMap.clone(), which reinserts entries instead of Java's linear clone().
+    private static <K, V> TreeMap<K, V> cloneByInsertion(TreeMap<K, V> source) {
+        TreeMap<K, V> copy = new TreeMap<K, V>();
+        for (Map.Entry<K, V> entry : source.entrySet()) {
+            copy.put(entry.getKey(), entry.getValue());
+        }
+        return copy;
+    }
+
     private TreeMap<Long, Long> mapInt64_16;
     private TreeMap<Long, Long> mapInt64_256;
     private TreeMap<Long, Long> mapInt64_2048;
     private TreeMap<Long, Long> mapInt64_16384;
 
-    @Setup(Level.Invocation)
+    @Setup(Level.Trial)
     public void setup() {
         mapInt64_16 = new TreeMap<Long, Long>();
         for (long i = 0; i < 16; i++) {
@@ -56,46 +65,22 @@ public class BenchmarkTreeMap_clone {
 
     @Benchmark
     public void BenchmarkTreeMap_clone_Int64_N16(Blackhole blackhole) {
-        TreeMap<Long, Long> newTreeMap = new TreeMap<Long, Long>();
-        for (Map.Entry<Long, Long> entry : mapInt64_16.entrySet()) {
-            Long key = entry.getKey();
-            Long value = entry.getValue();
-            newTreeMap.put(key, value);
-        }
-        blackhole.consume(newTreeMap);
+        blackhole.consume(cloneByInsertion(mapInt64_16));
     }
 
     @Benchmark
     public void BenchmarkTreeMap_clone_Int64_N256(Blackhole blackhole) {
-        TreeMap<Long, Long> newTreeMap = new TreeMap<Long, Long>();
-        for (Map.Entry<Long, Long> entry : mapInt64_256.entrySet()) {
-            Long key = entry.getKey();
-            Long value = entry.getValue();
-            newTreeMap.put(key, value);
-        }
-        blackhole.consume(newTreeMap);
+        blackhole.consume(cloneByInsertion(mapInt64_256));
     }
 
     @Benchmark
     public void BenchmarkTreeMap_clone_Int64_N2048(Blackhole blackhole) {
-        TreeMap<Long, Long> newTreeMap = new TreeMap<Long, Long>();
-        for (Map.Entry<Long, Long> entry : mapInt64_2048.entrySet()) {
-            Long key = entry.getKey();
-            Long value = entry.getValue();
-            newTreeMap.put(key, value);
-        }
-        blackhole.consume(newTreeMap);
+        blackhole.consume(cloneByInsertion(mapInt64_2048));
     }
 
     @Benchmark
     public void BenchmarkTreeMap_clone_Int64_N16384(Blackhole blackhole) {
-        TreeMap<Long, Long> newTreeMap = new TreeMap<Long, Long>();
-        for (Map.Entry<Long, Long> entry : mapInt64_16384.entrySet()) {
-            Long key = entry.getKey();
-            Long value = entry.getValue();
-            newTreeMap.put(key, value);
-        }
-        blackhole.consume(newTreeMap);
+        blackhole.consume(cloneByInsertion(mapInt64_16384));
     }
 
     private TreeMap<String, Long> mapString_16;
@@ -103,7 +88,7 @@ public class BenchmarkTreeMap_clone {
     private TreeMap<String, Long> mapString_2048;
     private TreeMap<String, Long> mapString_16384;
 
-    @Setup(Level.Invocation)
+    @Setup(Level.Trial)
     public void setupStrings() {
         mapString_16 = new TreeMap<String, Long>();
         for (long i = 0; i < 16; i++) {
@@ -128,46 +113,22 @@ public class BenchmarkTreeMap_clone {
 
     @Benchmark
     public void BenchmarkTreeMap_clone_String_N16(Blackhole blackhole) {
-        TreeMap<String, Long> newTreeMap = new TreeMap<String, Long>();
-        for (Map.Entry<String, Long> entry : mapString_16.entrySet()) {
-            String key = entry.getKey();
-            Long value = entry.getValue();
-            newTreeMap.put(key, value);
-        }
-        blackhole.consume(newTreeMap);
+        blackhole.consume(cloneByInsertion(mapString_16));
     }
 
     @Benchmark
     public void BenchmarkTreeMap_clone_String_N256(Blackhole blackhole) {
-        TreeMap<String, Long> newTreeMap = new TreeMap<String, Long>();
-        for (Map.Entry<String, Long> entry : mapString_256.entrySet()) {
-            String key = entry.getKey();
-            Long value = entry.getValue();
-            newTreeMap.put(key, value);
-        }
-        blackhole.consume(newTreeMap);
+        blackhole.consume(cloneByInsertion(mapString_256));
     }
 
     @Benchmark
     public void BenchmarkTreeMap_clone_String_N2048(Blackhole blackhole) {
-        TreeMap<String, Long> newTreeMap = new TreeMap<String, Long>();
-        for (Map.Entry<String, Long> entry : mapString_2048.entrySet()) {
-            String key = entry.getKey();
-            Long value = entry.getValue();
-            newTreeMap.put(key, value);
-        }
-        blackhole.consume(newTreeMap);
+        blackhole.consume(cloneByInsertion(mapString_2048));
     }
 
     @Benchmark
     public void BenchmarkTreeMap_clone_String_N16384(Blackhole blackhole) {
-        TreeMap<String, Long> newTreeMap = new TreeMap<String, Long>();
-        for (Map.Entry<String, Long> entry : mapString_16384.entrySet()) {
-            String key = entry.getKey();
-            Long value = entry.getValue();
-            newTreeMap.put(key, value);
-        }
-        blackhole.consume(newTreeMap);
+        blackhole.consume(cloneByInsertion(mapString_16384));
     }
     
     public static void main(String[] args) throws RunnerException {

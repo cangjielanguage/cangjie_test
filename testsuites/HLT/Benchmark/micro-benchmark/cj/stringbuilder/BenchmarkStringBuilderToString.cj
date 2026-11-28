@@ -19,21 +19,33 @@ import std.runtime.*
 @Measure[TimeNow(Nanos)]
 @Configure[warmup: Duration.second]
 public class Test_StringBuilder_ToString {
-    @Bench
-    func BenchmarkStringBuilderToString_N32(): Unit {
-        var stringbuilder = StringBuilder(r'A', 32)
-        blackBox(stringbuilder.toString())
+    @Strategy
+    func builder32(): ImmutableInputProvider<StringBuilder> {
+        ImmutableInputProvider(StringBuilder(r'A', 32))
     }
 
-    @Bench
-    func BenchmarkStringBuilderToString_N1k(): Unit {
-        var stringbuilder = StringBuilder(r'A', 1024)
-        blackBox(stringbuilder.toString())
+    @Strategy
+    func builder1k(): ImmutableInputProvider<StringBuilder> {
+        ImmutableInputProvider(StringBuilder(r'A', 1024))
     }
 
-    @Bench
-    func BenchmarkStringBuilderToString_N1m(): Unit {
-        var stringbuilder = StringBuilder(r'A', 1024 * 1024)
-        blackBox(stringbuilder.toString())
+    @Strategy
+    func builder1m(): ImmutableInputProvider<StringBuilder> {
+        ImmutableInputProvider(StringBuilder(r'A', 1024 * 1024))
+    }
+
+    @Bench[data in builder32]
+    func BenchmarkStringBuilderToString_N32(data: StringBuilder): Unit {
+        blackBox(data.toString())
+    }
+
+    @Bench[data in builder1k]
+    func BenchmarkStringBuilderToString_N1k(data: StringBuilder): Unit {
+        blackBox(data.toString())
+    }
+
+    @Bench[data in builder1m]
+    func BenchmarkStringBuilderToString_N1m(data: StringBuilder): Unit {
+        blackBox(data.toString())
     }
 }

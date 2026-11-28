@@ -29,7 +29,7 @@ public class BenchmarkArrayInitializationD3 {
     public long[][][] fill_D3_Array(long[][][] arr) {
         for (long[][] Array_D2 : arr) {
             for (long[] Array_D3 : Array_D2) {
-                Arrays.fill(Array_D3, 0);
+                Arrays.setAll(Array_D3, i -> i);
             }
         }
         return arr;

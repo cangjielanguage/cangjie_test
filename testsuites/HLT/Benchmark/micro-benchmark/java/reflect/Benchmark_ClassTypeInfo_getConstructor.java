@@ -30,7 +30,7 @@ public class Benchmark_ClassTypeInfo_getConstructor {
     Class<?> clazz_04;
     Class<?> clazz_05;
 
-    @Setup(Level.Invocation)
+    @Setup(Level.Trial)
     public void setup() throws ClassNotFoundException {
         clazz_01 = Class.forName("reflect" + "." + "class_01");
         clazz_02 = Class.forName("reflect" + "." + "class_02");
