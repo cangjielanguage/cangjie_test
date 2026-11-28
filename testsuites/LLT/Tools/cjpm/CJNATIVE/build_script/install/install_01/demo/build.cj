@@ -5,6 +5,7 @@
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
 internal import std.process.*
+internal import std.fs.exists
 
 func stagePreBuild(): Int64 {
     println("PRE-BUILD")
@@ -22,6 +23,9 @@ func stagePreInstall(): Int64 {
 }
 
 func stagePostInstall(): Int64 {
+    if (!exists("../testRoot/bin/demo") && !exists("../testRoot/bin/demo.exe")) {
+        return 1
+    }
     println("POST-INSTALL")
     0
 }
