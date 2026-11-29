@@ -9,7 +9,7 @@
 // LEVEL: 0
 // EXEC: %compiler %import-stdx-unittest-concurrent %cmp_opt --experimental --cj-pct %f -o %output %cmp_utest_opt %enableO2
 // RUN-EXEC-PIPE: %set_stdx_path %run %run_opt %output %run_args %run_utest_opt --no-color | compare %f
-// ASSERT: scan PASSED: 2
+// ASSERT: scan PASSED: 3
 
 import std.convert.Parsable
 import std.sync.*
@@ -221,5 +221,91 @@ class DporSleepSnapshotTests {
             let diverged = dporSleepStatField(d.stats, "diverged")
             @Assert(diverged == 0)
         }
+    }
+
+    /// The characterization replay (the snapshot pass over a recorded
+    /// window) must update the state with an event BEFORE injecting the
+    /// expressions anchored at it: dporSsInject's contract (they enter the
+    /// state right after their head's update), the order pushChild's own
+    /// replay has. Injected first, the head's own update reaches the fresh
+    /// expressions, and in this RMW-retry shape the fresh-block gate then
+    /// never fires: `sleepBlocked` stays 0 and the duplicate classes are
+    /// re-visited (the two-actor form of the shape needs 896 schedules to
+    /// exhaustion instead of 750, Linux x64). The counts follow the
+    /// recorded root window (the CAS retries are timing-dependent), so the
+    /// pin is the property, not the number: within the budget the snapshot
+    /// pass blocks at a fresh position at least once.
+    @TestCase
+    func test_dpor_sleep_char_fresh_block_fires(): Unit {
+        println("Testing that the sleep-set characterization's fresh-block gate fires in the CAS-retry shape...")
+
+        let result = scenario("dpor_sleep_char_fresh_block")
+            .mode(DPOR)
+            .iterations(3000)
+            .consistencyModel(NoValidation)
+            .withState { => DporSleepKeyState() }
+            .actorWithOps([
+                operation<Int64, DporSleepKeyState>("inc1") { s =>
+                    dporSleepCasInc(s.counter)
+                    0
+                },
+                operation<Int64, DporSleepKeyState>("tag") { s =>
+                    let _ = s.tag.fetchAdd(1)
+                    0
+                },
+                operation<Int64, DporSleepKeyState>("inc2") { s =>
+                    dporSleepCasInc(s.counter)
+                    0
+                },
+                operation<Int64, DporSleepKeyState>("inc3") { s =>
+                    dporSleepCasInc(s.counter)
+                    0
+                }
+            ])
+            .actorWithOps([
+                operation<Int64, DporSleepKeyState>("inc1") { s =>
+                    dporSleepCasInc(s.counter)
+                    0
+                },
+                operation<Int64, DporSleepKeyState>("tag") { s =>
+                    let _ = s.tag.fetchAdd(1)
+                    0
+                },
+                operation<Int64, DporSleepKeyState>("inc2") { s =>
+                    dporSleepCasInc(s.counter)
+                    0
+                },
+                operation<Int64, DporSleepKeyState>("inc3") { s =>
+                    dporSleepCasInc(s.counter)
+                    0
+                }
+            ])
+            .actorWithOps([
+                operation<Int64, DporSleepKeyState>("inc1") { s =>
+                    dporSleepCasInc(s.counter)
+                    0
+                },
+                operation<Int64, DporSleepKeyState>("tag") { s =>
+                    let _ = s.tag.fetchAdd(1)
+                    0
+                },
+                operation<Int64, DporSleepKeyState>("inc2") { s =>
+                    dporSleepCasInc(s.counter)
+                    0
+                },
+                operation<Int64, DporSleepKeyState>("inc3") { s =>
+                    dporSleepCasInc(s.counter)
+                    0
+                }
+            ])
+            .build()
+            .run()
+
+        @Assert(result.passed)
+        let r = result.dporReport.getOrThrow()
+        // Budget-limited, like the scenario-level case above: the figures
+        // the gate reads are per 3000 explored schedules.
+        @Assert(r.schedulesExplored == 3000)
+        @Assert(dporSleepStatField(r.stats, "sleepBlocked") >= 1)
     }
 }

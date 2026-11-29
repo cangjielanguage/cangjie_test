@@ -8,14 +8,15 @@
 
 // LEVEL: 0
 // DEPENDENCE: helpers
-// NOTE: verifies the drain guards against the Error family on both
-// iteration-dispatch paths. Parallel: a StackOverflowError raised on an
-// ITERATION thread (here the verify block of a parallel iteration; the
-// same bracket covers the reset/state factory, the verify, and the
-// consistency validator's recursive DFS) is not an Exception, so it
-// escapes every exception-level guard. The dispatch spawn's last-resort
-// bracket must convert it into a failed iteration result and still
-// enqueue it: without the Error clause the spawn would die before
+// NOTE: verifies the Error family is converted into failed iteration
+// results on both iteration-dispatch paths. Parallel: a
+// StackOverflowError raised on an ITERATION thread (here the verify
+// block of a parallel iteration) is not an Exception, so it escapes
+// every exception-level guard: the shared verify tail converts it in
+// place on the iteration thread, with the whole-iteration bracket —
+// which covers the reset/state factory and the actor phase — as the
+// last resort behind it. Whichever converts it, the result must still
+// be enqueued: without a conversion the spawn would die before
 // enqueueing and the result drain would block forever (the run hangs);
 // with it the run completes and reports the aborted iteration.
 // Sequential: runIteration's own bracket gets the same Error clause, so
@@ -23,7 +24,7 @@
 // failed result instead of unwinding run() itself. Iteration 0 (the
 // sequential calibration iteration) stays clean via an invocation
 // counter in both cases, so the failure lands in a later iteration —
-// the exact shape of each bracket. (An Error thrown by an operation
+// the exact shape of each conversion. (An Error thrown by an operation
 // body instead dies at the actor-thread level before any framework
 // catch — a loud per-thread failure the runtime reports itself.)
 // EXEC: %compiler %import-stdx-unittest-concurrent %cmp_opt -p helpers %compile_lib_opt --output p.%middle
@@ -46,10 +47,11 @@ func deep(n: Int64): Int64 {
 @Test
 class StressErrorEscapeTests {
     /// A runaway recursion in a parallel iteration's verify block raises
-    /// StackOverflowError — an Error, not an Exception. The drain
-    /// bracket must catch it, synthesize the failed iteration, and
-    /// enqueue it, so the run completes with an honest failure instead
-    /// of hanging the result queue.
+    /// StackOverflowError — an Error, not an Exception. The shared verify
+    /// tail converts it in place on the iteration thread (the
+    /// whole-iteration bracket stands behind it for the other phases),
+    /// and the result is enqueued, so the run completes with an honest
+    /// failure instead of hanging the result queue.
     @TestCase
     func test_stress_error_escape_drains(): Unit {
         println("Testing Stress drain on an escaping Error (StackOverflowError)...")
