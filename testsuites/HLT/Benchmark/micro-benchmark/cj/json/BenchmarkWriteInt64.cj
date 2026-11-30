@@ -15,31 +15,31 @@ import std.io.*
 import std.time.*
 import std.unittest.*
 
-let reps = 1000000
+let reps = 10
 
 func testWriteInt64(w: JsonWriter, n: Int64) {
-    w.startArray()
-    for (i in 0..n) {
-        w.writeValue<Int64>(i)
+    for (_ in 0..n) {
+        w.writeValue<Int64>(888) // same value as java counterpart
     }
-    w.endArray()
-    w.flush()
 }
 
 func getWriter(): JsonWriter {
     var out = ByteBuffer()
-    return JsonWriter(out)
+    var w = JsonWriter(out)
+    w.startArray() // array begin, matching java @Setup(Level.Invocation)
+    return w
 }
 
 @Test
 @Configure[minDuration: Duration.second * 3]
+@Configure[batchSize: 1]
 @Configure[warmup: Duration.second]
 @Measure[TimeNow(Nanos)]
 public class Test_Json_Write_Int64 {
 
     @Strategy
-    func writerData(): GenerateEachInputProvider<JsonWriter> {
-        GenerateEachInputProvider { => getWriter() }
+    func writerData(): BatchSizeOneInputProvider<JsonWriter> {
+        BatchSizeOneInputProvider { => getWriter() }
     }
 
     @Bench[data in writerData]

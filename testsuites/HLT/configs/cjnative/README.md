@@ -86,7 +86,7 @@ cjlint 工具
 
 ## `cangjieStdxPath`
 
-本 cfg 链接模式对应的 STDX 目录：`$CANGJIE_STDX_PATH/../../{dynamic|static|static-static-link-extern}/stdx`，由 traits 推导
+本 cfg 链接模式对应的 STDX 目录：`$CANGJIE_STDX_PATH/../../{dynamic|static|static-static-link-extern}/stdx`
 
 ## `cjcov`
 
