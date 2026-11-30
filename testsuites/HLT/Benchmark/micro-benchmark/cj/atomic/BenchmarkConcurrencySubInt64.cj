@@ -14,7 +14,7 @@ import std.sync.*
 import std.time.*
 import std.runtime.*
 
-var reps = 1000
+var reps = 10
 
 class WaitGroup {
     var m: Monitor = Monitor()
@@ -62,7 +62,7 @@ public class Test_ConcurrencySubInt64 {
         for (i in 0..reps) {
             let thread: Future<Unit> = spawn {
                 for (j in 0..10000) {
-                    blackBox(test.fetchAdd(-1))
+                    blackBox(test.fetchSub(1))
                 }
                 wg.done()
             }
