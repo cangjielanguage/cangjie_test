@@ -10,7 +10,7 @@
  * @TestCaseID: TC-C-11
  * @TestCaseName: stdx.contract — @contractAssert：单表达式违反抛出
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.2.6.1：断言在标注位置求值，false 时抛 ContractCheckAssertException
+ * @Design Description: 验证：断言在标注位置求值，false 时抛 ContractCheckAssertException
  * @Priority: P0
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 函数体内标注 @contractAssert(y > 0)

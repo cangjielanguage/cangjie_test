@@ -10,7 +10,7 @@
  * @TestCaseID: TC-B-19
  * @TestCaseName: stdx.contract — 函数契约：契约表达式引用全局变量
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.2.1：requires 位置可见名称包括全局变量
+ * @Design Description: 验证：requires 位置可见名称包括全局变量
  * @Priority: P0
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 声明全局变量 LIMIT=10 与契约 requires LIMIT > 0

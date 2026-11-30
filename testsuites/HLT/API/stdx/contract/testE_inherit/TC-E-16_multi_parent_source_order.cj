@@ -10,7 +10,7 @@
  * @TestCaseID: TC-E-16
  * @TestCaseName: stdx.contract — 多父类型顺序：T1 契约先于 T2，当前类新声明最后
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.4.3：多个 inherits from 按源码顺序检查，当前类新声明的契约最后
+ * @Design Description: 验证：多个 inherits from 按源码顺序检查，当前类新声明的契约最后
  * @Priority: P1
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 互不相关接口 T1I/T2I 各声明具名不变式；MP 按源码顺序 inherits from T1I、T2I 并声明自身 [ID]

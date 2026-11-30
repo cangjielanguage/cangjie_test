@@ -10,7 +10,7 @@
  * @TestCaseID: TC-D-12
  * @TestCaseName: stdx.contract — 辅助变量引用物：构造 @ghost 块调用成员函数（编译报错）
  * @TestCaseType: 负面测试
- * @Design Description: 验证 §3.3.1：构造函数 @ghost 块不得调用类中的成员函数
+ * @Design Description: 验证：构造函数 @ghost 块不得调用类中的成员函数
  * @Priority: P2
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译
  * @Brief: 1. 构造函数 @ghost 块内调用 this.calc() 并编译

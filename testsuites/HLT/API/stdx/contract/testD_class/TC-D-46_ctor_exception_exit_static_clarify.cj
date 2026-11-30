@@ -10,12 +10,12 @@
  * @TestCaseID: TC-D-46
  * @TestCaseName: stdx.contract — 不变式检查点矩阵：构造函数 — 构造内置 cap=-1 后抛 UserExc（异常出口是否检查 static 不变式规格未定义）
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.3.2：非 open 类构造出口检查不变式（先静后实）；open 类构造不检查
+ * @Design Description: 验证：非 open 类构造出口检查不变式（先静后实）；open 类构造不检查
  * @Priority: P0
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 构造内置 cap=-1 后抛 UserExc（异常出口是否检查 static 不变式规格未定义）
  * @Expect: 规格澄清项：预期值经与设计澄清后固化（见测试方案 8.5 节注）
- * @Note: 规格澄清项：§3.3.2 仅定义构造函数出口检查不变式，未区分正常/异常出口。本用例记录实际行为（构造以异常终止），澄清后固化异常类型断言
+ * @Note: 规格澄清项：仅定义构造函数出口检查不变式，未区分正常/异常出口。本用例记录实际行为（构造以异常终止），澄清后固化异常类型断言
  */
 
 // LEVEL: 1

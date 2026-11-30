@@ -10,7 +10,7 @@
  * @TestCaseID: TC-G-02
  * @TestCaseName: stdx.contract — API 文档：protected 成员契约与 on_protected 不变式应出现在文档中
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.1.9：protected 成员函数的契约、on_protected 不变式应体现在 API 文档中
+ * @Design Description: 验证：protected 成员函数的契约、on_protected 不变式应体现在 API 文档中
  * @Priority: P2
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 类声明 on_protected 不变式与 protected 成员契约

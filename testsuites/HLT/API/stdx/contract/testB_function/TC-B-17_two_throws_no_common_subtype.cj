@@ -10,7 +10,7 @@
  * @TestCaseID: TC-B-17
  * @TestCaseName: stdx.contract — 函数契约：多 throws 无公共子类型，检查必失败
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.2.3：两条 throws 条件同时为真且无公共子类型时，抛出的异常无法同时满足两条契约，检查一定失败
+ * @Design Description: 验证：两条 throws 条件同时为真且无公共子类型时，抛出的异常无法同时满足两条契约，检查一定失败
  * @Priority: P0
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 声明 throws E1 if x >= 0 与 throws E2 if y >= 0（E1/E2 无继承关系）

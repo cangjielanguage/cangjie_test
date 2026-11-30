@@ -10,7 +10,7 @@
  * @TestCaseID: TC-H-16
  * @TestCaseName: stdx.contract — 构造函数：@ghost 先于出口不变式与构造契约执行
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.3.2/§3.3.3 组合：构造函数内 @ghost 先于构造出口检查执行，出口不变式与构造 ensures 读到更新后的值
+ * @Design Description: 验证组合：构造函数内 @ghost 先于构造出口检查执行，出口不变式与构造 ensures 读到更新后的值
  * @Priority: P1
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. Init 类：variable ready（无初值）+ invariant [InvR] ready >= 0

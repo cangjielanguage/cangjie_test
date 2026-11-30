@@ -10,7 +10,7 @@
  * @TestCaseID: TC-B-15
  * @TestCaseName: stdx.contract — 函数契约：throws — 条件假，抛 MyExc
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.2.3：条件真时函数必须抛出 type 或其子类型，否则抛 ContractCheckThrowsException；条件假时不限制
+ * @Design Description: 验证：条件真时函数必须抛出 type 或其子类型，否则抛 ContractCheckThrowsException；条件假时不限制
  * @Priority: P0
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 声明被测函数 h：throws MyExc if x < 0，mode=0/1/2/3 分别为正常返回/抛 MyExc/抛 SubExc/抛 OtherExc

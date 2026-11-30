@@ -10,7 +10,7 @@
  * @TestCaseID: TC-E-30
  * @TestCaseName: stdx.contract — extend：接口扩展实现含类级辅助变量的接口（编译报错）
  * @TestCaseType: 负面测试
- * @Design Description: 验证 §3.4.5：extend A <: I 时继承接口 I 不能包含类级辅助变量
+ * @Design Description: 验证：extend A <: I 时继承接口 I 不能包含类级辅助变量
  * @Priority: P1
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译
  * @Brief: 1. I30 声明 variable；extend A <: I30 并编译

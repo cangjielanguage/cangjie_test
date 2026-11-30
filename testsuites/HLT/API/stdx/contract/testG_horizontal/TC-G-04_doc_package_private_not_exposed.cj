@@ -10,7 +10,7 @@
  * @TestCaseID: TC-G-04
  * @TestCaseName: stdx.contract — API 文档：package 级与涉及 private 成员的契约不出现
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.1.9：package 级以及涉及 private 成员的契约仅用于包内测试，不应体现在 API 文档中
+ * @Design Description: 验证：package 级以及涉及 private 成员的契约仅用于包内测试，不应体现在 API 文档中
  * @Priority: P2
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 声明 package 级函数契约与引用 private 成员的类内契约

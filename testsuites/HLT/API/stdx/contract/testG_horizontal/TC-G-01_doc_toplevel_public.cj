@@ -10,7 +10,7 @@
  * @TestCaseID: TC-G-01
  * @TestCaseName: stdx.contract — API 文档：顶层 public 函数契约应出现在文档中
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.1.9：顶层 public 函数的契约应体现在 API 文档中，被所有用户感知
+ * @Design Description: 验证：顶层 public 函数的契约应体现在 API 文档中，被所有用户感知
  * @Priority: P2
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 声明顶层 public 函数 f 并携带契约

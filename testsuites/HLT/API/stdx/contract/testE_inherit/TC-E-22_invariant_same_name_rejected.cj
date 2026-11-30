@@ -10,7 +10,7 @@
  * @TestCaseID: TC-E-22
  * @TestCaseName: stdx.contract — 重名：多路径继承同名 invariant（编译报错，重命名可规避）
  * @TestCaseType: 负面测试
- * @Design Description: 验证 §3.4.2：多路径继承同名不变式（非共同祖先）编译报错，可用 inherits invariant <new> = <T>.<name> 重命名规避（规避侧运行语义见 TC-E-09）
+ * @Design Description: 验证：多路径继承同名不变式（非共同祖先）编译报错，可用 inherits invariant <new> = <T>.<name> 重命名规避（规避侧运行语义见 TC-E-09）
  * @Priority: P1
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译
  * @Brief: 1. 两父类型各声明 invariant [I1]，子类直接双继承并编译

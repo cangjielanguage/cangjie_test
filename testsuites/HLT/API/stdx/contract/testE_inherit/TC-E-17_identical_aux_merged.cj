@@ -10,7 +10,7 @@
  * @TestCaseID: TC-E-17
  * @TestCaseName: stdx.contract — 重名：双路径同名且声明完全一致（合法合并）
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.4.2：多路径继承同名辅助变量，类型相同、同 static/实例、初值相同时合法合并，只占一个名字
+ * @Design Description: 验证：多路径继承同名辅助变量，类型相同、同 static/实例、初值相同时合法合并，只占一个名字
  * @Priority: P1
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 两父接口均声明 variable x: Int64 = 5（完全一致）

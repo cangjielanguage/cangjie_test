@@ -10,7 +10,7 @@
  * @TestCaseID: TC-C-08
  * @TestCaseName: stdx.contract — 循环不变式违反轮次：第 2 轮开始时违反
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.2.6.2：不变式在指定轮次违反时，异常在该轮检查点抛出
+ * @Design Description: 验证：不变式在指定轮次违反时，异常在该轮检查点抛出
  * @Priority: P0
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. while 循环，a.size=3，不变式 i <= 1（第 2 轮 i=2 时违反）

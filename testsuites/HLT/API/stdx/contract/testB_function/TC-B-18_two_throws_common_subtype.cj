@@ -10,7 +10,7 @@
  * @TestCaseID: TC-B-18
  * @TestCaseName: stdx.contract — 函数契约：多 throws 存在公共子类型，抛公共子类通过
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.2.3：两条 throws 同真且存在公共子类型时，抛出的公共子类型同时满足两条契约
+ * @Design Description: 验证：两条 throws 同真且存在公共子类型时，抛出的公共子类型同时满足两条契约
  * @Priority: P0
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 声明 throws E1 if x >= 0 与 throws SubE1 if y >= 0（SubE1 <: E1）

@@ -10,7 +10,7 @@
  * @TestCaseID: TC-D-55
  * @TestCaseName: stdx.contract — @ghost × 不变式组合：检查点之间 @ghost 更新的取值：push(5) 入口读 0、出口读 1
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.3.1–§3.3.3：@ghost 更新落在哪两个检查点之间决定各检查点读到的值（样例：variable size/static total + 探针不变式 + Queue 方法族）
+ * @Design Description: 验证 –：@ghost 更新落在哪两个检查点之间决定各检查点读到的值（样例：variable size/static total + 探针不变式 + Queue 方法族）
  * @Priority: P0
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. Queue 声明实例/static 辅助变量与探针不变式，方法族 push/badPush/badTotal/badStatic/badPushThrow/pushAbort

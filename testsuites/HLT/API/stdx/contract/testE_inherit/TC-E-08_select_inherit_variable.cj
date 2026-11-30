@@ -10,7 +10,7 @@
  * @TestCaseID: TC-E-08
  * @TestCaseName: stdx.contract — 选择性继承：成员前 inherits variable（函数级辅助变量）
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.4.1：成员前 inherits variable 继承父类型该成员上的函数级辅助变量
+ * @Design Description: 验证：成员前 inherits variable 继承父类型该成员上的函数级辅助变量
  * @Priority: P1
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 子类重写 deposit，成员前 inherits variable IWallet.checks

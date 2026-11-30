@@ -10,7 +10,7 @@
  * @TestCaseID: TC-D-11
  * @TestCaseName: stdx.contract — 辅助变量引用物：构造 @ghost 块读取已初始化普通成员（合法）
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.3.1：构造函数 @ghost 块可读取此前已初始化的普通成员
+ * @Design Description: 验证：构造函数 @ghost 块可读取此前已初始化的普通成员
  * @Priority: P2
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 成员 v 声明初值 5，构造 @ghost (count = v)

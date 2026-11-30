@@ -10,7 +10,7 @@
  * @TestCaseID: TC-G-07
  * @TestCaseName: stdx.contract — 递归：包装模式仅最外层 1 次检查
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.2.8：带契约函数调用私有递归函数时，仅最外层调用检查契约
+ * @Design Description: 验证：带契约函数调用私有递归函数时，仅最外层调用检查契约
  * @Priority: P2
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 公有函数带 requires（含探针），调用私有递归函数 _recurse

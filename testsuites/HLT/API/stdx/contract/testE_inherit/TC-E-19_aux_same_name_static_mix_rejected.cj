@@ -10,7 +10,7 @@
  * @TestCaseID: TC-E-19
  * @TestCaseName: stdx.contract — 重名：static 与实例混用（编译报错）
  * @TestCaseType: 负面测试
- * @Design Description: 验证 §3.4.2：同名辅助变量 static 与实例混用时编译报错
+ * @Design Description: 验证：同名辅助变量 static 与实例混用时编译报错
  * @Priority: P1
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译
  * @Brief: 1. 两父接口分别声明实例 variable x 与 static variable x 并编译

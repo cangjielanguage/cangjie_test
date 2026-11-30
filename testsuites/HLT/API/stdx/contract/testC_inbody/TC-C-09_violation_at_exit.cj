@@ -10,7 +10,7 @@
  * @TestCaseID: TC-C-09
  * @TestCaseName: stdx.contract — 循环不变式违反轮次：退出检查时违反
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.2.6.2：while 退出时仍执行不变式检查
+ * @Design Description: 验证：while 退出时仍执行不变式检查
  * @Priority: P0
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. while 循环，a.size=3，不变式 i >= 0 && i <= a.size

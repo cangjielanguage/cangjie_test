@@ -10,7 +10,7 @@
  * @TestCaseID: TC-D-01
  * @TestCaseName: stdx.contract — 类级辅助变量生命周期：类级实例 × 声明初值
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.3.1：类级实例辅助变量声明处初值生效，成员契约可引用
+ * @Design Description: 验证：类级实例辅助变量声明处初值生效，成员契约可引用
  * @Priority: P0
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 类前声明 variable count: Int64 = 0

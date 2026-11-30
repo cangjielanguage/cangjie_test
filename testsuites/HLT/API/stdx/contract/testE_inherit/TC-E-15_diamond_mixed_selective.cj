@@ -10,7 +10,7 @@
  * @TestCaseID: TC-E-15
  * @TestCaseName: stdx.contract — 菱形混合：B 选择性继承 IA、C 全继承，IA 不重复检查
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.4.3：全部继承与选择性继承并存时，共同祖先契约只检查一次（IA 经 B 后，经 C 不重复）
+ * @Design Description: 验证：全部继承与选择性继承并存时，共同祖先契约只检查一次（IA 经 B 后，经 C 不重复）
  * @Priority: P1
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. A 声明 [IA][IA2]；B 改为 inherits invariant A.IA（选择性）；C 保持 inherits from A；D 双继承

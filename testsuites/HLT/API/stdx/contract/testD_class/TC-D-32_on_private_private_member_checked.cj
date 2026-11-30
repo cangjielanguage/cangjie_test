@@ -10,7 +10,7 @@
  * @TestCaseID: TC-D-32
  * @TestCaseName: stdx.contract — 不变式可见性过滤：on_private × 检查（privOp()）
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.3.2 可见性过滤规则：private 成员在检查范围内。设计的统一构造（字段直改构造违反状态后调用目标成员）受仓颉 private 成员类外不可见的限制，改由类内 public 包装方法承载对 private 目标成员的调用，测试点与预期观测保持不变
+ * @Design Description: 验证可见性过滤规则：private 成员在检查范围内。设计的统一构造（字段直改构造违反状态后调用目标成员）受仓颉 private 成员类外不可见的限制，改由类内 public 包装方法承载对 private 目标成员的调用，测试点与预期观测保持不变
  * @Priority: P0
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 声明选择器为 on_private 的实例不变式 bal >= 0（类含 public/protected/package/private 四个成员）

@@ -10,7 +10,7 @@
  * @TestCaseID: TC-B-20
  * @TestCaseName: stdx.contract — 函数契约：契约表达式引用类成员变量
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.2.1：成员函数契约可引用类成员变量
+ * @Design Description: 验证：成员函数契约可引用类成员变量
  * @Priority: P0
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 类成员 var size，成员契约 requires this.size >= 0

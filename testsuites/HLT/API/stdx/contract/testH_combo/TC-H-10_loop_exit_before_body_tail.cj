@@ -10,7 +10,7 @@
  * @TestCaseID: TC-H-10
  * @TestCaseName: stdx.contract — 循环栈：退出检查先于出口检查点，循环后语句不执行
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.2.6.2/§3.3.2 组合：while 退出检查失败时先于出口不变式与 ensures，循环后的函数体尾部不执行
+ * @Design Description: 验证组合：while 退出检查失败时先于出口不变式与 ensures，循环后的函数体尾部不执行
  * @Priority: P0
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. loopExit 契约：ensures [E6]（含探针）r >= 0；末轮体内将 i 置 n+1

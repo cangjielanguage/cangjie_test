@@ -10,7 +10,7 @@
  * @TestCaseID: TC-H-18
  * @TestCaseName: stdx.contract — 异常出口：throws 条件真但抛出类型不符 → ContractCheckThrowsException
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.3.2/§3.2.3 组合：异常出口不变式通过后核对 throws；条件真但抛出类型与声明不符时抛契约异常
+ * @Design Description: 验证组合：异常出口不变式通过后核对 throws；条件真但抛出类型与声明不符时抛契约异常
  * @Priority: P0
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. withdrawWrong 契约：ensures [E3] r > 0 + throws [T2] MyExc if amount < 0

@@ -10,7 +10,7 @@
  * @TestCaseID: TC-H-06
  * @TestCaseName: stdx.contract — 循环栈：第 2 轮 assert 违反，契约异常经异常出口传播
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.2.6/§3.3.2 组合：体内 assert 违反抛出的契约异常作为异常退出，异常出口不变式求值 1 次（通过）后异常传出，后续轮与 ensures 不求值
+ * @Design Description: 验证组合：体内 assert 违反抛出的契约异常作为异常退出，异常出口不变式求值 1 次（通过）后异常传出，后续轮与 ensures 不求值
  * @Priority: P0
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. loopAssert 契约：ensures [E5] r >= 0；体内 @loopInvariant [i>=0 && i<=n] + @contractAssert (i < 1)

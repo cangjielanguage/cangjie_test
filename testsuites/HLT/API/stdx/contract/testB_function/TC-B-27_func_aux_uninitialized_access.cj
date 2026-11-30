@@ -10,7 +10,7 @@
  * @TestCaseID: TC-B-27
  * @TestCaseName: stdx.contract — 函数契约：函数级辅助变量 × 不初始化访问
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.1.8：访问未初始化的辅助变量抛 ContractCheckGhostStateException
+ * @Design Description: 验证：访问未初始化的辅助变量抛 ContractCheckGhostStateException
  * @Priority: P0
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 声明无初值 variable v 且函数体无 @ghost

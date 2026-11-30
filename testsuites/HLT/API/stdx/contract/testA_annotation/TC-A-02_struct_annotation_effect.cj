@@ -10,7 +10,7 @@
  * @TestCaseID: TC-A-02
  * @TestCaseName: stdx.contract — 标注位置：struct 前同类契约编译通过且检查生效
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.1.2：struct 定义前的 @Contract 块编译通过，检查生效
+ * @Design Description: 验证：struct 定义前的 @Contract 块编译通过，检查生效
  * @Priority: P2
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 在 struct 前声明 variable count 与 invariant [I1] v >= 0

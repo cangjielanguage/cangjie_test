@@ -10,7 +10,7 @@
  * @TestCaseID: TC-B-08
  * @TestCaseName: stdx.contract — 函数契约：$pre 值类型语义——入口快照旧值
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.2.2：$pre(pt.x) 在函数入口求值记录旧值，出口与当前值比较
+ * @Design Description: 验证：$pre(pt.x) 在函数入口求值记录旧值，出口与当前值比较
  * @Priority: P0
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 声明契约 ensures pt.x > $pre(pt.x)，函数执行 pt.x += 1

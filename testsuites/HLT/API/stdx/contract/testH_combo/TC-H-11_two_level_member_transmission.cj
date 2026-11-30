@@ -10,7 +10,7 @@
  * @TestCaseID: TC-H-11
  * @TestCaseName: stdx.contract — 继承叠加：成员契约两层传导（I.r 经 P 到 D）
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.4 组合：接口成员契约经中间类全继承再传到末端实现类，重写追加的 ensures 也随中间类传入
+ * @Design Description: 验证组合：接口成员契约经中间类全继承再传到末端实现类，重写追加的 ensures 也随中间类传入
  * @Priority: P1
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 接口 I 的 foo 声明 requires [r] x > 0

@@ -10,7 +10,7 @@
  * @TestCaseID: TC-H-13
  * @TestCaseName: stdx.contract — 继承叠加：[conforming] × @ghost 时序（先于出口不变式执行）
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.4.2/§3.3.3 组合：重写体内的 @ghost 先于出口不变式与追加的 ensures 执行，出口读到更新后的值
+ * @Design Description: 验证组合：重写体内的 @ghost 先于出口不变式与追加的 ensures 执行，出口读到更新后的值
  * @Priority: P1
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 父类 P3 的 put 声明 requires amount > 0

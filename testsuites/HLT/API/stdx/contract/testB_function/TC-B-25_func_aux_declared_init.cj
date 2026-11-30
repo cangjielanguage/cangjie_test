@@ -10,7 +10,7 @@
  * @TestCaseID: TC-B-25
  * @TestCaseName: stdx.contract — 函数契约：函数级辅助变量 × 声明初值
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.2.4：variable 声明处初值生效，契约可引用
+ * @Design Description: 验证：variable 声明处初值生效，契约可引用
  * @Priority: P0
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 声明 variable v: Int64 = 0 与 ensures r: r == v

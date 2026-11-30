@@ -10,7 +10,7 @@
  * @TestCaseID: TC-D-56
  * @TestCaseName: stdx.contract — @ghost × 不变式组合：@ghost 写实例违反值被出口拦截（实例成员 × 实例辅助变量）
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.3.1–§3.3.3：@ghost 更新落在哪两个检查点之间决定各检查点读到的值（样例：variable size/static total + 探针不变式 + Queue 方法族）
+ * @Design Description: 验证 –：@ghost 更新落在哪两个检查点之间决定各检查点读到的值（样例：variable size/static total + 探针不变式 + Queue 方法族）
  * @Priority: P0
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. Queue 声明实例/static 辅助变量与探针不变式，方法族 push/badPush/badTotal/badStatic/badPushThrow/pushAbort

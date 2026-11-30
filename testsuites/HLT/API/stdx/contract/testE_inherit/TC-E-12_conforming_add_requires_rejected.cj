@@ -10,11 +10,11 @@
  * @TestCaseID: TC-E-12
  * @TestCaseName: stdx.contract — conforming 违规：重写函数追加 requires（编译报错）
  * @TestCaseType: 负面测试
- * @Design Description: 验证 §3.4.2：[conforming] 下重写成员函数不能追加 requires（Liskov 前置条件不得强化）
+ * @Design Description: 验证：[conforming] 下重写成员函数不能追加 requires（Liskov 前置条件不得强化）
  * @Priority: P1
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译
  * @Brief: 1. 子类 [conforming] 重写 put 并追加 requires [r3] n < 10 并编译
- * @Expect: 编译报错（§3.4.2：重写不能追加 requires）
+ * @Expect: 编译报错（：重写不能追加 requires）
  */
 
 // LEVEL: 2

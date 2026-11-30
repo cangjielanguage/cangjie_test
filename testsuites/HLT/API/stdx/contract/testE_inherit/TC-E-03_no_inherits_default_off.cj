@@ -10,12 +10,12 @@
  * @TestCaseID: TC-E-03
  * @TestCaseName: stdx.contract — 默认不继承：父契约不生效，类级辅助变量仍自动继承
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.4.1：未写 inherits from 时父类型成员契约/不变式不生效；类级辅助变量总是被继承（§3.4.1）
+ * @Design Description: 验证：未写 inherits from 时父类型成员契约/不变式不生效；类级辅助变量总是被继承
  * @Priority: P1
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 子类实现 IWallet 但不写 inherits from，执行三组违反
  * @Brief: 2. 另以子类自身契约引用 base 验证辅助变量自动继承
- * @Expect: 三组违反均不抛契约异常（父契约未生效）；类级辅助变量仍自动继承（§3.4.1）——子类契约引用 base 编译通过且取值正确
+ * @Expect: 三组违反均不抛契约异常（父契约未生效）；类级辅助变量仍自动继承——子类契约引用 base 编译通过且取值正确
  */
 
 // LEVEL: 1

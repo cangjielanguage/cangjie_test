@@ -10,7 +10,7 @@
  * @TestCaseID: TC-D-05
  * @TestCaseName: stdx.contract — 类级辅助变量生命周期：类级实例 × 不初始化访问
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.1.8/§3.3.1：无初值且构造函数未赋值的辅助变量，被成员契约求值时抛 ContractCheckGhostStateException
+ * @Design Description: 验证：无初值且构造函数未赋值的辅助变量，被成员契约求值时抛 ContractCheckGhostStateException
  * @Priority: P0
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 声明无初值 variable count 且构造函数无 @ghost

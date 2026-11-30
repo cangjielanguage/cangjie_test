@@ -10,7 +10,7 @@
  * @TestCaseID: TC-D-04
  * @TestCaseName: stdx.contract — 类级辅助变量生命周期：类级 static × static init @ghost
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.3.1：无初值的 static 辅助变量可在 static init 的 @ghost 块中初始化
+ * @Design Description: 验证：无初值的 static 辅助变量可在 static init 的 @ghost 块中初始化
  * @Priority: P0
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 声明无初值 static variable total

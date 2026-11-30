@@ -10,7 +10,7 @@
  * @TestCaseID: TC-E-18
  * @TestCaseName: stdx.contract — 重名：类型不同（编译报错）
  * @TestCaseType: 负面测试
- * @Design Description: 验证 §3.4.2：多路径继承同名辅助变量类型不同时编译报错
+ * @Design Description: 验证：多路径继承同名辅助变量类型不同时编译报错
  * @Priority: P1
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译
  * @Brief: 1. 两父接口分别声明 variable x: Int64 与 variable x: String 并编译

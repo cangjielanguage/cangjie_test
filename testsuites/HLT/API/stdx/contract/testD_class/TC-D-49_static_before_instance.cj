@@ -10,7 +10,7 @@
  * @TestCaseID: TC-D-49
  * @TestCaseName: stdx.contract — 检查顺序：入口不变式先 static 后实例
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.3.2：入口检查不变式时先 static 后实例（以探针序号断言）
+ * @Design Description: 验证：入口检查不变式时先 static 后实例（以探针序号断言）
  * @Priority: P0
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 类声明 static invariant（探针 S）与实例 invariant（探针 I）

@@ -10,7 +10,7 @@
  * @TestCaseID: TC-A-04
  * @TestCaseName: stdx.contract — 不支持项：enum 前标注契约编译报错
  * @TestCaseType: 负面测试
- * @Design Description: 验证 §3.1.2：不支持为 enum 声明契约（enum 实例属性不可变且构造期无法检查）
+ * @Design Description: 验证：不支持为 enum 声明契约（enum 实例属性不可变且构造期无法检查）
  * @Priority: P2
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译
  * @Brief: 1. 在 enum 定义前标注 @Contract（含 invariant）并编译

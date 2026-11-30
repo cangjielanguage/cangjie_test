@@ -10,7 +10,7 @@
  * @TestCaseID: TC-D-14
  * @TestCaseName: stdx.contract — 辅助变量类型限制：间接引用所在类型（合法）
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.3.1：辅助变量允许通过 Option 等间接引用所在类型
+ * @Design Description: 验证：辅助变量允许通过 Option 等间接引用所在类型
  * @Priority: P2
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. class Node 内声明 variable head: Option<Node2> = None

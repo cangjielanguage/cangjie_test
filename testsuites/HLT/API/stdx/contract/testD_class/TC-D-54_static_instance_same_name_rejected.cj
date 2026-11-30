@@ -10,7 +10,7 @@
  * @TestCaseID: TC-D-54
  * @TestCaseName: stdx.contract — 命名冲突：static 与实例辅助变量同名（编译报错）
  * @TestCaseType: 负面测试
- * @Design Description: 验证 §3.3.1：static 与实例辅助变量不得同名
+ * @Design Description: 验证：static 与实例辅助变量不得同名
  * @Priority: P2
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译
  * @Brief: 1. 同一类声明 variable x 与 static variable x 并编译

@@ -10,7 +10,7 @@
  * @TestCaseID: TC-D-19
  * @TestCaseName: stdx.contract — 可见名称：实例不变式引用 static 成员变量（合法）
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.3.2：实例 invariant 可使用实例与静态成员
+ * @Design Description: 验证：实例 invariant 可使用实例与静态成员
  * @Priority: P2
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 类内声明 public static var cap = 100 与实例 invariant [I] cap >= 0

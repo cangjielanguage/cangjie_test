@@ -10,7 +10,7 @@
  * @TestCaseID: TC-E-01
  * @TestCaseName: stdx.contract — 全继承：接口父类型三组违反全部生效（open 父类复验等价）
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.4.1/§3.4.2：inherits from 继承父类型不变式与成员契约；父类型为接口或 open 父类行为等价（§3.4.1 同一规则），以 Dw2 复验一组
+ * @Design Description: 验证：inherits from 继承父类型不变式与成员契约；父类型为接口或 open 父类行为等价（同一规则），以 Dw2 复验一组
  * @Priority: P1
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. Dw 以 inherits from IWallet 全继承（r1/e1/t1/Inv）

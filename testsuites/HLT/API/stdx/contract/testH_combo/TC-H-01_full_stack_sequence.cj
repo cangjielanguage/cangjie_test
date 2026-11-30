@@ -10,7 +10,7 @@
  * @TestCaseID: TC-H-01
  * @TestCaseName: stdx.contract — 单函数全栈：入口 R→R→T→InvS→InvI；每轮 轮首→assert→体→@ghost；出口 InvS→InvI→E1→E2
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.3.2/§3.2.6 组合：requires 按声明序 → 记录 throws → 不变式（先静后实）；循环栈每轮 轮首不变式→assert→体→@ghost，while 退出再查；正常出口 不变式（先静后实）→ ensures（按声明序）
+ * @Design Description: 验证组合：requires 按声明序 → 记录 throws → 不变式（先静后实）；循环栈每轮 轮首不变式→assert→体→@ghost，while 退出再查；正常出口 不变式（先静后实）→ ensures（按声明序）
  * @Priority: P0
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. Acct 全栈样例：static/实例不变式 + 多条 requires/ensures/throws + 循环栈（@loopInvariant/@contractAssert/@ghost）+ 函数级辅助变量，全部子句埋探针

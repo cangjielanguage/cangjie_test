@@ -10,11 +10,11 @@
  * @TestCaseID: TC-D-47
  * @TestCaseName: stdx.contract — 不变式检查点矩阵：构造函数 — open 构造不检查
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.3.2：非 open 类构造出口检查不变式（先静后实）；open 类构造不检查
+ * @Design Description: 验证：非 open 类构造出口检查不变式（先静后实）；open 类构造不检查
  * @Priority: P0
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. open 类构造内置 bal=-1，构造不检查，构造成功
- * @Expect: 不检查，构造成功（§3.3.2）
+ * @Expect: 不检查，构造成功
  */
 
 // LEVEL: 1

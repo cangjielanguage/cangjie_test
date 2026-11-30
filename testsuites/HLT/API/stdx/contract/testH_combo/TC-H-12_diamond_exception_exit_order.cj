@@ -10,12 +10,12 @@
  * @TestCaseID: TC-H-12
  * @TestCaseName: stdx.contract — 继承叠加：菱形异常出口按 A→B→C→D 检查，A 恰 1 次
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.4.3 组合：异常出口的继承链不变式同样按先父后子、共同祖先去重执行
+ * @Design Description: 验证组合：异常出口的继承链不变式同样按先父后子、共同祖先去重执行
  * @Priority: P1
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 菱形 A/B/C/D 各声明探针不变式
  * @Brief: 2. D 的方法抛 UserExc，触发异常出口检查链
- * @Expect: 异常出口不变式按 A→B→C→D 检查，A 恰 1 次（§3.4.3）；UserExc 原样传播。正常检查点去重基线见 TC-E-14
+ * @Expect: 异常出口不变式按 A→B→C→D 检查，A 恰 1 次；UserExc 原样传播。正常检查点去重基线见 TC-E-14
  */
 
 // LEVEL: 1

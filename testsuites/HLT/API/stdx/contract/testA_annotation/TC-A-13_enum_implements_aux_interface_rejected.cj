@@ -10,7 +10,7 @@
  * @TestCaseID: TC-A-13
  * @TestCaseName: stdx.contract — 不支持项：声明了类级辅助变量的接口由 enum 实现编译报错
  * @TestCaseType: 负面测试
- * @Design Description: 验证 §3.1.2：类级辅助变量必须被继承，声明了类级辅助变量的接口不能由 enum 实现
+ * @Design Description: 验证：类级辅助变量必须被继承，声明了类级辅助变量的接口不能由 enum 实现
  * @Priority: P2
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译
  * @Brief: 1. 声明带 variable 的接口 IWithAux

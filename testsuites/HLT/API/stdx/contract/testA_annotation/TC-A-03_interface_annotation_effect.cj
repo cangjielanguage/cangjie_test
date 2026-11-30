@@ -10,7 +10,7 @@
  * @TestCaseID: TC-A-03
  * @TestCaseName: stdx.contract — 标注位置：interface 前不变式 + 成员契约，实现类经 inherits from 生效
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.1.2：interface 前标注不变式与成员契约编译通过；实现类以 inherits from 继承后检查生效
+ * @Design Description: 验证：interface 前标注不变式与成员契约编译通过；实现类以 inherits from 继承后检查生效
  * @Priority: P2
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. interface 声明 invariant [Inv] 与成员 requires [r1] n > 0

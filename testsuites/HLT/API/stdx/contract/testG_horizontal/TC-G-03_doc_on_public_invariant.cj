@@ -10,7 +10,7 @@
  * @TestCaseID: TC-G-03
  * @TestCaseName: stdx.contract — API 文档：on_public 不变式应出现在文档中
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.1.9：仅在 public 成员中检查的不变式（on_public）应体现在 API 文档中
+ * @Design Description: 验证：仅在 public 成员中检查的不变式（on_public）应体现在 API 文档中
  * @Priority: P2
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 类声明 on_public invariant 并编译运行冒烟

@@ -10,7 +10,7 @@
  * @TestCaseID: TC-D-50
  * @TestCaseName: stdx.contract — 检查顺序：正常出口不变式先于 ensures
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.3.2 正常出口顺序：不变式（先静后实）→ ensures
+ * @Design Description: 验证正常出口顺序：不变式（先静后实）→ ensures
  * @Priority: P0
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 类不变式 bal >= 0 + 成员契约 ensures（含探针）r: r > 0

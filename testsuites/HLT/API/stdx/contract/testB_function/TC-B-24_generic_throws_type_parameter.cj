@@ -10,7 +10,7 @@
  * @TestCaseID: TC-B-24
  * @TestCaseName: stdx.contract — 函数契约：泛型函数 throws 引用类型参数
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.2.3：throws 的 type 位置可引用函数的类型参数
+ * @Design Description: 验证：throws 的 type 位置可引用函数的类型参数
  * @Priority: P0
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 声明泛型 pick<T>（T <: Exception）：throws [t] T if !useFirst，函数体恒抛 OtherExc

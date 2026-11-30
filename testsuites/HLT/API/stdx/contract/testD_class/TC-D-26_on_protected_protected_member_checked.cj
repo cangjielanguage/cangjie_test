@@ -10,7 +10,7 @@
  * @TestCaseID: TC-D-26
  * @TestCaseName: stdx.contract — 不变式可见性过滤：on_protected × 检查（protOp()）
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.3.2 可见性过滤规则：protected 成员在检查范围内。统一构造：字段直改 bal=-1 绕过检查点构造违反状态后调用目标成员
+ * @Design Description: 验证可见性过滤规则：protected 成员在检查范围内。统一构造：字段直改 bal=-1 绕过检查点构造违反状态后调用目标成员
  * @Priority: P0
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 声明选择器为 on_protected 的实例不变式 bal >= 0（类含 public/protected/package/private 四个成员）

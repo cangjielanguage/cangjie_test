@@ -10,7 +10,7 @@
  * @TestCaseID: TC-E-04
  * @TestCaseName: stdx.contract — 选择性继承：类级只继承不变式
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.4.1：以 inherits <子句> <T>.<name> 选择性继承单一契约，效果等价于在本类型/成员上声明
+ * @Design Description: 验证：以 inherits <子句> <T>.<name> 选择性继承单一契约，效果等价于在本类型/成员上声明
  * @Priority: P1
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 子类（统一实现 deposit 为 bal += n; return bal，父类型 IWallet 已有对应命名契约）

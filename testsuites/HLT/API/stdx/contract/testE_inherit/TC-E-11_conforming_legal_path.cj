@@ -10,7 +10,7 @@
  * @TestCaseID: TC-E-11
  * @TestCaseName: stdx.contract — conforming 合法路径：父 requires / 追加 ensures / 新不变式三类违反均生效
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.4.2：inherits from [conforming] 下重写仅追加 ensures、新不变式仅引用新增 variable 与类成员；父契约与新契约叠加检查
+ * @Design Description: 验证：inherits from [conforming] 下重写仅追加 ensures、新不变式仅引用新增 variable 与类成员；父契约与新契约叠加检查
  * @Priority: P1
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. S2 [conforming] 继承 P2：重写 put 追加 ensures [se] last == n，新增 variable last 与 invariant [InvL]

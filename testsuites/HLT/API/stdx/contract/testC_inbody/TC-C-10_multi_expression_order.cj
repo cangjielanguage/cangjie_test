@@ -10,7 +10,7 @@
  * @TestCaseID: TC-C-10
  * @TestCaseName: stdx.contract — 循环不变式多表达式：按出现顺序检查，次条违反时首条已求值
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.2.6.2：多条不变式按代码出现顺序检查，任一为 false 即抛出
+ * @Design Description: 验证：多条不变式按代码出现顺序检查，任一为 false 即抛出
  * @Priority: P0
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 契约 @loopInvariant [ i >= 0（换行）i <= a.size ]

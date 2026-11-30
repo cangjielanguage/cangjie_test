@@ -10,7 +10,7 @@
  * @TestCaseID: TC-A-12
  * @TestCaseName: stdx.contract — prop 语义代表：set ensures 写入后违反抛 Ensures 异常
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.3.4 + §3.2.2：prop set 契约中的 ensures 在写入完成后按普通函数规则检查
+ * @Design Description: 验证 + ：prop set 契约中的 ensures 在写入完成后按普通函数规则检查
  * @Priority: P2
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. mut prop 的 set 契约声明 ensures stored >= 0

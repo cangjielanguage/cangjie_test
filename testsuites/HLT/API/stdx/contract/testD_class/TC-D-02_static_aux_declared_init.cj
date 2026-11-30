@@ -10,7 +10,7 @@
  * @TestCaseID: TC-D-02
  * @TestCaseName: stdx.contract — 类级辅助变量生命周期：类级 static × 声明初值
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.3.1：类级 static 辅助变量声明处初值生效
+ * @Design Description: 验证：类级 static 辅助变量声明处初值生效
  * @Priority: P0
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 类前声明 static variable total: Int64 = 0

@@ -10,7 +10,7 @@
  * @TestCaseID: TC-D-44
  * @TestCaseName: stdx.contract — 不变式检查点矩阵：构造函数 — 构造出口先静后实检查后抛 Invariant
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.3.2：非 open 类构造出口检查不变式（先静后实）；open 类构造不检查
+ * @Design Description: 验证：非 open 类构造出口检查不变式（先静后实）；open 类构造不检查
  * @Priority: P0
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 静+实均违反（cap 置负且 Ctor44(-1)），构造出口先静后实检查后抛 Invariant

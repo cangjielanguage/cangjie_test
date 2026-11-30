@@ -10,7 +10,7 @@
  * @TestCaseID: TC-E-29
  * @TestCaseName: stdx.contract — extend：接口扩展继承含不变式的接口（编译报错）
  * @TestCaseType: 负面测试
- * @Design Description: 验证 §3.4.5：接口扩展（extend A <: I）继承接口全部契约时，I 的契约不能包含不变式
+ * @Design Description: 验证：接口扩展（extend A <: I）继承接口全部契约时，I 的契约不能包含不变式
  * @Priority: P1
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译
  * @Brief: 1. I29 声明 invariant；extend A <: I29 且 inherits from I29 并编译

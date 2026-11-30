@@ -10,7 +10,7 @@
  * @TestCaseID: TC-G-11
  * @TestCaseName: stdx.contract — 性能：契约开启的制品跑基准记录开销基线
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §2/§3.2.8：契约检查开启带来时间开销，开销可度量并记录基线；本用例锁定功能正确性，计时数据由 CI 性能管道归档
+ * @Design Description: 验证：契约检查开启带来时间开销，开销可度量并记录基线；本用例锁定功能正确性，计时数据由 CI 性能管道归档
  * @Priority: P2
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 带契约函数（含递归深栈场景）循环执行 N 次

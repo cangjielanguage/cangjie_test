@@ -10,7 +10,7 @@
  * @TestCaseID: TC-H-07
  * @TestCaseName: stdx.contract — 循环栈：@ghost 与 @loopInvariant 正向交织
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.2.6 组合：每轮 轮首不变式→体→@ghost，末轮 @ghost 后仍有退出检查；checks == 2*i 每轮成立
+ * @Design Description: 验证组合：每轮 轮首不变式→体→@ghost，末轮 @ghost 后仍有退出检查；checks == 2*i 每轮成立
  * @Priority: P0
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. ghostLoop 契约：variable checks = 0 + @loopInvariant [checks == 2*i]（含探针）

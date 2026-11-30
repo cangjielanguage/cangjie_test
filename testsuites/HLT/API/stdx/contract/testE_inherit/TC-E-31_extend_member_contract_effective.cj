@@ -10,7 +10,7 @@
  * @TestCaseID: TC-E-31
  * @TestCaseName: stdx.contract — extend：块内成员契约合法且生效
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.4.5：extend 块内成员可声明函数级 variable 与 ensures，规则与普通成员相同
+ * @Design Description: 验证：extend 块内成员可声明函数级 variable 与 ensures，规则与普通成员相同
  * @Priority: P1
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. extend A 块内成员 f1：variable absX: Int64 = 0 + ensures [e] r: r >= 0

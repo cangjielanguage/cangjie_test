@@ -10,7 +10,7 @@
  * @TestCaseID: TC-E-25
  * @TestCaseName: stdx.contract — 继承合法性：inherits 目标非直接父类型（编译报错）
  * @TestCaseType: 负面测试
- * @Design Description: 验证 §3.4.1：inherits 的目标必须是声明类型的直接父类或直接实现接口
+ * @Design Description: 验证：inherits 的目标必须是声明类型的直接父类或直接实现接口
  * @Priority: P1
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译
  * @Brief: 1. RootBase 带契约；MidBase <: RootBase；LeafIndirect <: MidBase 但 inherits from RootBase（间接祖先）并编译

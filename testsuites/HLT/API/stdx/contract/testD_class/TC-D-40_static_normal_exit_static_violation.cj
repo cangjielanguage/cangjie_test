@@ -10,7 +10,7 @@
  * @TestCaseID: TC-D-40
  * @TestCaseName: stdx.contract — 不变式检查点矩阵：static 成员函数 — 正常出口抛 Invariant
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.3.2：static 成员函数仅检查 static 不变式，不检查实例不变式；入口/正常出口/异常出口均检查
+ * @Design Description: 验证：static 成员函数仅检查 static 不变式，不检查实例不变式；入口/正常出口/异常出口均检查
  * @Priority: P0
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 调用 breakAtExit()（内置 cap=-1 后返回）

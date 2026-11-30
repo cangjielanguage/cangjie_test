@@ -10,7 +10,7 @@
  * @TestCaseID: TC-H-15
  * @TestCaseName: stdx.contract — prop 契约继承：接口 prop 契约经 inherits from 与成员级 inherits 均生效
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.4 组合：接口 prop 访问器契约经 inherits from 继承到实现类；不写 inherits 时不生效
+ * @Design Description: 验证组合：接口 prop 访问器契约经 inherits from 继承到实现类；不写 inherits 时不生效
  * @Priority: P1
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 接口 IP 声明 @Contract [ get ensures [g] r >= 0 ] prop value

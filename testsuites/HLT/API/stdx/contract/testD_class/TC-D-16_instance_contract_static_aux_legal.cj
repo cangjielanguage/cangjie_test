@@ -10,7 +10,7 @@
  * @TestCaseID: TC-D-16
  * @TestCaseName: stdx.contract — 可见名称：实例成员契约引用 static 辅助变量（合法）
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.3.1：实例成员的契约可引用 static 辅助变量
+ * @Design Description: 验证：实例成员的契约可引用 static 辅助变量
  * @Priority: P2
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 类级 static variable total = 0

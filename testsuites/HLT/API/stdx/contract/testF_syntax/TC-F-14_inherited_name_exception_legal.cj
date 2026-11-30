@@ -10,7 +10,7 @@
  * @TestCaseID: TC-F-14
  * @TestCaseName: stdx.contract — 命名规则：重写函数经 inherits 继承父类同名契约（继承例外，合法）
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.2.5：该名称经 inherits requires/ensures/throws 继承时，重写函数可沿用父类契约名（继承例外条款）
+ * @Design Description: 验证：该名称经 inherits requires/ensures/throws 继承时，重写函数可沿用父类契约名（继承例外条款）
  * @Priority: P1
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 父类成员声明 requires [r1]；子类重写时成员前 inherits requires NameBase2.r1

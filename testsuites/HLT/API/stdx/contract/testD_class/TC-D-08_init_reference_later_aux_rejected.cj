@@ -10,7 +10,7 @@
  * @TestCaseID: TC-D-08
  * @TestCaseName: stdx.contract — 辅助变量引用物：初值引用其后声明的辅助变量（编译报错）
  * @TestCaseType: 负面测试
- * @Design Description: 验证 §3.3.1：variable 声明初值仅可引用此前已初始化的辅助变量
+ * @Design Description: 验证：variable 声明初值仅可引用此前已初始化的辅助变量
  * @Priority: P2
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译
  * @Brief: 1. 声明 variable a: Int64 = b 与 variable b: Int64 = 0 并编译

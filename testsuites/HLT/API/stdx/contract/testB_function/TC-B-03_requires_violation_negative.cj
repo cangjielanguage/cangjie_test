@@ -10,7 +10,7 @@
  * @TestCaseID: TC-B-03
  * @TestCaseName: stdx.contract — 函数契约：requires 违反（常规违反 n=-1），入口拦截且函数体不执行
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.2.1：requires 在函数入口检查，条件成立即通过，违反抛 ContractCheckRequiresException
+ * @Design Description: 验证：requires 在函数入口检查，条件成立即通过，违反抛 ContractCheckRequiresException
  * @Priority: P0
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 声明被测函数 f：requires n > 0

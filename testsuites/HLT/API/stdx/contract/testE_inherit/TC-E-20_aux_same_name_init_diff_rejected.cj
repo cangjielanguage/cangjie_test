@@ -10,7 +10,7 @@
  * @TestCaseID: TC-E-20
  * @TestCaseName: stdx.contract — 重名：初始值不同（编译报错）
  * @TestCaseType: 负面测试
- * @Design Description: 验证 §3.4.2：同名辅助变量初始值不同时编译报错
+ * @Design Description: 验证：同名辅助变量初始值不同时编译报错
  * @Priority: P1
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译
  * @Brief: 1. 两父接口均声明 variable x: Int64，初值分别为 0 与 1 并编译

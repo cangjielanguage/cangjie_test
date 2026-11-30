@@ -10,7 +10,7 @@
  * @TestCaseID: TC-A-10
  * @TestCaseName: stdx.contract — 契约块形态：空块 @Contract[] 与简写 @Contract 编译通过且无检查行为
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.1：@Contract [] 可简写为 @Contract，两者等价且无检查行为
+ * @Design Description: 验证：@Contract [] 可简写为 @Contract，两者等价且无检查行为
  * @Priority: P2
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 以空块 @Contract[] 标注函数 f1，以简写 @Contract 标注函数 f2

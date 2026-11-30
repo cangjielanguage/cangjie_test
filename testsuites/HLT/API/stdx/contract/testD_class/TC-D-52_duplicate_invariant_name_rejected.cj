@@ -10,11 +10,11 @@
  * @TestCaseID: TC-D-52
  * @TestCaseName: stdx.contract — 命名冲突：同一类型两条同名 invariant（编译报错）
  * @TestCaseType: 负面测试
- * @Design Description: 验证 §3.3.2：类或接口上的不变式命名必须互不相同
+ * @Design Description: 验证：类或接口上的不变式命名必须互不相同
  * @Priority: P2
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译
  * @Brief: 1. 同一类型声明两条 invariant [I1] 并编译
- * @Expect: 编译报错（§3.3.2）
+ * @Expect: 编译报错
  */
 
 // LEVEL: 2

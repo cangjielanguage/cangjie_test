@@ -10,7 +10,7 @@
  * @TestCaseID: TC-A-01
  * @TestCaseName: stdx.contract — 标注位置：class 前类级契约（variable + invariant）编译通过且检查生效
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.1/§3.1.2：class 定义前的 @Contract 块（类级 variable + invariant）编译通过，检查生效
+ * @Design Description: 验证：class 定义前的 @Contract 块（类级 variable + invariant）编译通过，检查生效
  * @Priority: P2
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 在 class 前声明类级契约：variable count: Int64 = 0 与 invariant [I1] v >= 0

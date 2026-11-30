@@ -10,7 +10,7 @@
  * @TestCaseID: TC-E-28
  * @TestCaseName: stdx.contract — extend：extend 前声明不变式（编译报错）
  * @TestCaseType: 负面测试
- * @Design Description: 验证 §3.4.5：extend 声明前的类级 @Contract 不能声明不变式
+ * @Design Description: 验证：extend 声明前的类级 @Contract 不能声明不变式
  * @Priority: P1
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译
  * @Brief: 1. extend A 前的 @Contract 声明 invariant 并编译

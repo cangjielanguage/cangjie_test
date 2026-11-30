@@ -10,7 +10,7 @@
  * @TestCaseID: TC-E-10
  * @TestCaseName: stdx.contract — 重命名继承：函数级 ensures 重命名
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.4.1：inherits <new> = <T>.<name> 继承并重命名，效果等价于以新名声明；新名登记后可再被继承
+ * @Design Description: 验证：inherits <new> = <T>.<name> 继承并重命名，效果等价于以新名声明；新名登记后可再被继承
  * @Priority: P1
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 成员前 inherits ensures e2 = IWallet.e1；预置 bal=LIMIT 后 deposit(1)

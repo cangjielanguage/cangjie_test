@@ -10,7 +10,7 @@
  * @TestCaseID: TC-C-14
  * @TestCaseName: stdx.contract — @ghost 执行位置：条件分支内未执行时辅助变量保持未初始化
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.2.6.3：@ghost 执行到才更新辅助变量；未执行到的分支后访问未初始化变量触发异常
+ * @Design Description: 验证：@ghost 执行到才更新辅助变量；未执行到的分支后访问未初始化变量触发异常
  * @Priority: P0
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 函数级辅助变量 v，if 分支内 @ghost (v = 1)，其后 @contractAssert(v == 1)

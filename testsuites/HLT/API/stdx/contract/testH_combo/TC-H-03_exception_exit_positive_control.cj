@@ -10,7 +10,7 @@
  * @TestCaseID: TC-H-03
  * @TestCaseName: stdx.contract — 异常出口正向对照：throws 满足时用户子类型异常传播，ensures 不检查
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.3.2 异常出口顺序：不变式（通过）→ throws 核对（条件真且抛出 MyExc 子类型 SubExc → 满足）；ensures 不检查
+ * @Design Description: 验证异常出口顺序：不变式（通过）→ throws 核对（条件真且抛出 MyExc 子类型 SubExc → 满足）；ensures 不检查
  * @Priority: P0
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. withdraw 契约：ensures [E3] r > 0（本应违反）+ throws [T2] MyExc if amount < 0

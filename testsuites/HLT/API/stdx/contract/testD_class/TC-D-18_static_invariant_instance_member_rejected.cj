@@ -10,7 +10,7 @@
  * @TestCaseID: TC-D-18
  * @TestCaseName: stdx.contract — 可见名称：static 不变式引用实例成员变量（编译报错）
  * @TestCaseType: 负面测试
- * @Design Description: 验证 §3.3.2：static invariant 仅可使用静态变量，不得引用实例成员
+ * @Design Description: 验证：static invariant 仅可使用静态变量，不得引用实例成员
  * @Priority: P2
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译
  * @Brief: 1. 类内声明 static invariant [SI] bal >= 0（bal 为实例成员）并编译

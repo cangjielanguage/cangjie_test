@@ -10,7 +10,7 @@
  * @TestCaseID: TC-A-05
  * @TestCaseName: stdx.contract — 标注位置：mut prop 前标注 get + set 契约块编译通过且双向生效
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.3.4：mut prop 前的 @Contract 可同时携带 get 与 set 子句
+ * @Design Description: 验证：mut prop 前的 @Contract 可同时携带 get 与 set 子句
  * @Priority: P2
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. mut prop 前声明 get ensures 与 set requires

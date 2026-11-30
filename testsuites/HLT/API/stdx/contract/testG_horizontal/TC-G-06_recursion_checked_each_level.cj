@@ -10,7 +10,7 @@
  * @TestCaseID: TC-G-06
  * @TestCaseName: stdx.contract — 递归：直接递归每层入口检查
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.2.8：递归调用带契约的函数时每一层调用都检查该函数的契约（探针计数 = 递归深度）
+ * @Design Description: 验证：递归调用带契约的函数时每一层调用都检查该函数的契约（探针计数 = 递归深度）
  * @Priority: P2
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 函数 requires（含探针）arg >= 0，体内 if (arg > 0) 自调用 arg-1

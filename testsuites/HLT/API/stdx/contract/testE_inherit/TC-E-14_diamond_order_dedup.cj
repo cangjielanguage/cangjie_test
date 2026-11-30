@@ -10,12 +10,12 @@
  * @TestCaseID: TC-E-14
  * @TestCaseName: stdx.contract — 菱形全继承：检查顺序 A→B→C→D，共同祖先 A 恰 1 次
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.4.3：inherits from 按源码顺序先父后子；菱形共同祖先的契约只检查一次（以探针序号断言）
+ * @Design Description: 验证：inherits from 按源码顺序先父后子；菱形共同祖先的契约只检查一次（以探针序号断言）
  * @Priority: P1
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 菱形：A 声明 [IA]，B/C 各 inherits from A 并声明 [IB]/[IC]，D inherits from B, C 并声明 [ID]
  * @Brief: 2. D().touch() 触发全部检查，记录四个探针的全局序号
- * @Expect: 检查顺序 A→B→C→D（探针序号 IA→IB→IC→ID）；A 的探针在每个检查点恰求值 1 次（去重，§3.4.3）
+ * @Expect: 检查顺序 A→B→C→D（探针序号 IA→IB→IC→ID）；A 的探针在每个检查点恰求值 1 次（去重）
  */
 
 // LEVEL: 1

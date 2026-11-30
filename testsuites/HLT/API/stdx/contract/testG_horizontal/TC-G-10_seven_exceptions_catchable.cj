@@ -10,12 +10,12 @@
  * @TestCaseID: TC-G-10
  * @TestCaseName: stdx.contract — 异常可用性：7 类契约异常可捕获、可按类型区分，不导致程序终止
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.1.8：7 类 ContractCheck* 异常可被用户代码捕获并按类型区分；契约失败不触发比异常更严重的错误
+ * @Design Description: 验证：7 类 ContractCheck* 异常可被用户代码捕获并按类型区分；契约失败不触发比异常更严重的错误
  * @Priority: P2
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 分别构造 7 类契约各一条违反场景
  * @Brief: 2. 逐一捕获并断言异常类型互异
- * @Expect: 可捕获、可区分（§3.1.8），契约失败不导致程序终止
+ * @Expect: 可捕获、可区分，契约失败不导致程序终止
  */
 
 // LEVEL: 1

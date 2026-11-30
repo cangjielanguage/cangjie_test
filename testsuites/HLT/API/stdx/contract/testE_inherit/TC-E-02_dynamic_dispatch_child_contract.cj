@@ -10,12 +10,12 @@
  * @TestCaseID: TC-E-02
  * @TestCaseName: stdx.contract — 动态分派：按子类上声明的契约检查
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.4.2：静态类型为接口、实际持有子类实例时，契约检查使用子类上声明的契约（继承的 r1 先于新声明的 r2）
+ * @Design Description: 验证：静态类型为接口、实际持有子类实例时，契约检查使用子类上声明的契约（继承的 r1 先于新声明的 r2）
  * @Priority: P1
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. Sub 以 inherits from IWallet 继承，并声明自身 requires [r2] n > 1
  * @Brief: 2. iw: IWallet = Sub()，iw.deposit(1)（违反 r2、满足 r1）；对照 iw.deposit(2)
- * @Expect: 前者入口抛 ContractCheckRequiresException——按子类上声明的契约检查（§3.4.2）；对照通过；探针序号证明继承的 r1 先于新声明的 r2 检查（§3.4.3）
+ * @Expect: 前者入口抛 ContractCheckRequiresException——按子类上声明的契约检查；对照通过；探针序号证明继承的 r1 先于新声明的 r2 检查
  */
 
 // LEVEL: 1

@@ -10,7 +10,7 @@
  * @TestCaseID: TC-H-02
  * @TestCaseName: stdx.contract — 多条 ensures 同时违反：按声明顺序首条抛出
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.2.1 顺序规则在 ensures 上的应用：多条 ensures 同时违反时按声明顺序首条抛出，次条不求值
+ * @Design Description: 验证顺序规则在 ensures 上的应用：多条 ensures 同时违反时按声明顺序首条抛出，次条不求值
  * @Priority: P0
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. badReturn 契约：ensures [S1] r > 0 与 ensures [S2]（含探针）r < 0，恒返回 0

@@ -10,7 +10,7 @@
  * @TestCaseID: TC-D-21
  * @TestCaseName: stdx.contract — 可见名称：static 不变式引用 static 辅助变量（合法）
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.3.2：static invariant 可引用 static 辅助变量并在成员函数入口/出口检查
+ * @Design Description: 验证：static invariant 可引用 static 辅助变量并在成员函数入口/出口检查
  * @Priority: P2
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 类级 static variable total = 0 与 static invariant [SI] total >= 0

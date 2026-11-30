@@ -10,7 +10,7 @@
  * @TestCaseID: TC-B-22
  * @TestCaseName: stdx.contract — 函数契约：两条 requires 第 1 条违反（按声明顺序检查）
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.2.1：同类多条子句按 @Contract 中出现顺序检查
+ * @Design Description: 验证：同类多条子句按 @Contract 中出现顺序检查
  * @Priority: P0
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 声明 f2：requires a > 0 与 requires b > 0（两条）

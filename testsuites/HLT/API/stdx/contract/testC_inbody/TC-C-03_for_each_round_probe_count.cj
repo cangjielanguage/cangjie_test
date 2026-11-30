@@ -10,7 +10,7 @@
  * @TestCaseID: TC-C-03
  * @TestCaseName: stdx.contract — 循环不变式检查时机：for 3 次 × 成立版
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.2.6.2：for 每轮开始、while 每轮开始及退出（0 次迭代仍查 1 次）、do-while 每轮体后条件前；for 0 轮不检查
+ * @Design Description: 验证：for 每轮开始、while 每轮开始及退出（0 次迭代仍查 1 次）、do-while 每轮体后条件前；for 0 轮不检查
  * @Priority: P0
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 被测循环携带不变式（成立版 + 探针（成立时恒为 true，探针计数求值次数））

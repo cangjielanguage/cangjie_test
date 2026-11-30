@@ -10,11 +10,11 @@
  * @TestCaseID: TC-E-24
  * @TestCaseName: stdx.contract — 继承合法性：inherits 目标未携带 @Contract（编译报错）
  * @TestCaseType: 负面测试
- * @Design Description: 验证 §3.4.1：inherits 的目标类型声明前必须携带 @Contract 块（或自身继承契约），否则编译报错
+ * @Design Description: 验证：inherits 的目标类型声明前必须携带 @Contract 块（或自身继承契约），否则编译报错
  * @Priority: P1
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译
  * @Brief: 1. PlainBase 无 @Contract；子类 inherits from PlainBase 并编译
- * @Expect: 编译报错（§3.4.1）
+ * @Expect: 编译报错
  */
 
 // LEVEL: 2

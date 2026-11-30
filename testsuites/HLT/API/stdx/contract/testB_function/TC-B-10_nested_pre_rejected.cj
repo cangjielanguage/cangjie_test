@@ -10,7 +10,7 @@
  * @TestCaseID: TC-B-10
  * @TestCaseName: stdx.contract — 函数契约：嵌套 $pre 编译报错
  * @TestCaseType: 负面测试
- * @Design Description: 验证 §3.2.2：$pre 表达式不能嵌套
+ * @Design Description: 验证：$pre 表达式不能嵌套
  * @Priority: P0
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译
  * @Brief: 1. 声明 ensures r: $pre($pre(x)) < r 并编译

@@ -10,7 +10,7 @@
  * @TestCaseID: TC-G-05
  * @TestCaseName: stdx.contract — 求值次数：每契约子句每检查点恰求值 1 次
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.5：检查开启时每个契约子句在其检查点求值一次；invariant 在成员调用前后各求值一次
+ * @Design Description: 验证：检查开启时每个契约子句在其检查点求值一次；invariant 在成员调用前后各求值一次
  * @Priority: P2
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 类不变式与成员 requires/ensures 均埋入计数探针

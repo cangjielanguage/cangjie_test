@@ -10,7 +10,7 @@
  * @TestCaseID: TC-H-09
  * @TestCaseName: stdx.contract — 循环栈：嵌套循环的检查次数与结构吻合
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.2.6.2 组合：外层 for 无退出检查、内层 while 每次进入轮首 3 + 退出 1、体内 assert 每轮 1 次
+ * @Design Description: 验证组合：外层 for 无退出检查、内层 while 每次进入轮首 3 + 退出 1、体内 assert 每轮 1 次
  * @Priority: P0
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 外层 for（n=2）@loopInvariant [j<=n]；内含 while（m=3）@loopInvariant [k<=m] + @contractAssert(total>=0)

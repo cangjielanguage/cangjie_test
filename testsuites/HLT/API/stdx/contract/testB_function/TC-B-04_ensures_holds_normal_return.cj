@@ -10,7 +10,7 @@
  * @TestCaseID: TC-B-04
  * @TestCaseName: stdx.contract — 函数契约：ensures — 正常返回 1，条件成立
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.2.2：ensures 仅在正常返回时检查；异常退出不检查后置条件
+ * @Design Description: 验证：ensures 仅在正常返回时检查；异常退出不检查后置条件
  * @Priority: P0
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 声明被测函数 g：ensures r: r > 0，fail=true 时函数体抛 UserExc

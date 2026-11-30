@@ -10,7 +10,7 @@
  * @TestCaseID: TC-E-34
  * @TestCaseName: stdx.contract — extend：合法全继承路径（接口仅含成员契约）
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.4.5：I2 仅含成员契约、无不变式与类级辅助变量时，extend A <: I2 全继承合法且生效
+ * @Design Description: 验证：I2 仅含成员契约、无不变式与类级辅助变量时，extend A <: I2 全继承合法且生效
  * @Priority: P1
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. I34 成员声明 requires [r1] x > 0；extend A34 <: I34 且 inherits from I34

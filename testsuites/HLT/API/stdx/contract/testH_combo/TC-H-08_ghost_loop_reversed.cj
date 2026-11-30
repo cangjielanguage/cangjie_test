@@ -10,7 +10,7 @@
  * @TestCaseID: TC-H-08
  * @TestCaseName: stdx.contract — 循环栈：@ghost 与 @loopInvariant 反向（轮首不变式先于体尾 @ghost）
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.2.6 组合：不变式在轮首、@ghost 在体尾，反向增量使第 2 轮轮首检查失败
+ * @Design Description: 验证组合：不变式在轮首、@ghost 在体尾，反向增量使第 2 轮轮首检查失败
  * @Priority: P0
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 同结构反向：@ghost (checks += 1)，不变式 checks == 2*i

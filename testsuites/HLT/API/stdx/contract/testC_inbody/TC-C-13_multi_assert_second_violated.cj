@@ -10,7 +10,7 @@
  * @TestCaseID: TC-C-13
  * @TestCaseName: stdx.contract — @contractAssert：多表达式次条违反
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.2.6.1：多个断言按顺序求值，次条违反时首条已求值
+ * @Design Description: 验证：多个断言按顺序求值，次条违反时首条已求值
  * @Priority: P0
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 双表达式 @contractAssert(y > 0 换行 z > 0)

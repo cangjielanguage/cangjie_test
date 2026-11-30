@@ -10,7 +10,7 @@
  * @TestCaseID: TC-E-23
  * @TestCaseName: stdx.contract — 重名：多来源同名函数契约（编译报错，重命名可规避）
  * @TestCaseType: 负面测试
- * @Design Description: 验证 §3.4.2：多来源同名函数契约编译报错，可用成员级 <new> = <T>.<name> 重命名规避（规避侧运行语义见 TC-E-10）
+ * @Design Description: 验证：多来源同名函数契约编译报错，可用成员级 <new> = <T>.<name> 重命名规避（规避侧运行语义见 TC-E-10）
  * @Priority: P1
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译
  * @Brief: 1. 两父类型该成员各声明 requires [r1]，子类双继承并编译

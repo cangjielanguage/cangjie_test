@@ -10,7 +10,7 @@
  * @TestCaseID: TC-F-12
  * @TestCaseName: stdx.contract — 命名规则：同一函数不同种契约同名（合法）
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.2.5：同一函数声明上不同种契约可以使用相同命名
+ * @Design Description: 验证：同一函数声明上不同种契约可以使用相同命名
  * @Priority: P1
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 声明 requires [c1] x > 0 与 ensures [c1] r: r >= 0（同名不同种）

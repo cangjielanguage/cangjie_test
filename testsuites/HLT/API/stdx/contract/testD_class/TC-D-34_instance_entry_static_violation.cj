@@ -10,7 +10,7 @@
  * @TestCaseID: TC-D-34
  * @TestCaseName: stdx.contract — 不变式检查点矩阵：实例成员函数 — 入口抛 Invariant
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.3.2：实例成员函数在入口、正常出口、异常出口均执行不变式检查（先静后实）
+ * @Design Description: 验证：实例成员函数在入口、正常出口、异常出口均执行不变式检查（先静后实）
  * @Priority: P0
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 类同时声明实例不变式 bal >= 0 与 static 不变式 cap >= 0

@@ -10,7 +10,7 @@
  * @TestCaseID: TC-F-03
  * @TestCaseName: stdx.contract — 关键字二义：throws 作参数名 + 括号消歧
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.1.5：throws 是契约关键字，用户程序仍可用作变量名；契约表达式以括号消歧后按标识符解释
+ * @Design Description: 验证：throws 是契约关键字，用户程序仍可用作变量名；契约表达式以括号消歧后按标识符解释
  * @Priority: P1
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 声明 @Contract [ requires (n > throws) ] 与 func f(n: Int64, throws: Int64)

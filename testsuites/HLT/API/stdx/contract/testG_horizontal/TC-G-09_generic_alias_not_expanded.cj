@@ -10,7 +10,7 @@
  * @TestCaseID: TC-G-09
  * @TestCaseName: stdx.contract — 限制行为：泛型别名不展开，契约不继承
  * @TestCaseType: 功能测试
- * @Design Description: 验证 §3.6：type IntQueue = Queue<Int64> 的别名不会展开成 Queue<Int64>，经别名实现不继承契约
+ * @Design Description: 验证：type IntQueue = Queue<Int64> 的别名不会展开成 Queue<Int64>，经别名实现不继承契约
  * @Priority: P2
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 声明泛型接口 GQueue<T> 与别名 type GIntQueue = GQueue<Int64>
