@@ -59,7 +59,6 @@ class TestGenericThrows {
         var caught = false
         try {
             let r = pick<MyExc>(useFirst: false)
-            @Expect(r, 0)
         } catch (e: ContractCheckThrowsException) {
             caught = true
         }
@@ -68,7 +67,6 @@ class TestGenericThrows {
         caught = false
         try {
             let r = pick<MyExc>(useFirst: true)
-            @Expect(r, 0)
         } catch (e: OtherExc) {
             caught = true
         }
@@ -77,7 +75,6 @@ class TestGenericThrows {
         caught = false
         try {
             let r = pickRight<MyExc>(useFirst: false)
-            @Expect(r, 0)
         } catch (e: MyExc) {
             caught = true
         }
