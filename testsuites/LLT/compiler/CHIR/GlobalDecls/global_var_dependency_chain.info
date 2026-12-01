@@ -1,0 +1,17 @@
+// Copyright (c) Huawei Technologies Co., Ltd. 2026. All rights reserved.
+// This source file is part of the Cangjie project, licensed under Apache-2.0
+// with Runtime Library Exception.
+//
+// See https://cangjie-lang.cn/pages/LICENSE for license information.
+
+// LEVEL: 1
+// DEPENDENCE: generate_global_var_dependency_chain.py
+// (Linux) EXEC: %python generate_global_var_dependency_chain.py
+// (Linux) EXEC: (ulimit -c 0 && ulimit -S -s 1024 && %compiler %cmp_opt -O0 -p generated_globals -o %output)
+// (Linux) RUN-EXEC-PIPE-0: %run %run_opt %output %run_args | compare %f
+// ASSERT: scan-full 32767\n
+
+// Regression for cangjie_compiler #1405: independent global variables still form
+// an artificial initialization-order dependency chain across file boundaries.
+// A 1 MiB compiler stack exposes recursive Tarjan traversal with a smaller input.
+// The generated executable runs with the normal stack limit.
