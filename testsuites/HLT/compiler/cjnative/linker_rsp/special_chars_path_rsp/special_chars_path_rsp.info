@@ -1,0 +1,22 @@
+/*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2025. All rights reserved.
+ * This source file is part of the Cangjie project, licensed under Apache-2.0
+ * with Runtime Library Exception.
+ *
+ * See https://cangjie-lang.cn/pages/LICENSE for license information.
+ */
+
+// LEVEL: 1
+// DESC: 含空格、井号、单引号、括号、方括号的路径与结尾反斜杠下，超长链接仍触发 rsp 并运行正确
+// DEPENDENCE: main.cj run_long_link.ps1 cleanup_special_chars_rsp.bat
+// (host_win & target_win) EXEC: call cleanup_special_chars_rsp.bat "dir#1'(x)[y] with space"
+// (host_win & target_win) EXEC-PIPE: powershell -NoProfile -ExecutionPolicy Bypass -File run_long_link.ps1 -Compiler "%compiler" -Options "%cmp_opt" -Src main.cj -Out "dir#1'(x)[y] with space\out.exe" -Mode special 2>&1 | compare %f
+// (host_win & target_win) ASSERT: scan LINK_RC=0
+// (host_win & target_win) ASSERT: regex @.*cjc-rsp-.*\.rsp
+// (host_win & target_win) ASSERT: regex RSP_FILE=.*cjc-rsp-.*\.rsp SIZE=[1-9][0-9]*
+// (host_win & target_win) ASSERT: scan SP_HAS_PATH=1
+// (host_win & target_win) ASSERT: scan RSP_QUOTED=1
+// (host_win & target_win) ASSERT: scan RSP_LINES_OK=1
+// (host_win & target_win) ASSERT: scan-not RSP_NONE
+// (host_win & target_win) RUN-EXEC: %run %run_opt "dir#1'(x)[y] with space\out.exe" %run_args
+// (host_win & target_win) EXEC: call cleanup_special_chars_rsp.bat "dir#1'(x)[y] with space"

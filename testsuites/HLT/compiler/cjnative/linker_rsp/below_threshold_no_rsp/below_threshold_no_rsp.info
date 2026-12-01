@@ -1,0 +1,19 @@
+/*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2025. All rights reserved.
+ * This source file is part of the Cangjie project, licensed under Apache-2.0
+ * with Runtime Library Exception.
+ *
+ * See https://cangjie-lang.cn/pages/LICENSE for license information.
+ */
+
+// LEVEL: 1
+// DESC: 链接命令行明显低于阈值时不触发 rsp，保持原始直传行为
+// DEPENDENCE: main.cj run_long_link.ps1 cleanup_long_rsp.bat
+// (host_win & target_win) EXEC: call cleanup_long_rsp.bat
+// (host_win & target_win) EXEC-PIPE: powershell -NoProfile -ExecutionPolicy Bypass -File run_long_link.ps1 -Compiler "%compiler" -Options "%cmp_opt" -Src main.cj -Out %output -Mode plain -DirCount 150 -NameLen 145 -PadLen 0 2>&1 | compare %f
+// (host_win & target_win) ASSERT: scan LINK_RC=0
+// (host_win & target_win) ASSERT: scan LINK_BELOW_32000=1
+// (host_win & target_win) ASSERT: scan RSP_NONE
+// (host_win & target_win) ASSERT: scan-not @.*cjc-rsp-
+// (host_win & target_win) RUN-EXEC: %run %run_opt %output %run_args
+// (host_win & target_win) EXEC: call cleanup_long_rsp.bat

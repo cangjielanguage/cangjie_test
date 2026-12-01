@@ -16,8 +16,8 @@
                  when index value can be deduced by complier,
                  otherwise, an exception is thrown at run time.
   
-  @Description:  VArray of classes. Array assignment. Example with usual array.
-                 Trow exception due to wrong index
+  @Description:  VArray of Int64. Array assignment. Example with usual array.
+                 Throw exception due to wrong index
 
   @Mode:         run
 
@@ -27,7 +27,7 @@
 
   @Issue:       0006077
 
-  @Comment:     Compiler emit error on VArray<..., $3>
+  @Comment:     Index is not deducible by compiler, exception is thrown at runtime
 
 */
 
@@ -39,11 +39,7 @@ main(ina :Array<String>) {
     var RTZero : Int64 = -1;
     let z : Bool = Assert.getRuntimeZero(ina) == 0
     if (z) {RTZero = 0;}
-    try {
-        var arr1: VArray<Int64, $3> = VArray<Int64, $3> { i => i }
-        arr1[RTZero + 4 ]
-        Assert.fail()
-    } catch (_) {
-    }
+    var arr1: VArray<Int64, $3> = VArray<Int64, $3> { i => i }
+    arr1[RTZero + 4]
     0
 }

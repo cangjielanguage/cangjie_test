@@ -1,0 +1,19 @@
+/*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2025. All rights reserved.
+ * This source file is part of the Cangjie project, licensed under Apache-2.0
+ * with Runtime Library Exception.
+ *
+ * See https://cangjie-lang.cn/pages/LICENSE for license information.
+ */
+
+// LEVEL: 1
+// DESC: 同一 TEMP 下连续两次超长链接，rsp 命名唯一、前一次 rsp 不被后一次覆盖或清理（并发隔离的串行近似）
+// DEPENDENCE: main.cj run_two_builds.ps1 cleanup_two_rsp.bat
+// (host_win & target_win) EXEC: call cleanup_two_rsp.bat
+// (host_win & target_win) EXEC-PIPE: powershell -NoProfile -ExecutionPolicy Bypass -File run_two_builds.ps1 -Compiler "%compiler" -Options "%cmp_opt" -Src main.cj -Out1 a.exe -Out2 b.exe 2>&1 | compare %f
+// (host_win & target_win) ASSERT: scan TWO_RC1=0
+// (host_win & target_win) ASSERT: scan TWO_RC2=0
+// (host_win & target_win) ASSERT: regex TWO_RSP_COUNT=[2-9][0-9]*
+// (host_win & target_win) RUN-EXEC: %run %run_opt a.exe %run_args
+// (host_win & target_win) RUN-EXEC: %run %run_opt b.exe %run_args
+// (host_win & target_win) EXEC: call cleanup_two_rsp.bat

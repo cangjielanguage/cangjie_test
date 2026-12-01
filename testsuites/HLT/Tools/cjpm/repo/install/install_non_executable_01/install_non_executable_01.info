@@ -1,0 +1,11 @@
+// Copyright (c) Huawei Technologies Co., Ltd. 2026. All rights reserved.
+// This source file is part of the Cangjie project, licensed under Apache-2.0
+// with Runtime Library Exception.
+//
+// See https://cangjie-lang.cn/pages/LICENSE for license information.
+
+// LEVEL: 1
+// DEPENDENCE: ../%n
+// (native_compilation)EXEC: cd %n && %repo_sed "s/token=CANGJIE_REPO_TOKEN/token=\"%cangjie-repo-token\"/" cangjie-repo.toml
+// (native_compilation)EXEC-PIPE-1: cd %n && %cjpm install restdemo-1.0.0 2>&1 | compare %f
+// (native_compilation)ASSERT: scan Error: cjpm install failed

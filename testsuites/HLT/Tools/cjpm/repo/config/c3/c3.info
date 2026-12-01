@@ -1,0 +1,20 @@
+// Copyright (c) Huawei Technologies Co., Ltd. 2026. All rights reserved.
+// This source file is part of the Cangjie project, licensed under Apache-2.0
+// with Runtime Library Exception.
+//
+// See https://cangjie-lang.cn/pages/LICENSE for license information.
+
+// LEVEL: 1
+// DEPENDENCE: ../%n
+// EXEC: cd %n && %repo_sed "s/token=CANGJIE_REPO_TOKEN/token=\"%cangjie-repo-token\"/" cangjie-repo.toml
+// (Windows)EXEC: cd %n && set "USERPROFILE=userhome" && %cjpm build
+// (not Windows)EXEC: cd %n && HOME=userhome %cjpm build
+// ASSERT: scan cjpm build success
+// EXEC: %ls %n/c3/repository/source/default
+// ASSERT: scan test_repo_1-2.0.0
+// EXEC: cd %n && %cjpm clean
+// (Windows)EXEC: cd %n && ren cangjie-repo.toml cangjie-repo.toml.bak && if exist cjpm.lock del cjpm.lock
+// (not Windows)EXEC: cd %n && mv cangjie-repo.toml cangjie-repo.toml.bak && rm -f cjpm.lock
+// (Windows)EXEC-1: cd %n && set "USERPROFILE=userhome" && %cjpm build
+// (not Windows)EXEC-1: cd %n && HOME=userhome %cjpm build
+// ASSERT: scan cjpm build failed
