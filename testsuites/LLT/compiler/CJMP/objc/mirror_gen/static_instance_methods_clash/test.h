@@ -12,3 +12,9 @@
 - (void)x: (int)y;
 + (void)x: (int)y;
 @end
+
+@interface A
+- (void)x;
++ (void)x;
+@property int xStatic;
+@end

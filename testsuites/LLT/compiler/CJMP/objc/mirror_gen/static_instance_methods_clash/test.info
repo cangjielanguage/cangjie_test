@@ -6,7 +6,7 @@
  * See https://cangjie-lang.cn/pages/LICENSE for license information.
  */
  
-// DEPENDENCE: ../test.toml test.h
+// DEPENDENCE: ./test.toml test.h
 // EXEC: ObjCInteropGen test.toml
 // EXEC: %cat test.cj | compare %f
 /* SCAN-IN
@@ -16,5 +16,12 @@ public open foreign class M {
     @ForeignName["x"] public static func xStatic(): Unit
     @ForeignName["x:"] public open func x(y: Int32): Unit
     @ForeignName["x:"] public static func xStatic(y: Int32): Unit
+}
+
+@ObjC
+public open foreign class A {
+    public open func x(): Unit
+    @ForeignName["x"] public static func xStatic_(): Unit
+    public open mut prop xStatic: Int32
 }
 */
