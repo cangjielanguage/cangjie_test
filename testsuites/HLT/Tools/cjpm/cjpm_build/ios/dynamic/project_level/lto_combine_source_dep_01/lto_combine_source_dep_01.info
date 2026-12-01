@@ -1,0 +1,21 @@
+// Copyright (c) Huawei Technologies Co., Ltd. 2026. All rights reserved.
+// This source file is part of the Cangjie project, licensed under Apache-2.0
+// with Runtime Library Exception.
+//
+// See https://cangjie-lang.cn/pages/LICENSE for license information.
+
+// LEVEL: 1
+// DEPENDENCE: ../%n
+// INTENT: 验证 iOS 工程级 LTO-combine（combine-all-deps）的入口根库合并；combined=b=dynamic；combine-all-deps=true；output-type=executable；lto=full
+// CONFIG: lto=full; output-type=executable; combined=b=dynamic; combine-all-deps=true
+// (target_ios_simulator)EXEC: cd %n && %cjpm build %cjpm_opt -V 2>&1 | compare %f
+// ASSERT: regex Compiling package `b`: [\s\S]*boo.bc .*
+// (target_ios_simulator)ASSERT: regex-not Compiling package `b`: [\s\S]*--link-option=-force_load [\s\S]*boo.bc
+// ASSERT: regex Compiling package `b`: [\s\S]*dep.bc
+// (target_ios_simulator)ASSERT: regex-not Compiling package `b`: [\s\S]*--link-option=-force_load [\s\S]*dep.bc
+// ASSERT: regex Compiling package `b`: [\s\S]*coo.bc .*
+// (target_ios_simulator)ASSERT: regex-not Compiling package `b`: [\s\S]*--link-option=-force_load [\s\S]*coo.bc
+// (target_ios_simulator)ASSERT: regex-not Compiling package `b`: .*--link-option=--whole-archive -L .* --link-option=--no-whole-archive.*
+// ASSERT: regex Compiling package `b`: [\s\S]*libb.(dylib|so)
+// ASSERT: regex-not Compiling package `b`: [\s\S]*--lto-staticlib-format[ =]native
+// ASSERT: scan cjpm build success

@@ -1,0 +1,17 @@
+// Copyright (c) Huawei Technologies Co., Ltd. 2026. All rights reserved.
+// This source file is part of the Cangjie project, licensed under Apache-2.0
+// with Runtime Library Exception.
+//
+// See https://cangjie-lang.cn/pages/LICENSE for license information.
+
+// Intent: 验证 --run-args 取值不会被当作 cjpm 兼容选项
+
+// LEVEL: 0
+
+// --run-args value must not be parsed as a cjpm compat option.
+// DEPENDENCE: ../%n
+// (native_compilation)EXEC: cd %n && %cjpm build
+// (native_compilation)EXEC: cd %n && %cjpm run --skip-build --run-args '--compat-version=1.3' 2>&1 | compare %f
+// (native_compilation)ASSERT: scan hello world
+// (native_compilation)ASSERT: scan cjpm run finished
+// (native_compilation)ASSERT: scan-not invalid compat version

@@ -1,0 +1,16 @@
+// Copyright (c) Huawei Technologies Co., Ltd. 2026. All rights reserved.
+// This source file is part of the Cangjie project, licensed under Apache-2.0
+// with Runtime Library Exception.
+//
+// See https://cangjie-lang.cn/pages/LICENSE for license information.
+
+// Intent: 验证构建脚本及其脚本依赖不继承兼容目标，主包正常透传
+
+// LEVEL: 0
+
+// DEPENDENCE: ../%n
+// (native_compilation)EXEC: cd %n && %cjpm build %cjpm_opt --compat-version 1.3 -V 2>&1 | compare %f
+// (native_compilation)ASSERT: scan cjpm build success
+// (native_compilation)ASSERT: regex Compiling package .demo.: .*cjc.*--compat-version=1\.3
+// (native_compilation)ASSERT: regex-not Compiling package .sdep.: .*cjc.*--compat-version
+// (native_compilation)ASSERT: regex-not Compiling build script of .demo.: .*cjc.*--compat-version
