@@ -6,15 +6,20 @@
  * See https://cangjie-lang.cn/pages/LICENSE for license information.
  */
 
-// COV-001: the function-level auxiliary-variable rewrite and the shadowing
-// validator must scan destructuring groups, multiple-assignment targets, nested
-// and `const` local functions, lambdas, `match` bindings, `catch` bindings and
-// `for-in` bindings inside a contract-bearing function body.
+// COV-001: the function-level auxiliary-variable rewrite must cover
+// destructuring groups, multiple-assignment targets, nested `const` local
+// functions, lambdas, `match` bindings, `catch` bindings and `for-in` bindings
+// inside the `@ghost` blocks of a contract-bearing function body. The ordinary
+// body statements are not rewritten, so the accumulated value is verified by
+// the `ensures` clause.
 // EXEC: %compiler %import-cangjie-stdx %cmp_opt -o %n.%suffix %f %cmp_utest_opt
 // RUN-EXEC: %set_stdx_path %run %run_opt %n.%suffix %run_utest_opt %run_args
 import stdx.contract.macros.*
 
-@Contract [variable count: Int64 = 0]
+@Contract [
+    variable count: Int64 = 0
+    ensures count == 7
+]
 func covAuxDestructure(n: Int64): Int64 {
     var (a, b) = (1, 2)
     (a, b) = (b, a)
@@ -41,16 +46,16 @@ func covAuxDestructure(n: Int64): Int64 {
         let (c, d) = (a, b)
         count += c + d
     )
-    lam(matched) + count + a + b
+    lam(matched) + a + b
 }
 
 @Test
 class Test {
     @TestCase
     func testAuxDestructure() {
-        // After the swap a=2, b=1; the count becomes 1 (catch) + 3 (for-in)
-        // + 3 (ghost destructuring) = 7, and lam(nest(3)) = 8, so the result is
-        // 8 + 7 + 2 + 1 = 18.
-        @Expect(covAuxDestructure(3), 18)
+        // After the swap a=2, b=1 and lam(nest(3)) = 8, so the result is
+        // 8 + 2 + 1 = 11. The auxiliary `count` becomes 1 (catch) + 3 (for-in)
+        // + 3 (ghost destructuring) = 7, which the `ensures` clause checks.
+        @Expect(covAuxDestructure(3), 11)
     }
 }

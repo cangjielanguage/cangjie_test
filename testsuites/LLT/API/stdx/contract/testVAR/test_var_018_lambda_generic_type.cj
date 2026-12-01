@@ -10,7 +10,8 @@
 // lists at every comma, including the comma inside a generic argument
 // `HashMap<String, Int64>`, producing spurious shadowing diagnostics against
 // the contract `variable` (audit report 2 #28). A lambda whose parameter type
-// contains a generic comma must compile and the aux slot must be readable.
+// contains a generic comma must compile and the aux slot must be readable from
+// a `@ghost` block.
 // EXEC: %compiler %import-cangjie-stdx %cmp_opt -o %n.%suffix %f %cmp_utest_opt
 // RUN-EXEC: %set_stdx_path %run %run_opt %n.%suffix %run_utest_opt %run_args
 import stdx.contract.macros.*
@@ -19,7 +20,9 @@ import std.collection.*
 @Contract [variable v: Int64 = 0]
 func varLambdaGeneric(): Int64 {
     let f = { m: HashMap<String, Int64> => m.size }
-    return f(HashMap<String, Int64>()) + v
+    var r = 0
+    @ghost(r = f(HashMap<String, Int64>()) + v)
+    r
 }
 
 main() {

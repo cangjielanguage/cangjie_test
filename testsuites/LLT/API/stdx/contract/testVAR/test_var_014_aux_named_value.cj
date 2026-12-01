@@ -21,7 +21,9 @@ func g(x!: Int64): Int64 {
 
 @Contract [variable x: Int64 = 1]
 func auxValue(): Int64 {
-    return g(x: x)
+    var r = 0
+    @ghost(r = g(x: x))
+    r
 }
 
 main() {

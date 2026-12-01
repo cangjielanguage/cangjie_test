@@ -117,7 +117,9 @@ open class CovRichParent {
         throws [tbad] IllegalArgumentException if x < -100
     ]
     public open func scale(x: Int64): Int64 {
-        x + extra
+        var r = x
+        @ghost(r = x + extra)
+        r
     }
 
     @Contract [
@@ -136,11 +138,15 @@ open class CovRichParent {
     }
 
     protected func protPeek(): Int64 {
-        budget
+        var r = 0
+        @ghost(r = budget)
+        r
     }
 
     private func privPeek(): Int64 {
-        budget
+        var r = 0
+        @ghost(r = budget)
+        r
     }
 
     public func touch(): Int64 {
@@ -158,7 +164,9 @@ class CovRichChild <: CovRichParent {
     public init() {}
 
     public override func scale(y: Int64): Int64 {
-        y + extra
+        var r = y
+        @ghost(r = y + extra)
+        r
     }
 
     public override func tag(z: Int64): String {
@@ -185,7 +193,9 @@ open class CovVarParent {
         ensures r: r >= q
     ]
     public open func compute(q: Int64): Int64 {
-        q + tmp
+        var r = q
+        @ghost(r = q + tmp)
+        r
     }
 }
 
