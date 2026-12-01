@@ -221,4 +221,23 @@ class Test_SniRfc6066 {
         @Expect(recorder.waitFinished(), true)
         @Expect(handshakeSucceeded, false)
     }
+
+    /*
+     * A trailing-dot 'serverName' is subject to the same trailing-dot
+     * normalization on the verification side as the SNI name: the
+     * verification must match 'oss.PMS.com.' against the SAN
+     * 'oss.PMS.com' and succeed (mirrors Go crypto/x509 matchHostnames,
+     * which trims a trailing dot from the host before matching).
+     */
+    @TestCase
+    func testTrailingDotHostnamePassesVerification(): Unit {
+        let recorder = SniRecorder()
+        let port = recorder.start()
+        sleep(Duration.millisecond * 100)
+        let handshakeSucceeded = connectTo(port, serverName: "oss.PMS.com.", customCa: true)
+
+        @Expect(recorder.waitFinished(), true)
+        @Expect(handshakeSucceeded, true)
+        @Expect(recorder.observed(), "oss.PMS.com")
+    }
 }
