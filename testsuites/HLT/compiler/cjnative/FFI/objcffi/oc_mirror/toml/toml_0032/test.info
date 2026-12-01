@@ -8,6 +8,6 @@
  
 // LEVEL: 1
 // DEPENDENCE: test.toml test.h
-// (target_ios or target_ios_simulator) EXEC: %mirror_gen test.toml
-// (target_ios or target_ios_simulator) EXEC: %grep "test1" mirrors/cjworld/test.cj
-// (target_ios or target_ios_simulator) EXEC: %grep "test2" mirrors/cjworld/test.cj
+// (target_mac or target_ios or target_ios_simulator) EXEC: %mirror_gen test.toml
+// (target_mac or target_ios or target_ios_simulator) EXEC: %grep "test1" mirrors/cjworld/test.cj
+// (target_mac or target_ios or target_ios_simulator) EXEC: %grep "test2" mirrors/cjworld/test.cj
