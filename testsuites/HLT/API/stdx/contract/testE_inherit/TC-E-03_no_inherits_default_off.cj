@@ -44,6 +44,7 @@ interface IWallet {
     func deposit(n: Int64): Int64
 }
 
+@Contract []
 public class DwPlain <: IWallet {
     public var bal: Int64 = 0
     public init() {}

@@ -8,14 +8,14 @@
 
 /*
  * @TestCaseID: TC-D-48
- * @TestCaseName: stdx.contract — 检查顺序：入口 requires 先于不变式；异常出口不变式恰求值 1 次
+ * @TestCaseName: stdx.contract — 检查顺序：入口 requires 先于不变式；requires 违反不触发出口不变式检查
  * @TestCaseType: 功能测试
  * @Design Description: 验证入口顺序：requires → 记录 throws → 不变式；异常出口顺序：不变式 → throws。requires 违反时不变式入口不求值，异常出口求值恰 1 次
  * @Priority: P0
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 类不变式（含探针）+ 成员契约 requires amount > 0
  * @Brief: 2. bal=0 合法时以 amount=0 调用（仅 requires 违反）
- * @Expect: 先抛 ContractCheckRequiresException；探针：入口不变式未求值（requires 先于不变式），异常出口不变式求值恰 1 次（异常出口检查）。两者同时违反时最终传出哪个异常规格未定义，见澄清项 TC-H-05
+ * @Expect: 入口抛 ContractCheckRequiresException，方法体未执行；入口不变式未求值（requires 先于不变式），出口不变式亦不求值——requires 违反抛出的契约异常不构成异常出口，不触发出口不变式检查（探针为 0）
  */
 
 // LEVEL: 1
@@ -59,6 +59,6 @@ class TestOrderReq {
             caught = true
         }
         @Expect(caught, true)
-        @Expect(probeCount, 1)
+        @Expect(probeCount, 0)
     }
 }

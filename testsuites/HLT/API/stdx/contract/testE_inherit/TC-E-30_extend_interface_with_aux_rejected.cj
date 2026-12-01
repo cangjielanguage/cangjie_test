@@ -14,13 +14,12 @@
  * @Priority: P1
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译
  * @Brief: 1. I30 声明 variable；extend A <: I30 并编译
- * @Expect: 编译报错
+ * @Expect: 编译报错，报错信息含 extend 不得声明或继承类级辅助变量（extend type-level contracts cannot declare or inherit abstract variables）
  */
 
 // LEVEL: 2
 // EXEC-PIPE-1: %compiler %import-cangjie-stdx -lstdx.contract.runtime %cmp_opt %f -o %output 2>&1 | compare %f
-// ASSERT: scan abstract variable
-// ASSERT: scan extend
+// ASSERT: scan extend type-level contracts cannot declare or inherit abstract variables
 // ASSERT: scan-not core dumped
 
 import stdx.contract.macros.*
@@ -36,6 +35,7 @@ interface I30 {
     func m(): Unit
 }
 
+@Contract []
 extend ExtA30 <: I30 {
     public func m(): Unit {}
 }

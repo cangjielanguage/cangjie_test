@@ -38,6 +38,7 @@ interface PB {
     func m(): Unit
 }
 
+@Contract []
 public class PC <: PA & PB {
     public init() {}
 }

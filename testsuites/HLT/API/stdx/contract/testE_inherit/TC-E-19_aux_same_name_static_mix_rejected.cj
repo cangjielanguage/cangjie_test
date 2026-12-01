@@ -26,7 +26,7 @@
 import stdx.contract.macros.*
 
 @Contract[
-    variable x: Int64 = 0
+    static variable x: Int64 = 0
 ]
 interface PA {
     func m(): Unit
@@ -39,8 +39,10 @@ interface PB {
     func m(): Unit
 }
 
+@Contract []
 public class PC <: PA & PB {
     public init() {}
+    public func m(): Unit {}
 }
 
 main() {

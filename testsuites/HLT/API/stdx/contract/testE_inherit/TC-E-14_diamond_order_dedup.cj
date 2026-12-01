@@ -15,7 +15,7 @@
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. 菱形：A 声明 [IA]，B/C 各 inherits from A 并声明 [IB]/[IC]，D inherits from B, C 并声明 [ID]
  * @Brief: 2. D().touch() 触发全部检查，记录四个探针的全局序号
- * @Expect: 检查顺序 A→B→C→D（探针序号 IA→IB→IC→ID）；A 的探针在每个检查点恰求值 1 次（去重）
+ * @Expect: 检查顺序 A→B→C→D（入口与出口各按序检查）；A 的探针在每个检查点恰求值 1 次，单次调用共 2 次（入口 1 次 + 出口 1 次，去重）)
  */
 
 // LEVEL: 1
@@ -93,7 +93,7 @@ class TestDiamond {
         seq = 0
         cntIA = 0
         D().touch()
-        @Expect(cntIA, 1)
+        @Expect(cntIA, 2)
         @Expect(seqIA < seqIB, true)
         @Expect(seqIB < seqIC, true)
         @Expect(seqIC < seqID, true)

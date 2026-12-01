@@ -40,6 +40,7 @@ interface GStr {
     func m(): Unit
 }
 
+@Contract []
 public class GClash <: GAux & GStr {
     public init() {}
 }

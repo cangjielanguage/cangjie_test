@@ -15,7 +15,7 @@
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. Queue 声明实例/static 辅助变量与探针不变式，方法族 push/badPush/badTotal/badStatic/badPushThrow/pushAbort
  * @Brief: 2. 检查范围外的 @ghost 更新延迟暴露：protBad() 不抛，随后 push 入口拦截
- * @Expect: protBad() 不抛异常（基线 TC-D-24：protected 成员不在 on_public 检查范围）；push(1) 入口抛 ContractCheckInvariantException，方法体未执行，探针记录入口读值为 -1
+ * @Expect: protBad() 不抛异常（基线 TC-D-24：protected 成员不在 on_public 检查范围）；push(1) 入口抛 ContractCheckInvariantException，方法体未执行；入口按先静后实检查（static 读 total、实例读 size），实例不变式读值为 -1
  */
 
 // LEVEL: 1
@@ -117,6 +117,7 @@ class TestQ59 {
             caught = true
         }
         @Expect(caught, true)
-        @Expect(probeReads[0], -1)
+        @Expect(probeReads[1], -1)
+        @Expect(probeCount, 2)
     }
 }

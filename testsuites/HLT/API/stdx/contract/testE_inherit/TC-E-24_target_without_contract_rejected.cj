@@ -14,12 +14,13 @@
  * @Priority: P1
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译
  * @Brief: 1. PlainBase 无 @Contract；子类 inherits from PlainBase 并编译
- * @Expect: 编译报错
+ * @Expect: 编译报错（诊断指向目标类型未携带 @Contract，而非展开顺序/元数据缺失）
  */
 
 // LEVEL: 2
 // EXEC-PIPE-1: %compiler %import-cangjie-stdx -lstdx.contract.runtime %cmp_opt %f -o %output 2>&1 | compare %f
-// ASSERT: scan contract inheritance metadata could not be persisted
+// ASSERT: scan @Contract
+// ASSERT: scan-not metadata is unavailable
 // ASSERT: scan-not core dumped
 
 import stdx.contract.macros.*

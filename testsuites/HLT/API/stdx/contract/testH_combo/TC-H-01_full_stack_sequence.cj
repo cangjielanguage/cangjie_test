@@ -92,8 +92,8 @@ public class Acct {
 class TestFullStack {
     @TestCase
     func probeSequenceMatchesSpec() {
-        logN = 0
         let acc = Acct()
+        logN = 0
         let r = acc.deposit(3)
         @Expect(r, 3)
         // 入口: 1,2,3,4,5；三轮 8,9 ×3；退出检查 8；出口 4,5,6,7

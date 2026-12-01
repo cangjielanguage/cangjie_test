@@ -19,18 +19,18 @@
 
 // LEVEL: 2
 // EXEC-PIPE-1: %compiler %import-cangjie-stdx -lstdx.contract.runtime %cmp_opt %f -o %output 2>&1 | compare %f
-// ASSERT: scan contract
-// ASSERT: scan interop
+// ASSERT: scan @Contract is not supported on
+// ASSERT: scan interop types
 // ASSERT: scan-not core dumped
 
 import stdx.contract.macros.*
 
-@C
 @Contract[
-    invariant size >= 0
+    invariant v >= 0
 ]
-public class InteropHost {
-    public var size: Int64 = 0
+@C
+public struct InteropS {
+    public var v: Int64 = 0
     public init() {}
 }
 

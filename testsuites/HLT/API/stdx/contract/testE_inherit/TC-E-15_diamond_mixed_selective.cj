@@ -15,7 +15,7 @@
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
  * @Brief: 1. A 声明 [IA][IA2]；B 改为 inherits invariant A.IA（选择性）；C 保持 inherits from A；D 双继承
  * @Brief: 2. D().touch() 记录探针序号
- * @Expect: 顺序：IA（经 B）→ IA2（经 C）→ ID；IA 不重复检查（探针恰 1 次）
+ * @Expect: 顺序：IA（经 B）→ IA2（经 C）→ ID；IA 在每个检查点不重复（单次调用共 2 次：入口 1 次 + 出口 1 次）)
  */
 
 // LEVEL: 1
@@ -85,7 +85,7 @@ class TestDiamondMixed {
         seq = 0
         cntIA = 0
         D2().touch()
-        @Expect(cntIA, 1)
+        @Expect(cntIA, 2)
         @Expect(seqIA < seqIA2, true)
         @Expect(seqIA2 < seqID, true)
     }

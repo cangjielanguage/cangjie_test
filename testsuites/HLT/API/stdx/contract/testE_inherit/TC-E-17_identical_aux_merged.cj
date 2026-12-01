@@ -38,6 +38,7 @@ interface MB {
     func get(): Int64
 }
 
+@Contract []
 public class MC <: MA & MB {
     public init() {}
 
