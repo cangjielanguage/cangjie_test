@@ -9,7 +9,7 @@
 // CT-CLS-006: `@ghost` blocks in a static member function or `static init` may
 // not access instance auxiliary variables.
 // EXEC-PIPE-1: %compiler %import-cangjie-stdx %cmp_opt %f -o %output 2>&1 | compare %f
-// ASSERT: scan instance auxiliary variable `stored` cannot be accessed from a static context
+// ASSERT: scan instance auxiliary variable `stored` cannot be accessed from a static context (including `@ghost` blocks)
 // ASSERT: scan-not core dumped
 
 import stdx.contract.macros.*

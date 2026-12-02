@@ -11,7 +11,7 @@
 // is not in the consumer's in-memory registry; the explicit
 // `inherits from inhmetaa.PersistBase` clause can only resolve by loading
 // `inhmetaa.PersistBase.cmeta` from CANGJIE_STDX_CONTRACT_META_DIR (without the
-// record the compile fails with "parent contract metadata is unavailable").
+// record the compile fails with "cannot resolve contract metadata").
 // The consumer carries its own package identity (inhconsumer), so the parent
 // reference must be package-qualified: a bare name would be rejected as a
 // foreign-package record. The loaded `requires` is merged onto the child's

@@ -17,7 +17,7 @@
 // EXEC: CANGJIE_STDX_CONTRACT_META_DIR=%n_meta CANGJIE_STDX_CONTRACT_PKG_NAME=covmeta2 %compiler %import-cangjie-stdx %cmp_opt cov_meta_lib_p2.cj --output-type=staticlib -o lib%n_cm2.a
 // EXEC-PIPE-1: CANGJIE_STDX_CONTRACT_META_DIR=%n_meta CANGJIE_STDX_CONTRACT_PKG_NAME=covmetacons %compiler %import-cangjie-stdx %cmp_opt --import-path . -L . -l %n_cm1 -l %n_cm2 %f -o %output 2>&1 | compare %f
 // ASSERT: scan ambiguous contract metadata
-// ASSERT: scan parent contract metadata is unavailable
+// ASSERT: scan cannot resolve contract metadata for `Amb`
 // ASSERT: scan-not core dumped
 
 import stdx.contract.macros.*

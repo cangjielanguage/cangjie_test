@@ -15,7 +15,7 @@
 // ASSERT: scan @Contract has no effect on enum declarations
 // ASSERT: scan @Contract supports functions, methods, properties, classes, and structs
 // ASSERT: scan expected a function contract clause, got get
-// ASSERT: scan parent contract metadata is unavailable for `CovNegAnyIface`
+// ASSERT: scan cannot resolve contract metadata for `CovNegAnyIface`
 // ASSERT: scan-not core dumped
 
 import stdx.contract.macros.*

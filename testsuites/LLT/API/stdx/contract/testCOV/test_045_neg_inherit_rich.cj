@@ -11,7 +11,7 @@
 // EXEC-PIPE-1: %compiler %import-cangjie-stdx %cmp_opt %f -o %output 2>&1 | compare %f
 // ASSERT: scan wrong number of type arguments for `CovNegGen`
 // ASSERT: scan inheritance reference does not match a declared parent type
-// ASSERT: scan parent contract metadata is unavailable for `CovNegPlain`
+// ASSERT: scan cannot resolve contract metadata for `CovNegPlain`
 // ASSERT: scan must be declared `open` to inherit invariants
 // ASSERT: scan no inherited invariant matches the requested name
 // ASSERT: scan extend type-level contracts cannot declare or inherit abstract variables
