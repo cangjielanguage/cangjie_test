@@ -14,4 +14,4 @@
 foreign{ 
 enum A{AA(Int16)}
 }
-// ASSERT: scan parse_illegal_modifier_in_scope
+// ASSERT: scan sema_unexpected_wrapper
