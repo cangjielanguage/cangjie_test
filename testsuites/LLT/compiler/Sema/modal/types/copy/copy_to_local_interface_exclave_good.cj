@@ -25,6 +25,9 @@ exclave func nestedFull(x: S): ??I @local! { x }
 exclave func nestedHalf(x: S): ??I @local? { x }
 func blockFull(x: S): I @local! { exclave { x } }
 func blockHalf(x: S): I @local? { exclave { x } }
+exclave func externalFull(x: S @local!): I @local! { x }
+func optionalValue(): ?Int64 @local! { 1 }
+func nestedValue(x: Int64 @local!): ??Int64 @local! { x }
 func read(x: ?I @local?): Int64 {
     match (x) {
         case Some(v) => v.value()
@@ -37,8 +40,17 @@ func readNested(x: ??I @local?): Int64 {
         case None => -1
     }
 }
+func readNestedValue(x: ??Int64 @local?): Int64 {
+    match (x) {
+        case Some(Some(v)) => v
+        case _ => -1
+    }
+}
 main(): Int64 {
     let x = S(7)
+    let localValue: S @local! = S(42)
+    if (externalFull(localValue).value() != 42 || (optionalValue() ?? 0) != 1 ||
+        readNestedValue(nestedValue(2)) != 2) { return 1 }
     if (full(x).value() != 7 || half(x).value() != 7 || blockFull(x).value() != 7 ||
         blockHalf(x).value() != 7 || read(optionalFull(x)) != 7 || read(optionalHalf(x)) != 7 ||
         readNested(nestedFull(x)) != 7 || readNested(nestedHalf(x)) != 7) { return 1 }

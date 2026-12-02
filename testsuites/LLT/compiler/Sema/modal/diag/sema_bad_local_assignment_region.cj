@@ -23,26 +23,15 @@ func externalBaseReceivesInternal(pc: C@local!) {
     pc.d = d
 }
 
-func internalReceivesExternal(pc: C@local!) {
-    var d: D@local! = D()
-    d = pc.d
-}
-
 main() {}
+
 /* SCAN
-error: cannot assign internal @local! to expression of 'external Class-D @local!' type
-  ==> assign_external_internal_message.cj:23:5:
+error: cannot assign internal @local! expression to expression of 'external Class-D @local!' type
+  ==> sema_bad_local_assignment_region.cj:23:5:
    | 
 23 |     pc.d = d
    |     ^^^^^^^^ 
    | 
 
-error: cannot assign external @local! to expression of 'internal Class-D @local!' type
-  ==> assign_external_internal_message.cj:28:5:
-   | 
-28 |     d = pc.d
-   |     ^^^^^^^^ 
-   | 
-
-2 errors generated, 2 errors printed.
+1 error generated, 1 error printed.
 */

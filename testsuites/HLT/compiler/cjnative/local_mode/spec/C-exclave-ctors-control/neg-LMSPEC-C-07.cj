@@ -8,14 +8,14 @@
 
 // LEVEL: 0
 // EXEC-PIPE-1: %compiler %cmp_opt --experimental --enable-local-mode %f  2>&1 | compare %f
-// ASSERT: scan cannot assign internal @local! to expression of
+// ASSERT: scan cannot assign internal @local! expression to expression of
 
 // neg-LMSPEC-C-07: Outside exclave, an internal local! right-hand side assigned to an external left-hand side is rejected
 // Intent: Pin that the internal-to-external assignment ban holds without the exclave wrapper — a.name = newName with newName declared in the function body fails to compile, which is exactly what the exclave form exists to permit; acceptance turns this case red.
 // Steps:
 //   1. Declare: modifyOut(a: P @local!) holding newName: String @local! = "Junior" declared in the body.
 //   2. Trigger: a.name = newName directly in the body (no exclave).
-//   3. Assert: compile must fail, scan "cannot assign internal @local! to expression of".
+//   3. Assert: compile must fail, scan "cannot assign internal @local! expression to expression of".
 
 class P {
     var name: String

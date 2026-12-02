@@ -4,15 +4,21 @@
 //
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
-// Returning an internal local value as a non copy interface type would box it in the current region.
 // ERRCHECK: %compiler %local %f -Woff all %diag_json 2>&1
 
-func maybe(): ToString @local? {
-    let n: Int64 @local? = 1
-    n
+interface I {}
+
+struct S <: I {
+    let text: String
+    exclave init(this @local!, text: String @local!) { this.text = text }
+}
+
+func maybe(): I @local? {
+    let value = S("local") @local!
+    value
 }
 
 main() {}
 
-// ASSERT: scan-1 "DiagKind": "sema_internal_local_return",
+// ASSERT: scan-1 "DiagKind": "sema_internal_local_half_return",
 // ASSERT: scan "Errors": 1,

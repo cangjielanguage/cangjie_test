@@ -24,4 +24,4 @@ main(): Int64 {
     }
     return 1
 }
-// ASSERT: scan sema_expr_in_forin_must_has_iterator
+// ASSERT: scan sema_incompatible_func_body_and_return_type

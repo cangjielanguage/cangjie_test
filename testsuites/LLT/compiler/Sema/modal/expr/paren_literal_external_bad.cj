@@ -34,5 +34,5 @@ func optionalTuple(p: C @local!) {
 
 main() {}
 
-// ASSERT: scan-6 "DiagKind": "sema_bad_local_assignment",
+// ASSERT: scan-6 "DiagKind": "sema_mismatched_types",
 // ASSERT: scan "Errors": 6,

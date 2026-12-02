@@ -6,6 +6,11 @@
 
 // EXEC: %compiler %local %f -o %output
 
+class LocalOnly {
+    let value = 0
+    exclave init(this @local!) {}
+}
+
 class C {
     var n = 0
     init() {}
@@ -13,6 +18,11 @@ class C {
         exclave {
             n = 0
         }
+    }
+
+    func make(this @local!): Int64 {
+        let value = LocalOnly()
+        value.value
     }
 }
 
@@ -24,5 +34,6 @@ func run() {
 
 main(): Int64 {
     run()
-    0
+    let c = C() @local!
+    c.make()
 }

@@ -4,9 +4,6 @@
 //
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
-// A branching expr with an external @local! result branch is inferred as @local?, which cannot be
-// narrowed to @local!.
-
 // ERRCHECK: %compiler %local %f -Woff all %diag_json 2>&1
 
 func ifBranch(c: Bool, a: String @local!) {
@@ -24,8 +21,21 @@ func tryBranch(a: String @local!) {
     let x: String @local! = try { "x" } catch (_: Exception) { a }
 }
 
+class C {
+    init() {}
+    init(this @local!) { exclave {} }
+}
+
+func coalescingLeftBranch(value: ?C @local!) {
+    let x: C @local! = value ?? C()
+}
+
+func coalescingRightBranch(value: C @local!) {
+    let none: ?C @local! = None
+    let x: C @local! = none ?? value
+}
+
 main() {}
 
-// ASSERT: scan-3 "DiagKind": "sema_bad_local_assignment",
-// ASSERT: scan-3 "Message": "cannot assign external @local?
-// ASSERT: scan "Errors": 3,
+// ASSERT: scan-5 "DiagKind": "sema_mismatched_types",
+// ASSERT: scan "Errors": 5,

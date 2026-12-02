@@ -12,12 +12,6 @@ class F {
         exclave {}
     }
 }
-
-func halfReturn(): F @local? {
-    let b: F @local? = F()
-    b
-}
-
 func fullReturn(): F @local! {
     F()
 }
@@ -25,19 +19,12 @@ func fullReturn(): F @local! {
 main() {}
 
 /* SCAN
-error: cannot return expression of internal @local? mode
-  ==> sema_internal_local_return.cj:18:5:
-   | 
-18 |     b
-   |     ^ 
-   | 
-
 error: cannot return expression of internal @local! mode
-  ==> sema_internal_local_return.cj:22:5:
+  ==> sema_internal_local_return.cj:16:5:
    | 
-22 |     F()
+16 |     F()
    |     ^^^ 
    | 
 
-2 errors generated, 2 errors printed.
+1 error generated, 1 error printed.
 */
