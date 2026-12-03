@@ -8,13 +8,14 @@
 
 // COV-040: `@Contract` attached to unsupported declaration kinds (enum,
 // local `let` via callable clauses, function via property clauses), a
-// top-level function declaring an `inherits` clause, and an unparseable
-// `@ghost` block.
+// top-level function declaring an `inherits` clause (which takes the
+// standalone path and reports unavailable parent metadata), and an
+// unparseable `@ghost` block.
 // EXEC-PIPE-1: %compiler %import-cangjie-stdx %cmp_opt %f -o %output 2>&1 | compare %f
 // ASSERT: scan @Contract has no effect on enum declarations
 // ASSERT: scan @Contract supports functions, methods, properties, classes, and structs
 // ASSERT: scan expected a function contract clause, got get
-// ASSERT: scan inherited function contracts require an enclosing type contract
+// ASSERT: scan parent contract metadata is unavailable for `CovNegAnyIface`
 // ASSERT: scan-not core dumped
 
 import stdx.contract.macros.*
