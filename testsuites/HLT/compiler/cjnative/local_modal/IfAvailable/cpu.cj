@@ -1,8 +1,10 @@
-// Copyright (c) Huawei Technologies Co., Ltd. 2026. All rights reserved.
-// This source file is part of the Cangjie project, licensed under Apache-2.0
-// with Runtime Library Exception.
-//
-// See https://cangjie-lang.cn/pages/LICENSE for license information.
+/*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2025. All rights reserved.
+ * This source file is part of the Cangjie project, licensed under Apache-2.0
+ * with Runtime Library Exception.
+ *
+ * See https://cangjie-lang.cn/pages/LICENSE for license information.
+ */
 
 // [看护点]: compute 的双实现同包编译进应用二进制，由 @IfAvailable 运行期门控二选一。
 //   - computeLocal：local-mode 实现（local! 对象、local 数组、跨函数传递 local! 引用），

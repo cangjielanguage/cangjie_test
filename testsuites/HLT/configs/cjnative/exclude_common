@@ -116,66 +116,42 @@ API/compress/TarMalformed/test_tar_checksum_variants.cj
 API/compress/GnuTarCorpus/test_pax_time_semantics.cj
 API/compress/TarExtractSecurity/test_tar_extract_entry_semantics.cj
 API/compress/TarWriterEdge/test_tar_writer_injection.cj
-API/net/TcpSocket/test_tcp_timeout.cj
-API/net/UdpSocket/test_udp_communication.cj
-API/net/RawSocket/test_rawsocket.cj
-API/net/TcpSocket/test_tcp_socket_options.cj
-API/net/TcpSocket/test_tcp_edge_cases.cj
-API/net/UdpSocket/test_udp_edge_cases.cj
-API/net/IPPrefix/test_ipprefix_parse_semantics.cj
-API/net/IPPrefix/test_ipprefix_len_lexical.cj
-API/net/IPSocketAddress/test_ipsocketaddr_parse_ported.cj
-API/net/TcpSocket/test_tcp_timeout_semantics.cj
-API/net/TcpSocket/test_tcp_zone_connect.cj
-API/net/TcpSocket/test_tcp_sockopt_ported.cj
-API/net/TcpSocket/test_tcp_state_ported.cj
-API/net/TcpSocket/test_tcp_reuse_semantics.cj
-API/net/TcpSocket/test_tcp_gc_semantics_ported.cj
-API/std/net/IPPrefix/test_ipprefix_parse_semantics.cj
-API/std/net/RawSocket/test_rawsocket.cj
-API/std/net/RawSocket/test_rawsocket_flags.cj
-API/std/net/TcpSocket/test_tcp_backlog_close_ported.cj
-API/std/net/TcpSocket/test_tcp_edge_cases.cj
-API/std/net/TcpSocket/test_tcp_gc_semantics_ported.cj
-API/std/net/TcpSocket/test_tcp_leak_paths_ported.cj
-API/std/net/TcpSocket/test_tcp_socket_options.cj
-API/std/net/TcpSocket/test_tcp_sockopt_ported.cj
-API/std/net/TcpSocket/test_tcp_state_ported.cj
-API/std/net/TcpSocket/test_tcp_timeout_semantics.cj
-API/std/net/UdpSocket/test_udp_communication.cj
-API/std/net/UdpSocket/test_udp_edge_cases.cj
-API/std/net/IPPrefix/test_ipprefix_parse_semantics.cj
-API/std/net/TcpSocket/test_tcp_close_race.cj
-API/std/net/UdpSocket/test_udp_connect_filter.cj
-API/std/collection/ArrayListEdge/test_arraylist_bound_ops.cj
-API/std/collection/ArrayListEdge/test_arraylist_remove_range.cj
-API/std/collection/CallbackEdge/test_collection_callback_atomicity.cj
-API/std/collection/CopyCtorInjectionEdge/test_copy_ctor_size_trust.cj
-API/std/collection/EntryViewEdge/test_collection_entryview_removeif.cj
-API/std/collection/IntersperseEdge/test_collection_intersperse_edge.cj
-API/std/collection/IterContract/test_iterator_adversarial.cj
-API/std/collection/ModelDiffCorpus/test_model_arrayqueue.cj
-API/std/collection/SortThrowEdge/test_sort_paths_throw_scan.cj
-API/std/collection/SortThrowEdge/test_sortby_comparator_throw.cj
-API/std/collection/SrcInjectionEdge/test_collection_src_injection.cj
-API/std/collection/DequeFamilyEdge/test_deque_family.cj
-API/std/collection/DocConformanceEdge/test_doc_conformance.cj
-API/std/collection/ThrowSweepEdge/test_collection_removeif_throw_sweep.cj
-API/compress/GoCorpus/test_go_sparse_formats.cj
-API/compress/TarExtractSecurity/test_tar_quirks_extract.cj
-API/compress/TarMalformed/test_tar_negative_fields.cj
-API/compress/TarExtractSecurity/test_tar_conflict_extract.cj
-API/compress/TarMalformed/test_tar_pax_malformed.cj
-API/compress/TarExtractSecurity/test_targzip_multimember.cj
-API/compress/TarMalformed/test_tar_malformed.cj
-API/compress/TarWriterEdge/test_tar_write_edge.cj
-API/compress/TarInterop/test_tar_foreign_archive.cj
-API/compress/TarWriterEdge/test_tar_write_read_closure.cj
-API/compress/TarWriterEdge/test_tar_issue_regressions.cj
-API/compress/TarExtractSecurity/test_tar_device_names.cj
-API/compress/zlib/test_zlib_stream_close_semantics.cj
-API/compress/zlib/test_zlib_flush_visibility.cj
-API/compress/zlib/test_zlib_structured_fuzz.cj
-API/compress/zlib/test_zlib_multimember_gzip.cj
-API/compress/zlib/test_zlib_issue_regressions.cj
-API/compress/zlib/test_zlib_gzip_header_variants.cj
+
+# https://gitcode.com/Cangjie/cangjie_compiler/issues/1384
+compiler/cjnative/local_mode/spec/B-decls-modal-values/neg-LMSPEC-B-17.cj
+# https://gitcode.com/Cangjie/cangjie_compiler/issues/1424
+compiler/cjnative/local_mode/spec/B-decls-modal-values/TC-LMSPEC-B-07.cj
+# https://gitcode.com/Cangjie/cangjie_compiler/issues/1425
+compiler/cjnative/local_mode/spec/E-appendix1-expr-upper/TC-LMSPEC-E-33.cj
+# https://gitcode.com/Cangjie/cangjie_compiler/issues/1385
+compiler/cjnative/local_mode/spec/F-appendix1-expr-lower/neg-LMSPEC-F-36.cj
+# https://gitcode.com/Cangjie/cangjie_compiler/issues/1377
+compiler/cjnative/local_mode/spec/F-appendix1-expr-lower/neg-LMSPEC-F-40.cj
+# https://gitcode.com/Cangjie/cangjie_compiler/issues/1428
+compiler/cjnative/local_mode/spec/B-decls-modal-values/TC-LMSPEC-B-12.cj
+# https://gitcode.com/Cangjie/cangjie_compiler/issues/1430
+compiler/cjnative/local_mode/spec/F-appendix1-expr-lower/TC-LMSPEC-F-42.cj
+# https://gitcode.com/Cangjie/cangjie_compiler/issues/1348
+regression/local_mode/gc-issue-1348-copyable-struct-iface-member-churn.cj
+# https://gitcode.com/Cangjie/cangjie_compiler/issues/1376
+regression/local_mode/gc-issue-1376-generic-extend-copyable-scope.cj
+# https://gitcode.com/Cangjie/cangjie_compiler/issues/1377
+regression/local_mode/gc-issue-1377-coalescing-external-smuggle.cj
+# https://gitcode.com/Cangjie/cangjie_compiler/issues/1378
+regression/local_mode/gc-issue-1378-composite-arg-check-exempt.cj
+# https://gitcode.com/Cangjie/cangjie_compiler/issues/1380
+regression/local_mode/gc-issue-1380-this-call-modal-bypass.cj
+# https://gitcode.com/Cangjie/cangjie_compiler/issues/1381
+regression/local_mode/gc-issue-1381-unannotated-decl-local-ctor-bind.cj
+# https://gitcode.com/Cangjie/cangjie_compiler/issues/1382
+regression/local_mode/gc-issue-1382-ctor-external-local-arg-uaf.cj
+# https://gitcode.com/Cangjie/cangjie_compiler/issues/1383
+regression/local_mode/gc-issue-1383-copyable-struct-method-binding.cj
+# https://gitcode.com/Cangjie/cangjie_compiler/issues/1384
+regression/local_mode/gc-issue-1384-nested-default-outer-param-escape.cj
+# https://gitcode.com/Cangjie/cangjie_compiler/issues/1385
+regression/local_mode/gc-issue-1385-range-sugar-internal-escape.cj
+# https://gitcode.com/Cangjie/cangjie_compiler/issues/1389
+regression/local_mode/gc-issue-1389-match-tuple-external-escape.cj
+# https://gitcode.com/Cangjie/cangjie_compiler/issues/1391
+regression/local_mode/gc-issue-1391-localq-return-bare-ctor-expr.cj
