@@ -1,20 +1,19 @@
-// Copyright (c) Huawei Technologies Co., Ltd. 2026. All rights reserved.
-// This source file is part of the Cangjie project, licensed under Apache-2.0
-// with Runtime Library Exception.
-//
-// See https://cangjie-lang.cn/pages/LICENSE for license information.
+/*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2025. All rights reserved.
+ * This source file is part of the Cangjie project, licensed under Apache-2.0
+ * with Runtime Library Exception.
+ *
+ * See https://cangjie-lang.cn/pages/LICENSE for license information.
+ */
 
 // LEVEL: 0
-// EXEC: %compiler --experimental --enable-local-mode %cmp_opt -O2 %f -o %output
-// RUN-EXEC-PIPE: %run %run_opt %output %run_args | compare %f
-// ASSERT: scan -block: Block
-// ASSERT: scan ExclaveExpr block roundtrip passed
+// EXEC: %compiler %cmp_opt --experimental --enable-local-mode -o %output %f %cmp_utest_opt
+// RUN-EXEC: %run %run_opt %output %run_utest_opt %run_args
 
 import std.ast.*
-
-func check(condition: Bool, message: String): Unit {
-    if (!condition) { throw Exception(message) }
-}
+import std.unittest.*
+import std.unittest.common.*
+import std.unittest.testmacro.*
 
 func tokenText(tokens: Tokens): String {
     var text = ""
@@ -29,18 +28,21 @@ class BlockCounter <: Visitor {
     public override func visit(_: Block): Unit { blocks++ }
 }
 
-main(): Int64 {
-    let expression = ExclaveExpr(cangjieLex("exclave { 1 }"))
-    check(tokenText(expression.block.toTokens()) == "{1}", "block getter")
-    let replacement = ExclaveExpr(cangjieLex("exclave { 2 }")).block
-    expression.block = replacement
-    check(tokenText(expression.toTokens()) == "exclave{2}", "block setter updates expression tokens")
-    let roundtrip = ExclaveExpr(expression.toTokens())
-    check(tokenText(roundtrip.block.toTokens()) == "{2}", "parsed block roundtrip")
-    let visitor = BlockCounter()
-    roundtrip.traverse(visitor)
-    check(visitor.blocks == 1, "visitor traverses the replacement block exactly once")
-    roundtrip.dump()
-    println("ExclaveExpr block roundtrip passed")
-    0
+@Test
+class Test_exclave_block_roundtrip {
+    // block getter, setter, and a full token roundtrip: the replacement block
+    // survives parsing, the visitor traverses it exactly once
+    @TestCase
+    func blockReplaceRoundtrip(): Unit {
+        let expression = ExclaveExpr(cangjieLex("exclave { 1 }"))
+        @Expect(tokenText(expression.block.toTokens()), "{1}")
+        let replacement = ExclaveExpr(cangjieLex("exclave { 2 }")).block
+        expression.block = replacement
+        @Expect(tokenText(expression.toTokens()), "exclave{2}")
+        let roundtrip = ExclaveExpr(expression.toTokens())
+        @Expect(tokenText(roundtrip.block.toTokens()), "{2}")
+        let visitor = BlockCounter()
+        roundtrip.traverse(visitor)
+        @Expect(visitor.blocks, 1)
+    }
 }

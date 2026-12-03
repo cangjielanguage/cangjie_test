@@ -1,40 +1,39 @@
-// Copyright (c) Huawei Technologies Co., Ltd. 2026. All rights reserved.
-// This source file is part of the Cangjie project, licensed under Apache-2.0
-// with Runtime Library Exception.
-//
-// See https://cangjie-lang.cn/pages/LICENSE for license information.
+/*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2025. All rights reserved.
+ * This source file is part of the Cangjie project, licensed under Apache-2.0
+ * with Runtime Library Exception.
+ *
+ * See https://cangjie-lang.cn/pages/LICENSE for license information.
+ */
 
 // LEVEL: 0
-// EXEC: %compiler --experimental --enable-local-mode %cmp_opt -O2 %f -o %output
-// RUN-EXEC: %run %run_opt %output %run_args
+// EXEC: %compiler %cmp_opt --experimental --enable-local-mode -o %output %f %cmp_utest_opt
+// RUN-EXEC: %run %run_opt %output %run_utest_opt %run_args
 
 import std.ast.*
+import std.unittest.*
+import std.unittest.common.*
+import std.unittest.testmacro.*
 
-func check(condition: Bool, message: String): Unit {
-    if (!condition) { throw Exception(message) }
-}
-
-func rejectComma(node: ThisParam, invalid: Token): Unit {
-    let original = node.comma
-    var rejected = false
-    try { node.comma = invalid }
-    catch (error: ASTException) {
-        rejected = true
-        check(error.message == "Illegal token kind: expected '${TokenKind.COMMA}', got '${invalid.kind}'.",
-            "comma must use the common token diagnostic")
+@Test
+class Test_this_param_comma_validation {
+    // the comma prop accepts a positioned COMMA token and rejects every other
+    // kind with the common token diagnostic, keeping the previous comma on
+    // rejection
+    @TestCase
+    func commaValidation(): Unit {
+        let node = ThisParam()
+        let comma = Token(TokenKind.COMMA).addPosition(1, 2, 3)
+        node.comma = comma
+        @Expect(node.comma == comma, true)
+        var e = @ExpectThrows[ASTException](node.comma = Token(TokenKind.IDENTIFIER, "value"))
+        @Expect(e?.message, Some("Illegal token kind: expected '${TokenKind.COMMA}', got '${TokenKind.IDENTIFIER}'."))
+        @Expect(node.comma == comma, true)
+        var e2 = @ExpectThrows[ASTException](node.comma = Token(TokenKind.ADD))
+        @Expect(e2?.message, Some("Illegal token kind: expected '${TokenKind.COMMA}', got '${TokenKind.ADD}'."))
+        @Expect(node.comma == comma, true)
+        var e3 = @ExpectThrows[ASTException](node.comma = Token())
+        @Expect(e3?.message, Some("Illegal token kind: expected '${TokenKind.COMMA}', got '${TokenKind.ILLEGAL}'."))
+        @Expect(node.comma == comma, true)
     }
-    check(rejected, "wrong comma kind must be rejected")
-    check(node.comma == original, "rejected assignment must retain the previous comma")
-}
-
-main(): Int64 {
-    let node = ThisParam()
-    let comma = Token(TokenKind.COMMA).addPosition(1, 2, 3)
-    node.comma = comma
-    check(node.comma == comma, "valid comma and position")
-    rejectComma(node, Token(TokenKind.IDENTIFIER, "value"))
-    rejectComma(node, Token(TokenKind.ADD))
-    rejectComma(node, Token())
-    println("ThisParam comma validation passed")
-    0
 }
