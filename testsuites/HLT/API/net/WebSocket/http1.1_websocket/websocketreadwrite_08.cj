@@ -68,7 +68,7 @@ class Testwebsocketreadwrite_08 {
             @Expect(frame1.payload[..2], [3u8, 232u8])
             @Expect(String.fromUtf8(frame1.payload[2..]), "normal")
             sleep(Duration.millisecond * 100)
-            websocketServer.write(CloseWebFrame, Array<UInt8>(124, repeat: 10))
+            websocketServer.write(CloseWebFrame, Array<UInt8>(124, repeat: 12))
             try {
                 websocketServer.write(BinaryWebFrame, Array<UInt8>(4097, repeat: 10))
             } catch (e: WebSocketException) {
@@ -116,7 +116,7 @@ class Testwebsocketreadwrite_08 {
         var frame2 = websocket.read()
         @Expect(frame2.fin, true)
         @Expect(frame2.frameType, CloseWebFrame)
-        @Expect(frame2.payload[0..], Array<UInt8>(124, repeat: 10))
+        @Expect(frame2.payload[0..], Array<UInt8>(124, repeat: 12))
         try {
             websocket.write(TextWebFrame, Array<UInt8>(4096, repeat: 10))
         } catch (e: WebSocketException) {
