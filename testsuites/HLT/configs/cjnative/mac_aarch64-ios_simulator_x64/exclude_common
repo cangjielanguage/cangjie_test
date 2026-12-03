@@ -36,3 +36,6 @@ compiler/cjnative/FFI/objcffi/glue_code/oc_impl/impl_func_pointer_0015
 
 # https://gitcode.com/Cangjie/cangjie_test/issues/526
 Runtime/cjnative/runtime/GC/cjEnableGC
+
+# stdx.contract is not supported on cross-compilation targets
+API/stdx/contract

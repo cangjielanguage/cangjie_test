@@ -13,7 +13,7 @@
  * @Design Description: 验证：以 inherits <子句> <T>.<name> 选择性继承单一契约，效果等价于在本类型/成员上声明
  * @Priority: P1
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
- * @Brief: 1. 子类（统一实现 deposit 为 bal += n; return bal，父类型 IWallet 已有对应命名契约）
+ * @Brief: 1. 子类（统一实现 deposit 为 bal += n; return bal，父类型 IWallet 已有对应命名契约，接口不声明类型级 variable 以避免辅助变量自动继承依赖）
  * @Brief: 2. 成员前 inherits throws IWallet.t1；deposit(LIMIT+1)（条件真）且实现正常返回
  * @Expect: 抛 ContractCheckThrowsException
  */
@@ -32,7 +32,6 @@ class MyExc <: Exception {
 
 @Contract[
     invariant [Inv] bal >= 0
-    variable base: Int64 = 0
 ]
 interface IWallet {
     @Contract[

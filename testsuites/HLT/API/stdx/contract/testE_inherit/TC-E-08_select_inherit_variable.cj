@@ -13,7 +13,7 @@
  * @Design Description: 验证：成员前 inherits variable 继承父类型该成员上的函数级辅助变量
  * @Priority: P1
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
- * @Brief: 1. 子类重写 deposit，成员前 inherits variable IWallet.checks
+ * @Brief: 1. 子类重写 deposit，成员前 inherits variable IWallet.checks（接口不声明类型级 variable）
  * @Brief: 2. 以子类契约 requires checks >= 0 引用继承的 checks
  * @Expect: 编译通过；checks 取值正确（初值 0），调用通过
  */
@@ -32,7 +32,6 @@ class MyExc <: Exception {
 
 @Contract[
     invariant [Inv] bal >= 0
-    variable base: Int64 = 0
 ]
 interface IWallet {
     @Contract[

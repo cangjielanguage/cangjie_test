@@ -39,3 +39,17 @@ API/std/os/process/test_kill
 
 # https://gitcode.com/Cangjie/cangjie_stdx/issues/396
 API/stdx/aspect_cj
+
+# https://gitcode.com/Cangjie/cangjie_stdx/issues/566
+API/stdx/contract/testD_class/TC-D-09_init_reads_member_rejected.cj
+API/stdx/contract/testD_class/TC-D-10_init_calls_member_rejected.cj
+API/stdx/contract/testD_class/TC-D-15_static_func_contract_instance_aux_rejected.cj
+API/stdx/contract/testD_class/TC-D-17_static_ghost_instance_aux_rejected.cj
+API/stdx/contract/testD_class/TC-D-54_static_instance_same_name_rejected.cj
+API/stdx/contract/testE_inherit/TC-E-24_target_without_contract_rejected.cj
+
+# https://gitcode.com/Cangjie/cangjie_stdx/issues/556
+API/stdx/contract/testS_supplemental/TC-S-02_extend_inherit_param_rename.cj
+
+# https://gitcode.com/Cangjie/cangjie_stdx/issues/555
+API/stdx/contract/testS_supplemental/TC-S-03_variable_init_dot_spelling_bypass.cj

@@ -36,3 +36,6 @@ API/std/fs/globalfunc/test_removeIfExists_02.cj
 
 # https://gitcode.com/Cangjie/cangjie_test/issues/526
 Runtime/cjnative/runtime/GC/cjEnableGC
+
+# stdx.contract is not supported on cross-compilation targets
+API/stdx/contract

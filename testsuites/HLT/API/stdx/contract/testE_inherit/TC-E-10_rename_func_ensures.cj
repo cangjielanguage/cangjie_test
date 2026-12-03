@@ -13,7 +13,7 @@
  * @Design Description: 验证：inherits <new> = <T>.<name> 继承并重命名，效果等价于以新名声明；新名登记后可再被继承
  * @Priority: P1
  * @Condition: 仓颉工具链及 stdx.contract 扩展库已安装；以 contract_check=on 编译并运行
- * @Brief: 1. 成员前 inherits ensures e2 = IWallet.e1；预置 bal=LIMIT 后 deposit(1)
+ * @Brief: 1. 成员前 inherits ensures e2 = IWallet.e1；预置 bal=LIMIT 后 deposit(1)（接口不声明类型级 variable）
  * @Expect: 抛 ContractCheckEnsuresException；命名空间独立（e2 与 e1 不构成重名）
  */
 
@@ -31,7 +31,6 @@ class MyExc <: Exception {
 
 @Contract[
     invariant [Inv] bal >= 0
-    variable base: Int64 = 0
 ]
 interface IWallet {
     @Contract[

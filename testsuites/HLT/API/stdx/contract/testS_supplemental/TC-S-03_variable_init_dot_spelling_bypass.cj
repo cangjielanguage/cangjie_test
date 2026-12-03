@@ -1,4 +1,12 @@
 /*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2026. All rights reserved.
+ * This source file is part of the Cangjie project, licensed under Apache-2.0
+ * with Runtime Library Exception.
+ *
+ * See https://cangjie-lang.cn/pages/LICENSE for license information.
+ */
+
+/*
  * @TestCaseID: TC-S-03
  * @TestCaseName: stdx.contract — 类级辅助变量初始值类名点号拼写调用成员函数：编译报错
  * @TestCaseType: 负面测试
