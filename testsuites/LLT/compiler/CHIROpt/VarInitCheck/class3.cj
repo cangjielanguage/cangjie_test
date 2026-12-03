@@ -4,7 +4,10 @@
 //
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
-// (DEBUG_OPTION)ERRCHECK:%compiler %disableSemaVic  %cmp_opt -Woff unused %diag_json %n.cj
+// EXEC-PIPE-1: %compiler %cmp_opt -Woff unused %diag_json %n.cj 2>&1 | compare %f
+// ASSERT: scan-1 "Severity": "error"
+// ASSERT: scan-1 "DiagKind": "sema_class_uninitialized_field"
+// ASSERT: scan-1 "Message": "the uninitialized member variable 'a1' is not initialized in the constructor of class or struct"
 
 open class A {
     let a1: Int32
@@ -20,5 +23,3 @@ class B <: A {
 main() {
     0
 }
-// ASSERT: scan chir_class_uninitialized_field
-// ASSERT: scan chir_cannot_assign_initialized_let_variable

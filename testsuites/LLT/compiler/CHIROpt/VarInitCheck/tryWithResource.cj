@@ -4,7 +4,7 @@
 //
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
-// EXEC-PIPE-0: %compiler %disableSemaVic  %cmp_opt -Woff unused %n.cj 2>&1 | compare %f
+// EXEC-PIPE-0: %compiler %cmp_opt -Woff unused %n.cj 2>&1 | compare %f
 // ASSERT: scan-not variable 'a' is used before initialization
 
 

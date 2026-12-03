@@ -4,7 +4,10 @@
 //
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
-// (DEBUG_OPTION)ERRCHECK:%compiler %disableSemaVic  %cmp_opt -Woff unused %diag_json %n.cj
+// EXEC-PIPE-1: %compiler %cmp_opt -Woff unused %diag_json %n.cj 2>&1 | compare %f
+// ASSERT: scan "DiagKind": "sema_class_uninitialized_field"
+// ASSERT: scan "DiagKind": "sema_cannot_assign_to_immutable"
+// ASSERT: scan "DiagKind": "sema_illegal_usage_of_super_member"
 
 var flag = true
 
@@ -28,5 +31,3 @@ class B <: A {
 main(): Int32 {
     return 0
 }
-// ASSERT: scan chir_class_uninitialized_field
-// ASSERT: scan chir_illegal_usage_of_super_member

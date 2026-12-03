@@ -4,7 +4,8 @@
 //
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
-// ERRCHECK:%compiler %cmp_opt -Woff unused %diag_json %n.cj 
+// EXEC-PIPE-1: %compiler %cmp_opt -Woff unused %diag_json %n.cj 2>&1 | compare %f
+// ASSERT: scan "DiagKind": "sema_cannot_assign_to_immutable"
 
 struct A {
     let a1 = 1
@@ -32,4 +33,3 @@ main(): Int32 {
 
     return 0
 }
-// ASSERT: scan sema_cannot_assign_to_immutable

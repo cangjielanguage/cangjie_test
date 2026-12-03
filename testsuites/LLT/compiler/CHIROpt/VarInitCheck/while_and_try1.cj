@@ -1,4 +1,14 @@
-// ERRCHECK:%compiler %cmp_opt %n.cj 2>&1 | compare %f
+// Copyright (c) Huawei Technologies Co., Ltd. 2025. All rights reserved.
+// This source file is part of the Cangjie project, licensed under Apache-2.0
+// with Runtime Library Exception.
+//
+// See https://cangjie-lang.cn/pages/LICENSE for license information.
+
+// EXEC-PIPE-1: %compiler %cmp_opt -Woff unused %diag_json %n.cj 2>&1 | compare %f
+// ASSERT: scan-3 "Severity": "error"
+// ASSERT: scan-3 "DiagKind": "sema_cannot_assign_to_immutable"
+// ASSERT: scan-3 "Message": "cannot assign to immutable value"
+// ASSERT: scan-3 "Message": "variable 'a' is immutable"
 
 public func foo1() {
     while (true) {
@@ -46,50 +56,6 @@ public func foo4() {
 main() : Int32 {
     return 0
 }
-
-/* SCAN
-error: cannot assign to immutable value
-  ==> while_and_try1.cj:19:13:
-   | 
-19 |             a = 2
-   |             ^^^^^ 
-   | 
-note: variable 'a' is immutable
-  ==> while_and_try1.cj:15:13:
-   | 
-15 |         let a: Int32
-   |             ^ 
-   | 
-
-error: cannot assign to immutable value
-  ==> while_and_try1.cj:29:13:
-   | 
-29 |             a = 1
-   |             ^^^^^ 
-   | 
-note: variable 'a' is immutable
-  ==> while_and_try1.cj:26:9:
-   | 
-26 |     let a: Int32
-   |         ^ 
-   | 
-
-error: cannot assign to immutable value
-  ==> while_and_try1.cj:40:13:
-   | 
-40 |             a = 1
-   |             ^^^^^ 
-   | 
-note: variable 'a' is immutable
-  ==> while_and_try1.cj:38:13:
-   | 
-38 |         let a: Int32
-   |             ^ 
-   | 
-
-3 errors generated, 3 errors printed.
-*/
-
 
 // Copyright (c) Huawei Technologies Co., Ltd. 2025. All rights reserved.
 // This source file is part of the Cangjie project, licensed under Apache-2.0

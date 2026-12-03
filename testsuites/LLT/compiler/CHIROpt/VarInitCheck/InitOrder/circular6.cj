@@ -1,6 +1,12 @@
+// Copyright (c) Huawei Technologies Co., Ltd. 2025. All rights reserved.
+// This source file is part of the Cangjie project, licensed under Apache-2.0
+// with Runtime Library Exception.
+//
+// See https://cangjie-lang.cn/pages/LICENSE for license information.
+
 // LEVEL: 0
-// EXEC-PIPE-0: %compiler %f -o %output 2>&1 | compare %f
-// RUN-EXEC-PIPE: %run %run_opt %output %run_args
+// EXEC-PIPE-0: %compiler %cmp_opt %n.cj 2>&1 | compare %f
+// RUN-EXEC-PIPE-0: %run main
 // ASSERT: scan-not might have circular dependency
 
 class b {
@@ -14,7 +20,7 @@ class a<T> {
     } 
     static let c : String = "str2"
     static init () {
-        b.x = v
+        b.x = a<Int64>.v
     }
 }
 
@@ -22,10 +28,3 @@ main() {
     a<Int64>()
     0
 }
-
-
-// Copyright (c) Huawei Technologies Co., Ltd. 2025. All rights reserved.
-// This source file is part of the Cangjie project, licensed under Apache-2.0
-// with Runtime Library Exception.
-//
-// See https://cangjie-lang.cn/pages/LICENSE for license information.
