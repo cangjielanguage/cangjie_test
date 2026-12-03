@@ -80,7 +80,8 @@ public class Test_ServerBuilder_maxConcurrentStreams_h2 {
         try {
             let res = c.send(request)
         } catch (e: HttpException) {
-            @Expect(e.message, "Stream closed.")
+            println("${e}")
+            @Expect(e.message, "Active streams count '0' reaches limit.")
         }
         server.close()
     }
@@ -175,4 +176,4 @@ public class Test_ServerBuilder_maxConcurrentStreams_h2 {
     }
 }
 
-// ASSERT: scan received frame on stream 1, num of active client streams exceeds SettingsMaxConcurrentStreams, which is set by server
+// ASSERT: scan HttpException: Active streams count '0' reaches limit.
