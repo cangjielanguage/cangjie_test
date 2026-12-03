@@ -99,11 +99,40 @@ class TestCookieJarParseSetCookieHeader2 {
 
         @Expect(resultCookies[0].others.isEmpty(), true)
         @Expect(resultCookies[1].toSetCookieString(), "a=b; Expires=Sun, 23 Apr 2023 04:12:34 UTC")
-        @Expect(resultCookies[2].toSetCookieString(), "a=b")
+        // the date "S, 23 Apr 2023 04:12:34 UTC" is parsed by the lenient
+        // algorithm of RFC 6265 5.1.1: the one-letter token "S" matches no
+        // production and is skipped, the remaining tokens form a valid date
+        @Expect(resultCookies[2].toSetCookieString(), "a=b; Expires=Sun, 23 Apr 2023 04:12:34 UTC")
         @Expect(resultCookies[3].toSetCookieString(), "a=b; Expires=Fri, 12 Jan 1601 12:12:12 UTC")
         @Expect(resultCookies[4].toSetCookieString(), "a=b")
         @Expect(resultCookies[5].toSetCookieString(), "a=b")
         @Expect(resultCookies[6].toSetCookieString(), "a=b")
+    }
+
+    @TestCase
+    func parseSetCookieHeaderExpiresLenientVariants(): Unit {
+        // RFC 6265 5.1.1: a non-digit (including ALPHA) may follow the
+        // numeric fields inside a token, and a month name may carry any
+        // *OCTET suffix ("june", "september"); all variants must parse.
+        let httpResponseBuilder = HttpResponseBuilder().request(httpRequest)
+        // ALPHA directly after the seconds field
+        httpResponseBuilder.header("Set-Cookie", "a=b; Expires=Wed, 09 Jun 2021 10:18:14GMT")
+        // ALPHA "Z" directly after the seconds field
+        httpResponseBuilder.header("Set-Cookie", "a=b; Expires=Wed, 09 Jun 2021 10:18:14Z")
+        // ordinal day-of-month ("21st")
+        httpResponseBuilder.header("Set-Cookie", "a=b; Expires=21st Oct 2015 07:28:00 GMT")
+        // full month names with an *OCTET suffix
+        httpResponseBuilder.header("Set-Cookie", "a=b; Expires=Fri, 30 June 2023 07:28:00 GMT")
+        httpResponseBuilder.header("Set-Cookie", "a=b; Expires=Sat, 30 September 2023 07:28:00 GMT")
+
+        let resultCookies = CookieJar.parseSetCookieHeader(httpResponseBuilder.build())
+
+        @Expect(resultCookies.size, 5)
+        @Expect(resultCookies[0].toSetCookieString(), "a=b; Expires=Wed, 09 Jun 2021 10:18:14 UTC")
+        @Expect(resultCookies[1].toSetCookieString(), "a=b; Expires=Wed, 09 Jun 2021 10:18:14 UTC")
+        @Expect(resultCookies[2].toSetCookieString(), "a=b; Expires=Wed, 21 Oct 2015 07:28:00 UTC")
+        @Expect(resultCookies[3].toSetCookieString(), "a=b; Expires=Fri, 30 Jun 2023 07:28:00 UTC")
+        @Expect(resultCookies[4].toSetCookieString(), "a=b; Expires=Sat, 30 Sep 2023 07:28:00 UTC")
     }
 
     @TestCase
