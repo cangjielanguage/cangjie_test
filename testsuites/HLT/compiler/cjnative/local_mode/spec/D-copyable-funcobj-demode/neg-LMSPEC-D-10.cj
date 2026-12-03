@@ -8,14 +8,15 @@
 
 // LEVEL: 0
 // EXEC-PIPE-1: %compiler %cmp_opt --experimental --enable-local-mode %f -o %output  2>&1 | compare %f
-// ASSERT: scan expected declaration
+// ASSERT: scan a top-level function can only have '@~local' mode
 
 // neg-LMSPEC-D-10: A top-level function with a @ local? descriptor is rejected
-// Intent: Pin that only nested functions may carry @ local? — a top-level function with the descriptor fails at the grammar level; acceptance turns this case red.
+// Intent: Pin that a top-level function must have @ ~local mode, so an explicit @ local? descriptor
+// fails semantic checking; acceptance turns this case red.
 // Steps:
 //   1. Declare: top-level @ local? func topf(): Int64.
 //   2. Trigger: the top-level declaration itself, compiled.
-//   3. Assert: compile must fail, scan "expected declaration".
+//   3. Assert: compile must fail, scan "a top-level function can only have '@~local' mode".
 
 @ local? func topf(): Int64 { 1 }
 

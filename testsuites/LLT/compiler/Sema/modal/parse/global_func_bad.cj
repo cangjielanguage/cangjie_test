@@ -6,8 +6,6 @@
 
 // EXEC-PIPE-1: %compiler %local %f %compile_lib_opt %diag_json 2>&1 | compare %f
 
-@local? func foo() {}
-
 @local? main() {}
-// ASSERT: scan-2 "DiagKind": "parse_expected_decl",
-// ASSERT: scan "Errors": 2,
+// ASSERT: scan "DiagKind": "parse_expected_decl",
+// ASSERT: scan "Errors": 1,

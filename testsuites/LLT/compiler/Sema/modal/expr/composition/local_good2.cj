@@ -7,14 +7,14 @@
 // EXEC: %compiler %local %f -o %output
 // EXEC-PIPE: %run %run_opt %output %run_args | compare %f
 
-exclave func foo(a: (Int64)->String @local!) {
-    func bar(x: String @local!) {
+func foo(a: (Int64)->String @local!) {
+    exclave func bar(x: String @local!) {
         x.size
     }
     a ~> bar
 }
-exclave func goo(a: (Int64)->String @local!): ((Int)->Int) {
-    func bar(x: String @local!) {
+func goo(a: (Int64)->String @local!): (Int)->Int @local? {
+    exclave func bar(x: String @local!) {
         x.size
     }
     a ~> bar
@@ -23,10 +23,10 @@ exclave func goo(a: (Int64)->String @local!): ((Int)->Int) {
 main() {
     let g = 777
     let r = g |> foo {
-        x => x.toString()
+        x => exclave { x.toString() }
     }
     let r2 = g |> goo {
-        x => x.toString()
+        x => exclave { x.toString() }
     }
     println("${r} ${r2}")
 }

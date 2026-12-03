@@ -105,9 +105,6 @@ compiler/Sema/generics/generic_subst_perf.cj
 
 
 # modal type
-# composition in modal type requires redesign (not in #1165 scope)
-compiler/Sema/modal/expr/composition/local_good.cj
-compiler/Sema/modal/expr/composition/local_good2.cj
 
 # daignose is changed
 compiler/Parser/function/missing_func_keyword.cj
