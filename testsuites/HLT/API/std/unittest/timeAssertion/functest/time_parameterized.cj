@@ -8,11 +8,12 @@
 
 // LEVEL: 2
 // EXEC: %compiler %cmp_opt %f -o %output %cmp_utest_opt
+// RUN-EXEC: %run %run_opt %output %run_utest_opt %run_args
 
 import std.time.*
 import std.sync.*
 
-// 用于生成时间相关报告
+// Used to generate the time-assertion related report
 @Test
 public class Test_Time_Function_Parallel {
     @BeforeAll

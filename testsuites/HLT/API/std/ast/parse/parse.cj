@@ -8,7 +8,7 @@
 
 // LEVEL: 1
 // EXEC: %compiler %cmp_opt %f %cmp_utest_opt -o %output
-// RUNC-EXEC: %run_macro %run_opt %output %run_utest_opt %run_args
+// RUN-EXEC: %run_macro %run_opt %output %run_utest_opt %run_args
 import std.ast.*
 
 @Test
@@ -17,7 +17,7 @@ class parse {
     func testParseType(): Unit {
         let typeNode = parseType(quote(Int64))
         let error = @AssertThrows[ParseASTException](parseType(quote(var x :Int64)))
-        @Expect(error.message.contains("parsing type error"))
+        @Expect(error.message, "Failed to parse type.")
     }
 
     @TestCase
@@ -25,7 +25,7 @@ class parse {
         let tokens = quote(Int64(1 + 1))
         let (t, p) = parseTypeFragment(tokens, startFrom: 0)
         let error = @AssertThrows[ParseASTException](parseTypeFragment(quote(var x :Int64), startFrom: 0))
-        @Expect(error.message.contains("parsing type fragment error"))
+        @Expect(error.message, "Failed to parse type fragment.")
     }
 
     @TestCase
@@ -34,7 +34,7 @@ class parse {
         let (t, p) = parseTypeFragment(tokens, startFrom: 0)
         @Expect(p,1)
         let error = @AssertThrows[ParseASTException](parseTypeFragment(tokens, startFrom: 1))
-        @Expect(error.message.contains("parsing type fragment error"))
+        @Expect(error.message, "Failed to parse type fragment.")
         let (t2, p2) = parseTypeFragment(quote(Int64;Int32), startFrom: 0)
         @Expect(p2,1)
         let (t3, p3) = parseTypeFragment(quote(Int64;Int32), startFrom: 2)
@@ -44,7 +44,7 @@ class parse {
     func testParsePattern(): Unit {
         let pattern = parsePattern(quote(Year(n)))
         let error = @AssertThrows[ParseASTException](parsePattern(quote(case Year(n))))
-        @Expect(error.message.contains("parsing pattern error"))
+        @Expect(error.message, "Failed to parse pattern.")
     }
 
     @TestCase
@@ -52,7 +52,7 @@ class parse {
         let tokens = quote(case Year(n) => 1)
         let (t, p) = parsePatternFragment(tokens, startFrom: 1)
         let error = @AssertThrows[ParseASTException](parsePatternFragment(tokens, startFrom: 0))
-        @Expect(error.message.contains("parsing pattern fragment error"))
+        @Expect(error.message, "Failed to parse pattern fragment.")
     }
 
     @TestCase
@@ -61,7 +61,7 @@ class parse {
         let (t, p) = parsePatternFragment(tokens, startFrom: 1)
         @Expect(p,5)
         let error = @AssertThrows[ParseASTException](parsePatternFragment(tokens, startFrom: 4))
-        @Expect(error.message.contains("parsing pattern fragment error"))
+        @Expect(error.message, "Failed to parse pattern fragment.")
         let (t2, p2) = parsePatternFragment(tokens, startFrom: 9)
     }
 }

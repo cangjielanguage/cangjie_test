@@ -7,7 +7,7 @@
  */
 
 // LEVEL: 2
-// ERRCHECK: %compiler %cmp_opt %use_ast %f -o %output %cmp_utest_opt
+// EXEC-PIPE-1: %compiler %cmp_opt %use_ast %f -o %output %cmp_utest_opt 2>&1 | compare %f
 // ASSERT: scan lex_cannot_start_with_digit
 
 import std.ast.*

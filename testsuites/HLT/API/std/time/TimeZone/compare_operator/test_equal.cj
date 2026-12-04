@@ -10,13 +10,13 @@
 // (Windows) DEPENDENCE: ../../zoneinfo.tar.gz
 // (Windows) EXEC: tar -xf zoneinfo.tar.gz
 // EXEC: %compiler %cmp_opt %f -o %output %cmp_utest_opt
-// (Windows) RUN-EXEC-PIPE-0: %export "CJ_TZPATH=%cd%/zoneinfo" && %run %run_opt %output %run_args
+// (Windows) RUN-EXEC-PIPE-0: %export "CJ_TZPATH=%cd%/zoneinfo" && %run %run_opt %output %run_utest_opt %run_args
 // (not Windows)RUN-EXEC-PIPE: %run %run_opt %output %run_utest_opt %run_args
 
-import std.unittest.*
-import std.unittest.testmacro.*
 import std.time.*
 import std.process.*
+import std.unittest.*
+import std.unittest.testmacro.*
 
 @When[os != "Windows"]
 let tzpath = ["/usr/share/zoneinfo"]

@@ -8,8 +8,8 @@
 
 // LEVEL: 2 
 // DEPENDENCE: ./data
-// EXEC: %compiler %cmp_opt -o %output %f --test
-// RUN-EXEC: %run %run_opt %output %run_args
+// EXEC: %compiler %cmp_opt -o %output %f %cmp_utest_opt
+// RUN-EXEC: %run %run_opt %output %run_utest_opt %run_args
 
 import std.collection.*
 import std.fs.*

@@ -7,27 +7,26 @@
  */
 
 // LEVEL: 0
-// DEPENDENCE: caserunner.cj
-// EXEC: %compiler %cmp_opt %f caserunner.cj -o %output
-// RUN-EXEC-PIPE: %run %run_opt %output %run_args | compare %f
-// ASSERT: scan-not AssertionError
-// ASSERT: scan-not Exception
+// DEPENDENCE: common.cj
+// EXEC: %compiler %cmp_opt %f common.cj %cmp_utest_opt -o %output
+// RUN-EXEC: %run %run_opt %output %run_utest_opt %run_args
 import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+@Test
+public class Test_math_gamma_01_nan {
+    @TestCase
+    func case01(): Unit {
 
-main() {
-    CaseRunner<Bool>().runCasesTrue(
-        [
-            gamma(nan16).isNaN(),
-            gamma(-nan16).isNaN(),
-            gamma(nan32).isNaN(),
-            gamma(-nan32).isNaN(),
-            gamma(nan64).isNaN(),
-            gamma(-nan64).isNaN(),
-            gamma(-inf16).isNaN(),
-            gamma(-inf32).isNaN(),
-            gamma(-inf64).isNaN()
-        ],
-        description: "入参是nan"
-    )
-    return 0
+            // Scenario: 入参是nan
+        @Expect(gamma(nan16).isNaN(), true)
+        @Expect(gamma(-nan16).isNaN(), true)
+        @Expect(gamma(nan32).isNaN(), true)
+        @Expect(gamma(-nan32).isNaN(), true)
+        @Expect(gamma(nan64).isNaN(), true)
+        @Expect(gamma(-nan64).isNaN(), true)
+        @Expect(gamma(-inf16).isNaN(), true)
+        @Expect(gamma(-inf32).isNaN(), true)
+        @Expect(gamma(-inf64).isNaN(), true)
+    }
 }

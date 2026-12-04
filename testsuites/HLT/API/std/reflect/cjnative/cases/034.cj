@@ -52,5 +52,3 @@ class Test {
     }
 }
 
-main(): Unit {
-}

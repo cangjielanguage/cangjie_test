@@ -7,29 +7,24 @@
  */
 
 // LEVEL: 0
-// DEPENDENCE: caserunner.cj
-// EXEC: %compiler %cmp_opt %f caserunner.cj -o %output
-// RUN-EXEC-PIPE: %run %run_opt %output %run_args | compare %f
-// ASSERT: scan-not AssertionError
-// ASSERT: scan-not Exception
-import std.math.*
 
-main() {
-    CaseRunner<UInt8>().runCases(
-        [(reverse(UInt8(80)), UInt8(10))],
-        description: "public func reverse(x: UInt8) : UInt8"
-    )
-    CaseRunner<UInt16>().runCases(
-        [(reverse(UInt16(80)), UInt16(2560))],
-        description: "public func reverse(x: UInt16) : UInt16"
-    )
-    CaseRunner<UInt32>().runCases(
-        [(reverse(UInt32(80)), UInt32(167772160))],
-        description: "public func reverse(x: UInt32) : UInt32"
-    )
-    CaseRunner<UInt64>().runCases(
-        [(reverse(UInt64(80)), UInt64(720575940379279360))],
-        description: "public func reverse(x: UInt64) : UInt64"
-    )
-    return 0
+// EXEC: %compiler %cmp_opt %f %cmp_utest_opt -o %output
+// RUN-EXEC: %run %run_opt %output %run_utest_opt %run_args
+import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+@Test
+public class Test_math_reverse_01_n {
+    @TestCase
+    func case01(): Unit {
+
+            // Scenario: public func reverse(x: UInt8) : UInt8
+        @Expect(reverse(UInt8(80)), UInt8(10))
+            // Scenario: public func reverse(x: UInt16) : UInt16
+        @Expect(reverse(UInt16(80)), UInt16(2560))
+            // Scenario: public func reverse(x: UInt32) : UInt32
+        @Expect(reverse(UInt32(80)), UInt32(167772160))
+            // Scenario: public func reverse(x: UInt64) : UInt64
+        @Expect(reverse(UInt64(80)), UInt64(720575940379279360))
+    }
 }

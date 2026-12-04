@@ -7,14 +7,14 @@
  */
 
 // LEVEL: 2
-// EXEC: %compiler %cmp_opt %f -o %output 
-// RUN-EXEC: %run %run_opt %output %run_args
+// EXEC: %compiler %cmp_opt %f %cmp_utest_opt -o %output 
+// RUN-EXEC: %run %run_opt %output %run_utest_opt %run_args
 
 import std.collection.*
-import std.unittest.*
 import std.unittest.common.*
-import std.unittest.testmacro.*
 import std.sort.*
+import std.unittest.*
+import std.unittest.testmacro.*
 
 @Test
 class Test {
@@ -99,4 +99,3 @@ class Test {
     }
 }
 
-main(): Unit {}

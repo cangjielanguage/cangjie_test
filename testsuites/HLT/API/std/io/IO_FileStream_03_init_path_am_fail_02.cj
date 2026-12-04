@@ -7,23 +7,23 @@
  */
 
 // LEVEL: 0
-// DEPENDENCE: caserunner.cj b
-// EXEC: %compiler %cmp_opt %f caserunner.cj -o %output
+// DEPENDENCE: b
+// EXEC: %compiler %cmp_opt %f -o %output
 // RUN-EXEC-PIPE: %run %run_opt %output %run_args
 
 import std.io.*
 import std.fs.*
 
 main(): Int64 {
-    try {
-        var fileName = "/nonexist_dir/just_for_test/nonexist/b/B/b_file_01_cz.txt"
-        var fs1 = File(fileName, ReadWrite)
-        ()
-    } catch (e: FSException) {
-        if (e.toString() !=
-            "FSException: Cannot open file: parent directory '/nonexist_dir/just_for_test/nonexist/b/B' does not exist.") {
-            return 1
-        }
-    }
-    return 0
+ try {
+ var fileName = "/nonexist_dir/just_for_test/nonexist/b/B/b_file_01_cz.txt"
+ var fs1 = File(fileName, ReadWrite)
+ ()
+ } catch (e: FSException) {
+ if (e.toString() !=
+ "FSException: Cannot open file: parent directory '/nonexist_dir/just_for_test/nonexist/b/B' does not exist.") {
+ return 1
+ }
+ }
+ return 0
 }

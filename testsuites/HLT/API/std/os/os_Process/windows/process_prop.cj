@@ -7,7 +7,8 @@
  */
 
 // LEVEL: 0
-import std.fs.*
+// (Windows) EXEC: %compiler %cmp_opt %f -o %output %cmp_utest_opt
+// (Windows) RUN-EXEC-PIPE: %run %run_opt %output %run_utest_opt %run_args
 import std.posix.*
 import std.process.*
 import std.math.*
@@ -17,20 +18,10 @@ const process_name = "process_prop.out"
 @When[backend == "cjnative"]
 const command = "process_prop.out"
 @When[backend == "cjnative"]
-var arguments = []
+var arguments = Array<String>()
 @When[backend == "cjnative"]
 var commandLine = ["process_prop.out"]
 @When[backend == "cjnative"]
-const workingDirectory = "process_prop_cj"
-@When[backend == "cjvm"]
-const process_name = "cj"
-@When[backend == "cjvm"]
-const command = "cj"
-@When[backend == "cjvm"]
-var arguments = ["process_prop.cbc"]
-@When[backend == "cjvm"]
-var commandLine = ["cj", "process_prop.cbc"]
-@When[backend == "cjvm"]
 const workingDirectory = "process_prop_cj"
 
 @Test

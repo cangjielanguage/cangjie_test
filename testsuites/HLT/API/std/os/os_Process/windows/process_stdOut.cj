@@ -7,13 +7,15 @@
  */
 
 // LEVEL: 1
-// (not Windows) ASSERT: scan abc1
-// (not Windows) ASSERT: scan abc2
-// (not Windows) ASSERT: scan write error: Bad file descriptor
+// (Windows) EXEC: %compiler %cmp_opt %f -o %output %cmp_utest_opt
+// (Windows) RUN-EXEC-PIPE: %run %run_opt %output %run_utest_opt %run_args 2>&1 | compare %f
+// (Windows) ASSERT: scan abc1
+// (Windows) ASSERT: scan abc2
+// (Windows) ASSERT: scan write error: Bad file descriptor
 import std.posix.*
 import std.process.*
 import std.math.*
-import std.fs.*
+import std.fs.{File, OpenMode}
 import std.io.*
 
 @Test
@@ -79,7 +81,7 @@ class Test_stdOut {
         try {
             Process.start("echo", "abc", stdOut: FromFile(file))
         } catch (e: ProcessException) {
-            @Expect(e.message, "Redirect file closed or not existed, not allow redirect.")
+            @Expect(e.message, "Redirect file is closed or does not exist.")
             cnt++
         } finally {
             remove("./stdout.txt")
@@ -95,7 +97,7 @@ class Test_stdOut {
         try {
             Process.start("sleep", "fggerw", stdErr: FromFile(file))
         } catch (e: ProcessException) {
-            @Expect(e.message, "Redirect file closed or not existed, not allow redirect.")
+            @Expect(e.message, "Redirect file is closed or does not exist.")
             cnt++
         }
         @Expect(cnt, 1)

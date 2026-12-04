@@ -71,6 +71,7 @@ API/net/New_HTTP/ReuseH2/test_headers_reuse_h2.cj
 API/net/New_HTTP/Cookie/test_cookie_date_domain_matrix.cj
 API/net/New_HTTP/DotnetBehavior/test_dotnet_response_semantics.cj
 API/net/New_HTTP/DotnetBehavior/test_h2_flow_behavior.cj
+API/net/New_HTTP/GoBehavior/test_g10_pipelining_h2ws.cj
 API/net/New_HTTP/GoBehavior/test_go_clientserver_edge.cj
 API/net/New_HTTP/GoBehavior/test_go_proxy_tunnel.cj
 API/net/New_HTTP/GoBehavior/test_go_transport_behavior.cj

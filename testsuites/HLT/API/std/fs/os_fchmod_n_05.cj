@@ -7,31 +7,31 @@
  */
 
 // LEVEL: 0
-// DEPENDENCE: caserunner.cj test_fj_0.txt
-// (!target_win) EXEC-PIPE: %compiler %cmp_opt caserunner.cj -o %output %f
-// (!target_win) RUN-EXEC-PIPE: %run %run_opt %output %run_args | compare %f
-// (!target_win) ASSERT: scan-not AssertionError
+// DEPENDENCE: test_fj_0.txt
+// (!target_win) EXEC: %compiler %cmp_opt -o %output %f %cmp_utest_opt
+// (!target_win) RUN-EXEC: %run %run_opt %output %run_utest_opt %run_args
 
 import std.posix.*
+import std.unittest.*
+import std.unittest.testmacro.*
+@Test
+public class Test_os_fchmod_n_05 {
+    @TestCase
+    func case01(): Unit {
 
-main(): Int64 {
-    var op0 = `open`("$CANGJIE_HOME/../source/testcases/HLT/test_fj_0.txt", O_RDONLY)
-    CaseRunner<Int32>().runCases(
-        [
-            (fchmod(op0, UInt32(S_IRUSR)), Int32(-1)),
-            (fchmod(op0, UInt32(S_IWUSR)), Int32(-1)),
-            (fchmod(op0, UInt32(S_IXUSR)), Int32(-1)),
-            (fchmod(op0, UInt32(S_IRWXU)), Int32(-1)),
-            (fchmod(op0, UInt32(S_IRGRP)), Int32(-1)),
-            (fchmod(op0, UInt32(S_IWGRP)), Int32(-1)),
-            (fchmod(op0, UInt32(S_IXGRP)), Int32(-1)),
-            (fchmod(op0, UInt32(S_IRWXG)), Int32(-1)),
-            (fchmod(op0, UInt32(S_IROTH)), Int32(-1)),
-            (fchmod(op0, UInt32(S_IWOTH)), Int32(-1)),
-            (fchmod(op0, UInt32(S_IXOTH)), Int32(-1)),
-            (fchmod(op0, UInt32(S_IRWXO)), Int32(-1))
-        ],
-        description: "入参是绝对路径"
-    )
-    return 0
+        var op0 = `open`("$CANGJIE_HOME/../source/testcases/HLT/test_fj_0.txt", O_RDONLY)
+            // Scenario: 入参是绝对路径
+        @Expect(fchmod(op0, UInt32(S_IRUSR)), Int32(-1))
+        @Expect(fchmod(op0, UInt32(S_IWUSR)), Int32(-1))
+        @Expect(fchmod(op0, UInt32(S_IXUSR)), Int32(-1))
+        @Expect(fchmod(op0, UInt32(S_IRWXU)), Int32(-1))
+        @Expect(fchmod(op0, UInt32(S_IRGRP)), Int32(-1))
+        @Expect(fchmod(op0, UInt32(S_IWGRP)), Int32(-1))
+        @Expect(fchmod(op0, UInt32(S_IXGRP)), Int32(-1))
+        @Expect(fchmod(op0, UInt32(S_IRWXG)), Int32(-1))
+        @Expect(fchmod(op0, UInt32(S_IROTH)), Int32(-1))
+        @Expect(fchmod(op0, UInt32(S_IWOTH)), Int32(-1))
+        @Expect(fchmod(op0, UInt32(S_IXOTH)), Int32(-1))
+        @Expect(fchmod(op0, UInt32(S_IRWXO)), Int32(-1))
+    }
 }

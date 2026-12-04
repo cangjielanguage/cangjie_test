@@ -7,45 +7,38 @@
  */
 
 // LEVEL: 0
-// DEPENDENCE: caserunner.cj
-// EXEC: %compiler %cmp_opt caserunner.cj -o %output %f
-// RUN-EXEC-PIPE: %run %run_opt %output %run_args | compare %f
-// ASSERT: scan-not AssertionError
-// ASSERT: scan-not Exception
+// DEPENDENCE: common.cj
+// EXEC: %compiler %cmp_opt -o %output %f common.cj %cmp_utest_opt
+// RUN-EXEC: %run %run_opt %output %run_utest_opt %run_args
 import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+@Test
+public class Test_math_atanh_n_01 {
+    @TestCase
+    func case01(): Unit {
 
-main() {
-    CaseRunner<Float16>().runCases(
-        [
-            (atanh(Float16(-0.5)), Float16(-0.549316), Float16(0.0001)), //x为负数
-            (atanh(Float16(0.5)), Float16(0.549316), Float16(0.0001)) //x为正数
-        ],
-        description: "atanh()入参是Float16,且在定义域范围内，返回正常值"
-    )
-    CaseRunner<Float32>().runCases(
-        [
-            (atanh(Float32(-0.5)), Float32(-0.549306), Float32(0.0001)), //x是负数
-            (atanh(Float32(0.5)), Float32(0.549306), Float32(0.0001)) //x为正数
-        ],
-        description: "atanh()入参是Float32,且在定义域范围内，返回正常值"
-    )
-    CaseRunner<Float64>().runCases(
-        [
-            (atanh(Float64(-0.5)), Float64(-0.549306), Float64(0.0001)), //x为负数
-            (atanh(Float64(0.5)), Float64(0.549306), Float64(0.0001)) //x为正数
-        ],
-        description: "atanh()入参是Float64,且在定义域范围内，返回正常值"
-    )
-    CaseRunner<Bool>().runCasesTrue(
-        [
-            atanh(nan16).isNaN(),
-            atanh(-nan16).isNaN(),
-            atanh(nan32).isNaN(),
-            atanh(-nan32).isNaN(),
-            atanh(nan64).isNaN(),
-            atanh(-nan64).isNaN()
-        ],
-        description: "atanh()入参是nan，返回nan"
-    )
-    return 0
+            // Scenario: atanh()入参是Float16,且在定义域范围内，返回正常值
+        @Expect(atanh(Float16(-0.5)), Float16(-0.549316), delta: Float16(0.0001))
+        //x为负数
+        //x为正数
+        @Expect(atanh(Float16(0.5)), Float16(0.549316), delta: Float16(0.0001))
+            // Scenario: atanh()入参是Float32,且在定义域范围内，返回正常值
+        @Expect(atanh(Float32(-0.5)), Float32(-0.549306), delta: Float32(0.0001))
+        //x是负数
+        //x为正数
+        @Expect(atanh(Float32(0.5)), Float32(0.549306), delta: Float32(0.0001))
+            // Scenario: atanh()入参是Float64,且在定义域范围内，返回正常值
+        @Expect(atanh(Float64(-0.5)), Float64(-0.549306), delta: Float64(0.0001))
+        //x为负数
+        //x为正数
+        @Expect(atanh(Float64(0.5)), Float64(0.549306), delta: Float64(0.0001))
+            // Scenario: atanh()入参是nan，返回nan
+        @Expect(atanh(nan16).isNaN(), true)
+        @Expect(atanh(-nan16).isNaN(), true)
+        @Expect(atanh(nan32).isNaN(), true)
+        @Expect(atanh(-nan32).isNaN(), true)
+        @Expect(atanh(nan64).isNaN(), true)
+        @Expect(atanh(-nan64).isNaN(), true)
+    }
 }

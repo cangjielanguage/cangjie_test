@@ -11,16 +11,16 @@
 // EXEC: %compiler %cmp_opt %f test_local1.cj %cmp_utest_opt -o %output
 // (Windows) DEPENDENCE: ../../zoneinfo.tar.gz
 // (Windows) EXEC: tar -xf zoneinfo.tar.gz
-// (Windows) RUN-EXEC-PIPE-0: %export "CJ_TZPATH=%cd%/zoneinfo" && %run %run_opt %output %run_args 
+// (Windows) RUN-EXEC-PIPE-0: %export "CJ_TZPATH=%cd%/zoneinfo" && %run %run_opt %output %run_utest_opt %run_args 
 
 // (not Windows)RUN-EXEC-PIPE-0: %export CJ_TZPATH=%cd%/zoneinfo && %run %run_opt %output %run_utest_opt %run_args
 // (not Windows)ASSERT:scan UTC+08:00
 // (Windows) ASSERT:scan UTC+08:00
 package test_local
 
+import std.time.*
 import std.unittest.*
 import std.unittest.testmacro.*
-import std.time.*
 
 // 测试没有设置 TZ 时区的情形
 // linux 可以获取到正确的时区信息，windows 和 openharmony 使用 UTC&OFFSET作为时区名

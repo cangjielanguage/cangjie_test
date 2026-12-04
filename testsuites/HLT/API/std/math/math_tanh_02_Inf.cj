@@ -7,34 +7,25 @@
  */
 
 // LEVEL: 1
-// DEPENDENCE: caserunner.cj
-// EXEC: %compiler %cmp_opt %f caserunner.cj -o %output
-// RUN-EXEC-PIPE: %run %run_opt %output %run_args | compare %f
-// ASSERT: scan-not AssertionError
-// ASSERT: scan-not Exception
+// DEPENDENCE: common.cj
+// EXEC: %compiler %cmp_opt %f common.cj %cmp_utest_opt -o %output
+// RUN-EXEC: %run %run_opt %output %run_utest_opt %run_args
 import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+@Test
+public class Test_math_tanh_02_Inf {
+    @TestCase
+    func case01(): Unit {
 
-main() {
-    CaseRunner<Float16>().runCases(
-        [
-            (tanh(inf16), Float16(1.0), Float16(0.0001)),
-            (tanh(-inf16), Float16(-1), Float16(0.0001))
-        ],
-        description: "public func tanh(x: Float16): Float16入参是inf"
-    )
-    CaseRunner<Float32>().runCases(
-        [
-            (tanh(inf32), Float32(1.0), Float32(0.0001)),
-            (tanh(-inf32), Float32(-1), Float32(0.0001))
-        ],
-        description: "public func tanh(x: Float32): Float32入参是inf"
-    )
-    CaseRunner<Float64>().runCases(
-        [
-            (tanh(inf64), Float64(1.0), Float64(0.0001)),
-            (tanh(-inf64), Float64(-1), Float64(0.0001))
-        ],
-        description: "public func tanh(x: Float64): Float64入参是inf"
-    )
-    return 0
+            // Scenario: public func tanh(x: Float16): Float16入参是inf
+        @Expect(tanh(inf16), Float16(1.0), delta: Float16(0.0001))
+        @Expect(tanh(-inf16), Float16(-1), delta: Float16(0.0001))
+            // Scenario: public func tanh(x: Float32): Float32入参是inf
+        @Expect(tanh(inf32), Float32(1.0), delta: Float32(0.0001))
+        @Expect(tanh(-inf32), Float32(-1), delta: Float32(0.0001))
+            // Scenario: public func tanh(x: Float64): Float64入参是inf
+        @Expect(tanh(inf64), Float64(1.0), delta: Float64(0.0001))
+        @Expect(tanh(-inf64), Float64(-1), delta: Float64(0.0001))
+    }
 }

@@ -7,41 +7,28 @@
  */
 
 // LEVEL: 1
-// DEPENDENCE: caserunner.cj
-// EXEC: %compiler %cmp_opt %f caserunner.cj -o %output
-// RUN-EXEC-PIPE: %run %run_opt %output %run_args | compare %f
-// ASSERT: scan-not AssertionError
-// ASSERT: scan-not Exception
-import std.math.*
 
-main() {
-    CaseRunner<Int8>().runCases(
-        [
-            (rotate(Int8(-1), Int8(-1)), Int8(-1)),
-            (rotate(Int8(-8), Int8(-1)), Int8(124))
-        ],
-        description: "public func rotate(num: Int8, d: Int8): Int8"
-    )
-    CaseRunner<Int16>().runCases(
-        [
-            (rotate(Int16(-1), Int8(-1)), Int16(-1)),
-            (rotate(Int16(-8), Int8(-1)), Int16(32764))
-        ],
-        description: "public func rotate(num: Int16, d: Int8): Int16"
-    )
-    CaseRunner<Int32>().runCases(
-        [
-            (rotate(Int32(-1), Int8(-1)), Int32(-1)),
-            (rotate(Int32(-8), Int8(-1)), Int32(2147483644))
-        ],
-        description: "public func rotate(num: Int32, d: Int8): Int32"
-    )
-    CaseRunner<Int64>().runCases(
-        [
-            (rotate(Int64(-1), Int8(-1)), Int64(-1)),
-            (rotate(Int64(-8), Int8(-1)), Int64(9223372036854775804))
-        ],
-        description: "public func rotate(num: Int64, d: Int8): Int64"
-    )
-    return 0
+// EXEC: %compiler %cmp_opt %f %cmp_utest_opt -o %output
+// RUN-EXEC: %run %run_opt %output %run_utest_opt %run_args
+import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+@Test
+public class Test_math_rotate_Int_02 {
+    @TestCase
+    func case01(): Unit {
+
+            // Scenario: public func rotate(num: Int8, d: Int8): Int8
+        @Expect(rotate(Int8(-1), Int8(-1)), Int8(-1))
+        @Expect(rotate(Int8(-8), Int8(-1)), Int8(124))
+            // Scenario: public func rotate(num: Int16, d: Int8): Int16
+        @Expect(rotate(Int16(-1), Int8(-1)), Int16(-1))
+        @Expect(rotate(Int16(-8), Int8(-1)), Int16(32764))
+            // Scenario: public func rotate(num: Int32, d: Int8): Int32
+        @Expect(rotate(Int32(-1), Int8(-1)), Int32(-1))
+        @Expect(rotate(Int32(-8), Int8(-1)), Int32(2147483644))
+            // Scenario: public func rotate(num: Int64, d: Int8): Int64
+        @Expect(rotate(Int64(-1), Int8(-1)), Int64(-1))
+        @Expect(rotate(Int64(-8), Int8(-1)), Int64(9223372036854775804))
+    }
 }

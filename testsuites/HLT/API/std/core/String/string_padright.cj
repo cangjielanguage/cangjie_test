@@ -8,7 +8,7 @@
 
 // LEVEL: 1
 // EXEC: %compiler %cmp_opt %f -o %output %cmp_utest_opt
-// RUN-EXEC: %run %run_opt %output %run_args 
+// RUN-EXEC: %run %run_opt %output %run_utest_opt %run_args 
 @Test
 class Test_padEnd_05 {
     @TestCase

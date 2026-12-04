@@ -7,57 +7,44 @@
  */
 
 // LEVEL: 1 
-// DEPENDENCE: caserunner.cj
-// EXEC: %compiler %cmp_opt %f caserunner.cj -o %output
-// RUN-EXEC-PIPE: %run %run_opt %output %run_args | compare %f
-// ASSERT: scan-not AssertionError
-// ASSERT: scan-not Exception
+// DEPENDENCE: common.cj
+// EXEC: %compiler %cmp_opt %f common.cj %cmp_utest_opt -o %output
+// RUN-EXEC: %run %run_opt %output %run_utest_opt %run_args
 import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+@Test
+public class Test_math_exp_01_n {
+    @TestCase
+    func case01(): Unit {
 
-main() {
-    CaseRunner<Float16>().runCases(
-        [
-            (exp(Float16(0.0)), Float16(1), Float16(0.0001)),
-            (exp(Float16(-0.0)), Float16(1), Float16(0.0001)),
-            (exp(Float16(1)), Float16.GetE(), Float16(0.0001)),
-            (exp(Float16(-1)), Float16(0.367879), Float16(0.0001)),
-            (exp(-inf16), Float16(0), Float16(0.0001)),
-            (exp(inf16), inf16, Float16(0.0001))
-        ],
-        description: "public func exp(a: float16): float16"
-    )
-    CaseRunner<Float32>().runCases(
-        [
-            (exp(Float32(0)), Float32(1), Float32(0.0001)),
-            (exp(Float32(-0)), Float32(1), Float32(0.0001)),
-            (exp(Float32(1)), Float32.GetE(), Float32(0.0001)),
-            (exp(Float32(-1)), Float32(0.367879), Float32(0.0001)),
-            (exp(-inf32), Float32(0), Float32(0.0001)),
-            (exp(inf32), inf32, Float32(0.0001))
-        ],
-        description: "public func exp(a: float32): float32"
-    )
-    CaseRunner<Float64>().runCases(
-        [
-            (exp(Float64(0)), Float64(1), Float64(0.0001)),
-            (exp(Float64(-0)), Float64(1), Float64(0.0001)),
-            (exp(Float64(1)), Float64.GetE(), Float64(0.0001)),
-            (exp(Float64(-1)), Float64(0.367879), Float64(0.0001)),
-            (exp(-inf64), Float64(0), Float64(0.0001)),
-            (exp(inf64), inf64, Float64(0.0001))
-        ],
-        description: "public func exp(a: float64): float64"
-    )
-    CaseRunner<Bool>().runCasesTrue(
-        [
-            exp(nan16).isNaN(),
-            exp(-nan16).isNaN(),
-            exp(nan32).isNaN(),
-            exp(-nan32).isNaN(),
-            exp(nan64).isNaN(),
-            exp(-nan64).isNaN()
-        ],
-        description: "入参是nan"
-    )
-    return 0
+            // Scenario: public func exp(a: float16): float16
+        @Expect(exp(Float16(0.0)), Float16(1), delta: Float16(0.0001))
+        @Expect(exp(Float16(-0.0)), Float16(1), delta: Float16(0.0001))
+        @Expect(exp(Float16(1)), Float16.GetE(), delta: Float16(0.0001))
+        @Expect(exp(Float16(-1)), Float16(0.367879), delta: Float16(0.0001))
+        @Expect(exp(-inf16), Float16(0), delta: Float16(0.0001))
+        @Expect(exp(inf16), inf16)
+            // Scenario: public func exp(a: float32): float32
+        @Expect(exp(Float32(0)), Float32(1), delta: Float32(0.0001))
+        @Expect(exp(Float32(-0)), Float32(1), delta: Float32(0.0001))
+        @Expect(exp(Float32(1)), Float32.GetE(), delta: Float32(0.0001))
+        @Expect(exp(Float32(-1)), Float32(0.367879), delta: Float32(0.0001))
+        @Expect(exp(-inf32), Float32(0), delta: Float32(0.0001))
+        @Expect(exp(inf32), inf32)
+            // Scenario: public func exp(a: float64): float64
+        @Expect(exp(Float64(0)), Float64(1), delta: Float64(0.0001))
+        @Expect(exp(Float64(-0)), Float64(1), delta: Float64(0.0001))
+        @Expect(exp(Float64(1)), Float64.GetE(), delta: Float64(0.0001))
+        @Expect(exp(Float64(-1)), Float64(0.367879), delta: Float64(0.0001))
+        @Expect(exp(-inf64), Float64(0), delta: Float64(0.0001))
+        @Expect(exp(inf64), inf64)
+            // Scenario: 入参是nan
+        @Expect(exp(nan16).isNaN(), true)
+        @Expect(exp(-nan16).isNaN(), true)
+        @Expect(exp(nan32).isNaN(), true)
+        @Expect(exp(-nan32).isNaN(), true)
+        @Expect(exp(nan64).isNaN(), true)
+        @Expect(exp(-nan64).isNaN(), true)
+    }
 }

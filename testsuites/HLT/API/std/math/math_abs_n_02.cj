@@ -7,68 +7,63 @@
  */
 
 // LEVEL: 1
-// DEPENDENCE: caserunner.cj
-// EXEC: %compiler %cmp_opt %f caserunner.cj -o %output
-// RUN-EXEC-PIPE: %run %run_opt %output %run_args | compare %f
-// ASSERT: scan-not AssertionError
-// ASSERT: scan-not Exception
+// DEPENDENCE: common.cj
+// EXEC: %compiler %cmp_opt %f common.cj %cmp_utest_opt -o %output
+// RUN-EXEC: %run %run_opt %output %run_utest_opt %run_args
 import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+@Test
+public class Test_math_abs_n_02 {
+    @TestCase
+    func case01(): Unit {
 
-main() {
-    var m1: Float16 = -956.000000
-    var m2: Float16 = 956.000000
-    var m3: Float32 = -956.000000
-    var m4: Float32 = 956.000000
-    var m5: Float64 = -956.000000
-    var m6: Float64 = 956.000000
-    CaseRunner<Float16>().runCases(
-        [
-            (abs(m1), m2, 0.0001), //x:Float16=（-956）(正常负数)
-            (abs(Float16(-0)), Float16(0.000000), Float16(0.0001)), //x: Float16=-0 :特殊值
-            (abs(Float16(0)), Float16(0.000000), Float16(0.0001)), //x: Float16=0 :特殊值
-            (abs(Float16(745)), Float16(745.000000), Float16(0.0001)) //x:Float16=（745）（正常正数）
-        ],
-        description: "abs()入参是Float16"
-    )
-    CaseRunner<Float32>().runCases(
-        [
-            (abs(m3), m4, Float32(0.0001)), //x:Float32=（-956）(正常负数)
-            (abs(Float32(-0)), Float32(0.000000), Float32(0.0001)), //x: Float32=-0 :特殊值
-            (abs(Float32(0)), Float32(0.000000), Float32(0.0001)), //x: Float32=0 :特殊值
-            (abs(Float32(745)), Float32(745.000000), Float32(0.0001)) //x:Float32=（745）（正常正数）
-        ],
-        description: "abs()入参是Float32"
-    )
-    CaseRunner<Float64>().runCases(
-        [
-            (abs(m5), m6, Float64(0.0001)), //x:Float64=（-956）(正常负数)
-            (abs(Float64(-0)), Float64(0.000000), Float64(0.0001)), //x: Float64=-0 :特殊值
-            (abs(Float64(0)), Float64(0.000000), Float64(0.0001)), //x: Float64=0 :特殊值
-            (abs(Float64(745)), Float64(745.000000), Float64(0.0001)) //x:Float64=（745）（正常正数）
-        ],
-        description: "abs()入参是Float64"
-    )
-    CaseRunner<Bool>().runCasesTrue(
-        [
-            abs(inf16).isInf(),
-            abs(-inf16).isInf(),
-            abs(inf32).isInf(),
-            abs(-inf32).isInf(),
-            abs(inf64).isInf(),
-            abs(-inf64).isInf()
-        ],
-        description: "abs()入参是inf和-inf，判断返回值是inf"
-    )
-    CaseRunner<Bool>().runCasesTrue(
-        [
-            abs(nan16).isNaN(),
-            abs(-nan16).isNaN(),
-            abs(nan32).isNaN(),
-            abs(-nan32).isNaN(),
-            abs(nan64).isNaN(),
-            abs(-nan64).isNaN()
-        ],
-        description: "abs()入参是nan和-nan，判断返回值是nan"
-    )
-    return 0
+        var m1: Float16 = -956.000000
+        var m2: Float16 = 956.000000
+        var m3: Float32 = -956.000000
+        var m4: Float32 = 956.000000
+        var m5: Float64 = -956.000000
+        var m6: Float64 = 956.000000
+            // Scenario: abs()入参是Float16
+        @Expect(abs(m1), m2, delta: 0.0001)
+        //x:Float16=（-956）(正常负数)
+        @Expect(abs(Float16(-0)), Float16(0.000000), delta: Float16(0.0001))
+        //x: Float16=-0 :特殊值
+        @Expect(abs(Float16(0)), Float16(0.000000), delta: Float16(0.0001))
+        //x: Float16=0 :特殊值
+        //x:Float16=（745）（正常正数）
+        @Expect(abs(Float16(745)), Float16(745.000000), delta: Float16(0.0001))
+            // Scenario: abs()入参是Float32
+        @Expect(abs(m3), m4, delta: Float32(0.0001))
+        //x:Float32=（-956）(正常负数)
+        @Expect(abs(Float32(-0)), Float32(0.000000), delta: Float32(0.0001))
+        //x: Float32=-0 :特殊值
+        @Expect(abs(Float32(0)), Float32(0.000000), delta: Float32(0.0001))
+        //x: Float32=0 :特殊值
+        //x:Float32=（745）（正常正数）
+        @Expect(abs(Float32(745)), Float32(745.000000), delta: Float32(0.0001))
+            // Scenario: abs()入参是Float64
+        @Expect(abs(m5), m6, delta: Float64(0.0001))
+        //x:Float64=（-956）(正常负数)
+        @Expect(abs(Float64(-0)), Float64(0.000000), delta: Float64(0.0001))
+        //x: Float64=-0 :特殊值
+        @Expect(abs(Float64(0)), Float64(0.000000), delta: Float64(0.0001))
+        //x: Float64=0 :特殊值
+        //x:Float64=（745）（正常正数）
+        @Expect(abs(Float64(745)), Float64(745.000000), delta: Float64(0.0001))
+            // Scenario: abs()入参是inf和-inf，判断返回值是inf
+        @Expect(abs(inf16).isInf(), true)
+        @Expect(abs(-inf16).isInf(), true)
+        @Expect(abs(inf32).isInf(), true)
+        @Expect(abs(-inf32).isInf(), true)
+        @Expect(abs(inf64).isInf(), true)
+        @Expect(abs(-inf64).isInf(), true)
+            // Scenario: abs()入参是nan和-nan，判断返回值是nan
+        @Expect(abs(nan16).isNaN(), true)
+        @Expect(abs(-nan16).isNaN(), true)
+        @Expect(abs(nan32).isNaN(), true)
+        @Expect(abs(-nan32).isNaN(), true)
+        @Expect(abs(nan64).isNaN(), true)
+        @Expect(abs(-nan64).isNaN(), true)
+    }
 }
