@@ -14,3 +14,7 @@ public func TestFn1<T>(): Int64 {
     TestFn2()
     x
 }
+
+public func identity<T>(value: T) {
+    value
+}
