@@ -18,3 +18,9 @@
 + (void)x;
 @property int xStatic;
 @end
+
+@interface B
+- (void)x: (int)y;
++ (void)x: (int)y;
+@property int xStatic;
+@end

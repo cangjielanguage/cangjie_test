@@ -24,4 +24,11 @@ public open foreign class A {
     @ForeignName["x"] public static func xStatic_(): Unit
     public open mut prop xStatic: Int32
 }
+
+@ObjC
+public open foreign class B {
+    @ForeignName["x:"] public open func x(y: Int32): Unit
+    @ForeignName["x:"] public static func xStatic_(y: Int32): Unit
+    public open mut prop xStatic: Int32
+}
 */

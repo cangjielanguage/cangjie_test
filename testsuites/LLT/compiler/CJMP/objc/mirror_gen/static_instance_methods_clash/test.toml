@@ -8,6 +8,6 @@
 paths = ["test.h"]
 
 [[packages]]
-filters = { include = ["M", "A"] }
+filters = { include = ["M", "A", "B"] }
 package-name = "cjworld"
 output-path = "."
