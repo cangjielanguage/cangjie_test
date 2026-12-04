@@ -4,7 +4,9 @@
 //
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
-// (DEBUG_OPTION)ERRCHECK:%compiler %disableSemaVic  %cmp_opt -Woff unused %diag_json %n.cj
+// EXEC-PIPE-1: %compiler %cmp_opt -Woff unused %diag_json %n.cj 2>&1 | compare %f
+// ASSERT: scan "DiagKind": "sema_used_before_initialization"
+// ASSERT: scan "DiagKind": "sema_cannot_assign_to_immutable"
 
 public func goo(x: Int64) {
 }
@@ -67,5 +69,3 @@ public func foo5(cond: Int32) {
 main(): Int32 {
     return 0
 }
-// ASSERT: scan chir_used_before_initialization
-// ASSERT: scan chir_cannot_assign_initialized_let_variable

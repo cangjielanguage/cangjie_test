@@ -4,7 +4,8 @@
 //
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
-// ERRCHECK:%compiler %cmp_opt -Woff unused %diag_json %n.cj 
+// EXEC-PIPE-1: %compiler %cmp_opt -Woff unused %diag_json %n.cj 2>&1 | compare %f
+// ASSERT: scan "DiagKind": "sema_cannot_assign_to_immutable"
 
 class CA {
     let b1 = 1
@@ -22,4 +23,3 @@ func foo(x: Int64) {
 main() {
     0
 }
-// ASSERT: scan sema_cannot_assign_to_immutable

@@ -4,7 +4,8 @@
 //
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
-// (DEBUG_OPTION)ERRCHECK:%compiler %disableSemaVic  %cmp_opt -Woff unused %diag_json %n.cj
+// EXEC-PIPE-1: %compiler %cmp_opt -Woff unused %diag_json %n.cj 2>&1 | compare %f
+// ASSERT: scan-11 "DiagKind": "sema_used_before_initialization"
 
 public func foo() {
     var a: Bool
@@ -28,4 +29,3 @@ main(): Int32 {
     var h = b ^ a | g << a
     return 0
 }
-// ASSERT: scan-15 chir_used_before_initialization

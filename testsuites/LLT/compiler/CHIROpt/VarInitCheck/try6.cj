@@ -4,7 +4,9 @@
 //
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
-// (DEBUG_OPTION)ERRCHECK: %compiler %disableSemaVic %cmp_opt -Woff unused %diag_json %n.cj
+// EXEC-PIPE-1: %compiler %cmp_opt -Woff unused %diag_json %n.cj 2>&1 | compare %f
+// ASSERT: scan "DiagKind": "chir_used_before_initialization"
+
 func xx_throw(): Unit {
     throw Exception("xx")
 }
@@ -25,4 +27,3 @@ func xx_try_catch(): Unit {
 main(): Unit {
     xx_try_catch()
 }
-// ASSERT: scan chir_used_before_initialization

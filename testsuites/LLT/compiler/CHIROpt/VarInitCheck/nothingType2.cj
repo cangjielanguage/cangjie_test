@@ -4,7 +4,7 @@
 //
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
-// EXEC: %compiler %disableSemaVic %cmp_opt %n.cj
+// EXEC: %compiler %cmp_opt %n.cj
 
 func foo(): Nothing {
     throw Exception()

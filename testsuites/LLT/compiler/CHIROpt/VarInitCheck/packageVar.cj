@@ -4,7 +4,7 @@
 //
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
-// EXEC: %compiler %disableSemaVic  %compile_lib_opt %cmp_opt -Woff unused %n.cj
+// EXEC: %compiler %compile_lib_opt %cmp_opt -Woff unused %n.cj
 
 package pkg
 

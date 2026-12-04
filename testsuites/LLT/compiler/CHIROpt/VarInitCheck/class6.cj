@@ -4,7 +4,8 @@
 //
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
-// (DEBUG_OPTION)ERRCHECK:%compiler %disableSemaVic  %cmp_opt -Woff unused %diag_json %n.cj
+// EXEC-PIPE-1: %compiler %cmp_opt -Woff unused %diag_json %n.cj 2>&1 | compare %f
+// ASSERT: scan "DiagKind": "sema_used_before_initialization"
 
 class A {
     let a1: Int32
@@ -21,4 +22,3 @@ class A {
 main(): Int32 {
     return 0
 }
-// ASSERT: scan chir_used_before_initialization

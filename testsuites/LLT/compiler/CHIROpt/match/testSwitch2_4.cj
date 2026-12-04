@@ -1,6 +1,30 @@
-// (CJNATIVE) EXEC-PIPE: %compiler %cmp_opt %enableSwitchOpt %debugCHIROpt %f -o %output 2>&1 | compare %f
-// (CJNATIVE) RUN-EXEC: %run %run_opt %output %run_args
-// ASSERT: regex-not file: testSwitch2_4.cj.* was optimized by The opt: switchOpt
+// Copyright (c) Huawei Technologies Co., Ltd. 2025. All rights reserved.
+// This source file is part of the Cangjie project, licensed under Apache-2.0
+// with Runtime Library Exception.
+//
+// See https://cangjie-lang.cn/pages/LICENSE for license information.
+
+// DEPENDENCE: ../pick_defination.py
+// EXEC: %compiler %cmp_opt %enableO2 %dumpCHIRDebug %n.cj
+// EXEC: %python pick_defination.py "default_CHIR/[0-9]*_AST_CHIR.chirtxt" "Func @_CN7default2f0HNNY_8RGBColorE" | compare %f --assert_flag=ASSERT_F0
+// EXEC: %python pick_defination.py "default_CHIR/[0-9]*_AST_CHIR.chirtxt" "Func @_CN7default1fHNNY_8RGBColorE" | compare %f --assert_flag=ASSERT_F
+// EXEC: %python pick_defination.py "default_CHIR/[0-9]*_AST_CHIR.chirtxt" "Func @_CN7default2f1HNNY_8RGBColorE" | compare %f --assert_flag=ASSERT_F1
+// EXEC: %python pick_defination.py "default_CHIR/[0-9]*_AST_CHIR.chirtxt" "Func @_CN7default2f2HNNY_8RGBColorE" | compare %f --assert_flag=ASSERT_F2
+// EXEC: %python pick_defination.py "default_CHIR/[0-9]*_AST_CHIR.chirtxt" "Func @_CN7default2f3HNNY_8RGBColorE" | compare %f --assert_flag=ASSERT_F3
+// EXEC: %python pick_defination.py "default_CHIR/[0-9]*_AST_CHIR.chirtxt" "Func @_CN7default2f5HNNY_8RGBColorE" | compare %f --assert_flag=ASSERT_F5
+// RUN-EXEC-PIPE-0: %run main
+// ASSERT_F0: scan srcCodeIdentifier: f0
+// ASSERT_F0: scan-not MultiBranch(
+// ASSERT_F: scan srcCodeIdentifier: f
+// ASSERT_F: scan-not MultiBranch(
+// ASSERT_F1: scan srcCodeIdentifier: f1
+// ASSERT_F1: scan-not MultiBranch(
+// ASSERT_F2: scan srcCodeIdentifier: f2
+// ASSERT_F2: scan-not MultiBranch(
+// ASSERT_F3: scan srcCodeIdentifier: f3
+// ASSERT_F3: scan-not MultiBranch(
+// ASSERT_F5: scan srcCodeIdentifier: f5
+// ASSERT_F5: scan-not MultiBranch(
 
 func f0(rType: RGBColor): Int64 {
     return match (rType) {
@@ -70,10 +94,3 @@ main() {
     }       
     return 0
 }
-
-
-// Copyright (c) Huawei Technologies Co., Ltd. 2025. All rights reserved.
-// This source file is part of the Cangjie project, licensed under Apache-2.0
-// with Runtime Library Exception.
-//
-// See https://cangjie-lang.cn/pages/LICENSE for license information.
