@@ -6,21 +6,26 @@
  * See https://cangjie-lang.cn/pages/LICENSE for license information.
  */
 
-// CT-NEG-045: a `const` local with the same name as a contract `variable` used
-// to be invisible to the shadowing scanner, so the generated body read the
-// auxiliary slot instead of the constant (silent wrong result, audit report 2
-// #13B). The scanner must reject the clash with a dedicated diagnostic.
-// EXEC-PIPE-1: %compiler %import-cangjie-stdx %cmp_opt %f -o %output 2>&1 | compare %f
-// ASSERT: scan contract variable `x` is shadowed by a local declaration; rename one of them
-// ASSERT: scan-not core dumped
+// CT-NEG-045: a `const` local may share its name with a function-level
+// contract `variable`. The auxiliary rewrite is confined to the generated
+// contract gate blocks, so the body reads the constant and the two scopes stay
+// disjoint (audit report 2 #13B is fixed).
+// EXEC: %compiler %import-cangjie-stdx %cmp_opt -o %n.%suffix %f %cmp_utest_opt
+// RUN-EXEC: %set_stdx_path %run %run_opt %n.%suffix %run_utest_opt %run_args
 import stdx.contract.macros.*
 
-@Contract [variable x: Int64 = 0]
+@Contract [
+    variable x: Int64 = 0
+    ensures x == 0
+]
 func negConstShadow(): Int64 {
     const x = 5
     return x
 }
 
 main() {
-    println("unreachable")
+    if (negConstShadow() != 5) {
+        throw Exception("body read the auxiliary variable instead of the local constant")
+    }
+    println("ok")
 }

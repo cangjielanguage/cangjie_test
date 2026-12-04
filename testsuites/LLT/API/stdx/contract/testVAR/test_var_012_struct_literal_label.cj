@@ -20,10 +20,14 @@ struct Point {
     }
 }
 
-@Contract [variable w: Int64 = 0]
+@Contract [
+    variable w: Int64 = 0
+    ensures w == 3
+]
 func make(): Int64 {
     let p = Point(x: 3)
-    return p.x + w
+    @ghost(w = p.x)
+    return p.x
 }
 
 main() {

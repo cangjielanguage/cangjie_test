@@ -6,13 +6,12 @@
  * See https://cangjie-lang.cn/pages/LICENSE for license information.
  */
 
-// CT-NEG-047: a `catch` binding with the same name as a contract `variable`
-// used to escape the shadowing scanner, so the rewritten body replaced the
-// exception reference with the auxiliary slot (audit report 2 #14). The
-// scanner must reject the clash with a dedicated diagnostic.
-// EXEC-PIPE-1: %compiler %import-cangjie-stdx %cmp_opt %f -o %output 2>&1 | compare %f
-// ASSERT: scan contract variable `ex` is shadowed by a local declaration; rename one of them
-// ASSERT: scan-not core dumped
+// CT-NEG-047: a `catch` binding may share its name with a function-level
+// contract `variable`. The auxiliary rewrite is confined to the generated
+// contract gate blocks, so the handler still sees the exception binding (audit
+// report 2 #14 is fixed).
+// EXEC: %compiler %import-cangjie-stdx %cmp_opt -o %n.%suffix %f %cmp_utest_opt
+// RUN-EXEC: %set_stdx_path %run %run_opt %n.%suffix %run_utest_opt %run_args
 import stdx.contract.macros.*
 
 @Contract [
@@ -29,5 +28,8 @@ func negCatchShadow(): Int64 {
 }
 
 main() {
-    println("unreachable")
+    if (negCatchShadow() != 0) {
+        throw Exception("catch binding was corrupted by the auxiliary rewrite")
+    }
+    println("ok")
 }
