@@ -41,5 +41,5 @@
 - (void)qux:(int)x;
 
 @property int qux;
-- (void)qux_;
+- (void)quxProp;
 @end
