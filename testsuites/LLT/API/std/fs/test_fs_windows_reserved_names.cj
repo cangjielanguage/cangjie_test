@@ -35,6 +35,18 @@ func probeFileInfoSize(path: String): Option<Int64> {
     }
 }
 
+// Confirms a REAL file with the expected content size exists. The size match
+// is essential: after the attribute-probe fix, FileInfo also succeeds for
+// device names (size 0), and opening a reserved name for reading when it
+// resolves to a device (e.g. the console) would block forever.
+func probeIsRealFile(path: String, expectedSize: Int64): Bool {
+    try {
+        return FileInfo(path).size == expectedSize
+    } catch (_) {
+        return false
+    }
+}
+
 func probeCanonicalizeOk(path: String): Bool {
     try {
         canonicalize(path)
@@ -93,15 +105,23 @@ class FsWindowsReservedNameTest {
         } catch (_) {
         }
 
-        let sizeOpt = probeFileInfoSize(conPath)
-        if (let Some(size) <- sizeOpt) {
-            @Expect(size, 3)
+        // Enter the assertions only when a real file carrying our payload was
+        // materialized (size matches). Never open a reserved-name path for
+        // reading unless the real file is confirmed, otherwise the path may
+        // resolve to a device (console) and block forever.
+        if (probeIsRealFile(conPath, 3)) {
             @Expect(exists(conPath), true)
             let readBack = File.readFrom(conPath)
             @Expect(readBack == payload, true)
             @Expect(probeCanonicalizeOk(conPath), true)
             // Documented contract: creating an existing file throws FSException
             @Expect(probeCreateThrows(conPath), true)
+        } else {
+            // The name resolved to a device (older Windows) or creation was
+            // rejected: no real file was materialized. Only the family
+            // agreement between exists() and FileInfo is guaranteed here,
+            // never a specific value (depends on the Windows version).
+            @Expect(optionIsSome(probeFileInfoSize(conPath)), exists(conPath))
         }
     }
 
