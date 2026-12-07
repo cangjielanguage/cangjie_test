@@ -7,11 +7,13 @@
  */
 
 // LEVEL: 2
-// (!target_ios & !target_win) EXEC: %compiler %cmp_opt %f -o %output %cmp_utest_opt
-// (!target_ios & !target_win) RUN-EXEC: %run %run_opt %output %run_args %run_utest_opt
+// EXEC: %compiler %cmp_opt %f -o %output %cmp_utest_opt
+// RUN-EXEC: %run %run_opt %output %run_args %run_utest_opt
+
 import std.unittest.*
 import std.unittest.testmacro.*
 import std.posix.*
+import std.fs.*
 
 @Test
 class Test_lseek {
@@ -22,7 +24,8 @@ class Test_lseek {
         var len = lseek(fd, 0, SEEK_END)
         @Assert(len != -1, true)
         close(fd)
-        @Assert(len, 1526)
+        let actualLength = String.fromUtf8(File.readFrom("test_lseek.cj")).size
+        @Assert(len, actualLength)
     }
 
     @TestCase
