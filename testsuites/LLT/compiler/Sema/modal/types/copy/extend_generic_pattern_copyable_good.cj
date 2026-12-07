@@ -4,19 +4,15 @@
 //
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
-// EXEC: %compiler %local %f
+// EXEC: %compiler %local %f -o %output
 
-class T {}
-
-class C {
-    init(this @local!, a: T @local!) {
-        exclave {}
-    }
+struct S<T, U> {
+    init() {}
 }
 
-func f(x: T @local!): Unit {
-    let c = C(x)
-    c
-}
+extend<A, B> S<?B, A> <: Copyable {}
 
-main() {}
+main() {
+    let matching: S<?String, Int64> @local? = S<?String, Int64>()
+    let copied: S<?String, Int64> @local! = matching
+}

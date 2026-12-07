@@ -58,7 +58,7 @@ class TestTlsSocketServer {
     }
 }
 
-public class MyTlsSocketServer <: ServerSocket & ToString & Resource {
+public class MyTlsSocketServer <: ServerSocket {
     private var socketServer_: TcpServerSocket
     private var cfg: TlsServerConfig
     private var closed: Bool = true

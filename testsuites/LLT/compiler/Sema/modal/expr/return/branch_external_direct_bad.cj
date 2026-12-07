@@ -24,7 +24,11 @@ func tryDirect(a: String @local!, b: String @local!): String @local! {
     try { a } catch (_: Exception) { b }
 }
 
+func ifExplicit(c: Bool, a: String @local!, b: String @local!): String @local! {
+    return (if (c) { a } else { b })
+}
+
 main() {}
 
-// ASSERT: scan-3 "DiagKind": "sema_internal_local_return",
-// ASSERT: scan "Errors": 3,
+// ASSERT: scan-4 "DiagKind": "sema_mismatched_types",
+// ASSERT: scan "Errors": 4,

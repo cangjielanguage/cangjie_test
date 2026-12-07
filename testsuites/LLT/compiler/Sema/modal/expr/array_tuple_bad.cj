@@ -24,6 +24,6 @@ func tupleInternal(): (String, String) @local! {
 
 main() {}
 
-// ASSERT: scan-2 "DiagKind": "sema_bad_local_assignment",
+// ASSERT: scan-2 "DiagKind": "sema_mismatched_types",
 // ASSERT: scan-2 "DiagKind": "sema_internal_local_return",
 // ASSERT: scan "Errors": 4,

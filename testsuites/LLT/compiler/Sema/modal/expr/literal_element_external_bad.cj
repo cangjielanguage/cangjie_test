@@ -48,5 +48,6 @@ func varrayInit(a: P @local!) {
 
 main() {}
 
-// ASSERT: scan-7 "DiagKind": "sema_bad_local_assignment",
-// ASSERT: scan "Errors": 7,
+// ASSERT: scan-5 "DiagKind": "sema_mismatched_types",
+// ASSERT: scan-3 "DiagKind": "sema_bad_local_assignment",
+// ASSERT: scan "Errors": 8,

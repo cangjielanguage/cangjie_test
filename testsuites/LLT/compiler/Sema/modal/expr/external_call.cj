@@ -55,7 +55,7 @@ error: cannot pass argument of external @local! to @local! parameter
    |       ^ 
    | 
 
-error: cannot return expression of internal @local? mode
+error: cannot return this expression of @local? mode outside exclave
   ==> external_call.cj:24:5:
    | 
 24 |     b

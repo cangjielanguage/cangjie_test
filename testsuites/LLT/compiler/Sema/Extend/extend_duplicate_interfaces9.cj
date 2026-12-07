@@ -6,22 +6,21 @@
 
 // EXEC: %compiler %cmp_opt %n.cj -o %n.%suffix  2>&1 | compare %f
 
-extend Int64 <: ToString {}
+import std.time.DayOfWeek
+
+extend DayOfWeek <: Equatable<DayOfWeek> {}
 
 main() {
     return 0
 }
 
 /* SCAN
-error: interface 'Interface-ToString' has been implemented by 'Int64', please remove it
- ==> extend_duplicate_interfaces9.cj:9:17:
-  | 
-9 | extend Int64 <: ToString {}
-  |                 ^^^^^^^^ 
-  | 
+error: interface 'Interface-Equatable<Enum-DayOfWeek>' has been implemented by 'Enum-DayOfWeek', please remove it
+  ==> extend_duplicate_interfaces9.cj:11:21:
+   | 
+11 | extend DayOfWeek <: Equatable<DayOfWeek> {}
+   |                     ^^^^^^^^^^^^^^^^^^^^ 
+   | 
 
-error: extend member 'toString' is not allowed to shadow members of 'extend Int64'
-  ==> (package std.core)to_string.cj:47:25:
-
-2 errors generated, 2 errors printed.
+1 error generated, 1 error printed.
 */

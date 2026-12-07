@@ -26,5 +26,5 @@ func tryExternal(a: String @local!): String @local! {
 
 main() {}
 
-// ASSERT: scan-3 "DiagKind": "sema_internal_local_return",
+// ASSERT: scan-3 "DiagKind": "sema_mismatched_types",
 // ASSERT: scan "Errors": 3,

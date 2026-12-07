@@ -20,7 +20,7 @@ struct Range<T> {
 
 struct Map<T, V> {
     let m: T
-    let v: V 
+    let v: V
     init(m: T, v: V) {
         this.m = m
         this.v = v
@@ -30,7 +30,11 @@ struct Map<T, V> {
 extend<A,B> Map<A,B> <: Copyable where A <: Copyable , B <: Copyable {}
 
 extend<A,B> Range<Map<A,B>> <: Copyable where A <: Copyable , B <: Copyable {}
+
+func requireCopy<T>(value: T): Unit where T <: Copyable {}
+
 main() {
-    let m: Map<Int64, String> @local! = Map<Int64, String>(1, "1")
-    let r: Range<Map<Int64, String>> = Range<Map<Int64, String>>(m)
+    let map = Map<Int64, Int64>(1, 2)
+    let localMap: Map<Int64, Int64> @local! = map
+    requireCopy(Range<Map<Int64, Int64>>(localMap))
 }

@@ -4,7 +4,8 @@
 //
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
-// ERRCHECK: %compiler %local %f -Woff all %diag_json 2>&1
+// EXEC: %compiler %local %f -Woff all -o %output
+// RUN-EXEC: %run %run_opt %output
 struct F <: ToString & Copyable {
     init() {}
     public func toString() {
@@ -18,6 +19,7 @@ func foo(): ToString @local! {
     F()
 }
 
-main() {}
-// ASSERT: scan-1 "DiagKind": "sema_internal_local_return",
-// ASSERT: scan "Errors": 1,
+main(): Int64 {
+    if (foo().toString().size != 1) { return 1 }
+    0
+}

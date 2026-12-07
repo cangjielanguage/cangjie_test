@@ -8,9 +8,12 @@
 func foo(): Option<Int64> @local! {
     1
 }
+func foo2(): ?ToString @local! {
+    3
+}
 func bar(): Option<String> @local! {
     "hello"
 }
 main() {}
-// ASSERT: scan-2 "DiagKind": "sema_internal_local_return",
-// ASSERT: scan "Errors": 2,
+// ASSERT: scan-1 "DiagKind": "sema_internal_local_return",
+// ASSERT: scan "Errors": 1,
