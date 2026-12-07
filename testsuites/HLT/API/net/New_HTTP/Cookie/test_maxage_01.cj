@@ -11,7 +11,7 @@
 // RUN-EXEC: %run_stdx %output %run_utest_opt %run_args
 
 /*
- * Test description: Test legal and illegal maxAge
+ * Test description: Test legal maxAge values, including non-positive ones per RFC 6265 5.2.2
  * Test API: prop maxAge: ?Int64
  */
 
@@ -37,18 +37,12 @@ class Test_Cookie_MaxAge_01 {
         @Expect(cookie.maxAge, None)
     }
 
-    // 非法值：小于等于0抛异常
+    // 非正值：RFC 6265 5.2.2 接收规则允许 0 或负数 delta-seconds，语义为立即过期（删除指令）
     @TestCase
     func test_maxage_03(): Unit {
-        try {
-            var _ = Cookie("name", "value", maxAge: 0)
-            @Expect(1, 2)
-        } catch (e: IllegalArgumentException) {
-        }
-        try {
-            var _ = Cookie("name", "value", maxAge: -1)
-            @Expect(1, 2)
-        } catch (e: IllegalArgumentException) {
-        }
+        let cookie = Cookie("name", "value", maxAge: 0)
+        @Expect(cookie.maxAge, Some(0))
+        let negative = Cookie("name", "value", maxAge: -1)
+        @Expect(negative.maxAge, Some(-1))
     }
 }

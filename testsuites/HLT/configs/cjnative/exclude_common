@@ -84,3 +84,74 @@ API/net/New_HTTP/ServerBehavior/test_server_deep.cj
 API/net/New_HTTP/UrlBehavior/test_hunt_url_whatwg.cj
 API/net/New_HTTP/WsConformance/test_ws_fuzzer.cj
 API/net/TLS_new/TlsSurfaceHunt/test_tls_surface_hunt.cj
+API/compress/zlib/test_zlib_multimember_gzip.cj
+API/compress/TarExtractSecurity/test_targzip_multimember.cj
+API/compress/TarMalformed/test_tar_malformed.cj
+API/compress/TarWriterEdge/test_tar_write_edge.cj
+API/compress/TarInterop/test_tar_foreign_archive.cj
+API/compress/GnuTarCorpus/test_gnu_native_matrix.cj
+API/compress/TarExtractSecurity/test_targzip_bomb.cj
+API/compress/zlib/test_zlib_gzip_header_variants.cj
+API/compress/TarWriterEdge/test_tar_write_numeric.cj
+API/compress/TarExtractSecurity/test_tar_extract_security.cj
+API/compress/TarExtractSecurity/test_tar_windows_fs.cj
+API/compress/TarExtractSecurity/test_tar_extract_fs_semantics.cj
+API/compress/TarExtractSecurity/test_tar_extract_dest_semantics.cj
+API/compress/zlib/test_zlib_stream_close_semantics.cj
+API/compress/TarInterop/test_tar_writer_matrix.cj
+API/compress/TarMalformed/test_tar_base256_numeric.cj
+API/compress/GoCorpus/test_go_testdata_corpus.cj
+API/compress/GoCorpus/test_go_utf8_headers.cj
+API/compress/RustCorpus/test_rust_archives.cj
+API/compress/LibarchiveCorpus/test_libarchive_archives.cj
+API/compress/GoCorpus/test_go_no_end_blocks.cj
+API/compress/GoCorpus/test_go_sparse_formats.cj
+API/compress/GoCorpus/test_go_mtime_edge.cj
+API/compress/GoCorpus/test_tar_entry_types.cj
+API/compress/TarExtractSecurity/test_tar_self_inclusion.cj
+API/compress/GoCorpus/test_tar_longpath_extract.cj
+API/compress/TarInterop/test_tar_concat_hardlink.cj
+API/compress/zlib/test_zlib_flush_visibility.cj
+API/compress/TarMalformed/test_tar_checksum_variants.cj
+API/compress/GnuTarCorpus/test_pax_time_semantics.cj
+API/compress/TarExtractSecurity/test_tar_extract_entry_semantics.cj
+API/compress/TarWriterEdge/test_tar_writer_injection.cj
+
+# https://gitcode.com/Cangjie/cangjie_compiler/issues/1384
+compiler/cjnative/local_mode/spec/B-decls-modal-values/neg-LMSPEC-B-17.cj
+# https://gitcode.com/Cangjie/cangjie_compiler/issues/1424
+compiler/cjnative/local_mode/spec/B-decls-modal-values/TC-LMSPEC-B-07.cj
+# https://gitcode.com/Cangjie/cangjie_compiler/issues/1425
+compiler/cjnative/local_mode/spec/E-appendix1-expr-upper/TC-LMSPEC-E-33.cj
+# https://gitcode.com/Cangjie/cangjie_compiler/issues/1385
+compiler/cjnative/local_mode/spec/F-appendix1-expr-lower/neg-LMSPEC-F-36.cj
+# https://gitcode.com/Cangjie/cangjie_compiler/issues/1377
+compiler/cjnative/local_mode/spec/F-appendix1-expr-lower/neg-LMSPEC-F-40.cj
+# https://gitcode.com/Cangjie/cangjie_compiler/issues/1428
+compiler/cjnative/local_mode/spec/B-decls-modal-values/TC-LMSPEC-B-12.cj
+# https://gitcode.com/Cangjie/cangjie_compiler/issues/1430
+compiler/cjnative/local_mode/spec/F-appendix1-expr-lower/TC-LMSPEC-F-42.cj
+# https://gitcode.com/Cangjie/cangjie_compiler/issues/1348
+regression/local_mode/gc-issue-1348-copyable-struct-iface-member-churn.cj
+# https://gitcode.com/Cangjie/cangjie_compiler/issues/1376
+regression/local_mode/gc-issue-1376-generic-extend-copyable-scope.cj
+# https://gitcode.com/Cangjie/cangjie_compiler/issues/1377
+regression/local_mode/gc-issue-1377-coalescing-external-smuggle.cj
+# https://gitcode.com/Cangjie/cangjie_compiler/issues/1378
+regression/local_mode/gc-issue-1378-composite-arg-check-exempt.cj
+# https://gitcode.com/Cangjie/cangjie_compiler/issues/1380
+regression/local_mode/gc-issue-1380-this-call-modal-bypass.cj
+# https://gitcode.com/Cangjie/cangjie_compiler/issues/1381
+regression/local_mode/gc-issue-1381-unannotated-decl-local-ctor-bind.cj
+# https://gitcode.com/Cangjie/cangjie_compiler/issues/1382
+regression/local_mode/gc-issue-1382-ctor-external-local-arg-uaf.cj
+# https://gitcode.com/Cangjie/cangjie_compiler/issues/1383
+regression/local_mode/gc-issue-1383-copyable-struct-method-binding.cj
+# https://gitcode.com/Cangjie/cangjie_compiler/issues/1384
+regression/local_mode/gc-issue-1384-nested-default-outer-param-escape.cj
+# https://gitcode.com/Cangjie/cangjie_compiler/issues/1385
+regression/local_mode/gc-issue-1385-range-sugar-internal-escape.cj
+# https://gitcode.com/Cangjie/cangjie_compiler/issues/1389
+regression/local_mode/gc-issue-1389-match-tuple-external-escape.cj
+# https://gitcode.com/Cangjie/cangjie_compiler/issues/1391
+regression/local_mode/gc-issue-1391-localq-return-bare-ctor-expr.cj

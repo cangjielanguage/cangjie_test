@@ -5,18 +5,29 @@
  *
  * See https://cangjie-lang.cn/pages/LICENSE for license information.
  */
-// CT-NEG-041 (EXEC-PIPE-1): `@Contract` directly annotating a bodyless interface
-// function reports the dedicated diagnostic. Fixed (defect 16.29; see
-// contract-defects-audit.md): the macro used to fail with a generic expansion
-// error instead of pointing at the missing body.
-// EXEC-PIPE-1: %compiler %import-cangjie-stdx %cmp_opt %f -o %output 2>&1 | compare %f
-// ASSERT: scan cannot annotate a function without a body
+// CT-NEG-041 (positive control): a bodiless member may declare its
+// own contract without an enclosing type-level `@Contract`; the declaration is
+// validated and left as is. A warning is reported because the declared clauses
+// cannot be enforced without contract metadata.
+// EXEC-PIPE-0: %compiler %import-cangjie-stdx %cmp_opt %f -o %output 2>&1 | compare %f
 // ASSERT: scan-not core dumped
 import stdx.contract.macros.*
 
+const LIMIT: Int64 = 10
+
+class MyExc <: Exception {
+    init() {
+        super("MyExc")
+    }
+}
+
 interface Neg041AbstractFunc {
-    @Contract [requires x > 0]
-    func f(x: Int64): Unit
+    @Contract [
+        requires x > 0
+        ensures r: r >= 0
+        throws MyExc if x > LIMIT
+    ]
+    func f(x: Int64): Int64
 }
 
 main() {

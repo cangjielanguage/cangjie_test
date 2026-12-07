@@ -1,16 +1,26 @@
-// (CJNATIVE) EXEC-PIPE: %compiler %cmp_opt %enableSwitchOpt %debugCHIROpt %f -o %output 2>&1 | compare %f
-// (CJNATIVE) RUN-EXEC: %run %run_opt %output %run_args
-// ASSERT: scan line:18 and the column:12 was optimized by The opt: switchOpt
-// ASSERT: scan line:27 and the column:12 was optimized by The opt: switchOpt
-// ASSERT: scan line:36 and the column:12 was optimized by The opt: switchOpt
-// ASSERT: scan line:38 and the column:14 was optimized by The opt: switchOpt
-// ASSERT: scan line:48 and the column:12 was optimized by The opt: switchOpt
-// ASSERT: scan line:50 and the column:14 was optimized by The opt: switchOpt
+// Copyright (c) Huawei Technologies Co., Ltd. 2025. All rights reserved.
+// This source file is part of the Cangjie project, licensed under Apache-2.0
+// with Runtime Library Exception.
+//
+// See https://cangjie-lang.cn/pages/LICENSE for license information.
 
+// DEPENDENCE: ../pick_defination.py
+// EXEC: %compiler %cmp_opt %enableO2 %dumpCHIRDebug %n.cj
+// EXEC: %python pick_defination.py "default_CHIR/[0-9]*_AST_CHIR.chirtxt" "Func @_CN7default2f1HNNY_8RGBColorE" | compare %f --assert_flag=ASSERT_F1
+// EXEC: %python pick_defination.py "default_CHIR/[0-9]*_AST_CHIR.chirtxt" "Func @_CN7default2f2HNNY_8RGBColorE" | compare %f --assert_flag=ASSERT_F2
+// EXEC: %python pick_defination.py "default_CHIR/[0-9]*_AST_CHIR.chirtxt" "Func @_CN7default2f3HNNY_8RGBColorE" | compare %f --assert_flag=ASSERT_F3
+// EXEC: %python pick_defination.py "default_CHIR/[0-9]*_AST_CHIR.chirtxt" "Func @_CN7default2f4HNNY_8RGBColorE" | compare %f --assert_flag=ASSERT_F4
+// EXEC: %python pick_defination.py "default_CHIR/[0-9]*_AST_CHIR.chirtxt" "Func @_CN7default2f5HNNat6OptionIlE" | compare %f --assert_flag=ASSERT_F5
+// EXEC: %python pick_defination.py "default_CHIR/[0-9]*_AST_CHIR.chirtxt" "Func @_CN7default2f6HNNY_8RGBColorE" | compare %f --assert_flag=ASSERT_F6
+// RUN-EXEC-PIPE-0: %run main
+// ASSERT_F1: scan MultiBranch(
+// ASSERT_F2: scan MultiBranch(
+// ASSERT_F3: scan-2 MultiBranch(
+// ASSERT_F4: scan-2 MultiBranch(
+// ASSERT_F5: scan srcCodeIdentifier: f5
+// ASSERT_F5: scan-not MultiBranch(
+// ASSERT_F6: scan-3 MultiBranch(
 
-// ASSERT: scan line:67 and the column:12 was optimized by The opt: switchOpt
-// ASSERT: scan line:68 and the column:14 was optimized by The opt: switchOpt
-// ASSERT: scan line:68 and the column:47 was optimized by The opt: switchOpt
 enum RGBColor {
     | Red(Int64)  | Green(Int64, Rune) | Blue | Pink
 }
@@ -91,11 +101,3 @@ main() {
     }
     return 0
 }
-
-
-
-// Copyright (c) Huawei Technologies Co., Ltd. 2025. All rights reserved.
-// This source file is part of the Cangjie project, licensed under Apache-2.0
-// with Runtime Library Exception.
-//
-// See https://cangjie-lang.cn/pages/LICENSE for license information.

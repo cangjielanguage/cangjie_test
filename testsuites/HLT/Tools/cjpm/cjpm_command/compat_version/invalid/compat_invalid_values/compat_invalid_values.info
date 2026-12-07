@@ -1,0 +1,16 @@
+// Copyright (c) Huawei Technologies Co., Ltd. 2026. All rights reserved.
+// This source file is part of the Cangjie project, licensed under Apache-2.0
+// with Runtime Library Exception.
+//
+// See https://cangjie-lang.cn/pages/LICENSE for license information.
+
+// Intent: 验证非法格式的兼容版本被 cjpm 拒绝
+
+// LEVEL: 0
+
+// DEPENDENCE: ../%n
+// EXEC: cd %n && (%cjpm build --compat-version 1 || %cjpm build --compat-version 1.3.0 || %cjpm build --compat-version abc) 2>&1 | compare %f
+// ASSERT: scan invalid value '1' for '--compat-version'
+// ASSERT: scan invalid value '1.3.0' for '--compat-version'
+// ASSERT: scan invalid value 'abc' for '--compat-version'
+// ASSERT: scan the example is '1.3'

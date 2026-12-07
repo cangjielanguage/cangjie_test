@@ -15,12 +15,17 @@ func bar(x: Int64) {}
 
 func bar(x: Int32) {}
 
-func id<T>(x: T) {
-    x
-}
-
 main() {
     foo(id(1))
     bar(id(1))
-    ()
+    let x = id(1)
+    let y = id(2)
+    if (x != 1 || y + 1 != 3) {
+        return 1
+    }
+    return 0
+}
+
+func id<T>(x: T) {
+    x
 }

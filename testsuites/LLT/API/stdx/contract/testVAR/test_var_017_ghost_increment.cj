@@ -9,23 +9,24 @@
 // CT-VAR-017: a standalone `count++` statement on its own line after
 // `count = count + 1` inside one `@ghost` block used to be misreported as
 // "only works as a standalone statement" (audit report 2 #23). Both forms are
-// accepted and both increments must be visible to the real body.
+// accepted and both increments must be visible to the contract checks (the
+// `ensures count == 2` clause).
 // EXEC: %compiler %import-cangjie-stdx %cmp_opt -o %n.%suffix %f %cmp_utest_opt
 // RUN-EXEC: %set_stdx_path %run %run_opt %n.%suffix %run_utest_opt %run_args
 import stdx.contract.macros.*
 
-@Contract [variable count: Int64 = 0]
-func varGhostIncrement(): Int64 {
+@Contract [
+    variable count: Int64 = 0
+    ensures count == 2
+]
+func varGhostIncrement(): Unit {
     @ghost (
         count = count + 1
         count++
     )
-    return count
 }
 
 main() {
-    if (varGhostIncrement() != 2) {
-        throw Exception("ghost increments were not both applied")
-    }
+    varGhostIncrement()
     println("ok")
 }

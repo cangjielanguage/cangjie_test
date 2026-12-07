@@ -208,7 +208,7 @@ class Testwebsocketreadwrite_05 {
             var frame2 = websocketServer.read()
             @Expect(frame2.fin, true)
             @Expect(frame2.frameType, CloseWebFrame)
-            @Expect(frame2.payload[0..], Array<UInt8>(124, repeat: 10))
+            @Expect(frame2.payload[0..], Array<UInt8>(124, repeat: 12))
             sleep(Duration.millisecond * 100)
             var frame3 = websocketServer.read()
             @Expect(frame3.fin, true)
@@ -237,7 +237,7 @@ class Testwebsocketreadwrite_05 {
         @Expect(value1, "zpstest")
         websocket.write(PongWebFrame, Array<UInt8>(123, repeat: 10))
         sleep(Duration.millisecond * 100)
-        websocket.write(CloseWebFrame, Array<UInt8>(124, repeat: 10))
+        websocket.write(CloseWebFrame, Array<UInt8>(124, repeat: 12))
         sleep(Duration.millisecond * 100)
         websocket.write(PingWebFrame, Array<UInt8>(125, repeat: 10))
 

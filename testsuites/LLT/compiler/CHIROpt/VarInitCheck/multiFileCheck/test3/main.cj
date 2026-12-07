@@ -1,6 +1,6 @@
 // LEVEL: 0
 // DEPENDENCE: pkg
-// EXEC: %compiler -c pkg/a.cj pkg/b.cj 2>&1 | compare %f
+// EXEC-PIPE-0: %compiler %compile_lib_opt pkg/a.cj pkg/b.cj 2>&1 | compare %f
 // ASSERT: regex-not might have file circular dependency
 
 main() {

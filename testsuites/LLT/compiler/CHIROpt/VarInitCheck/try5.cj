@@ -4,7 +4,8 @@
 //
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
-// (DEBUG_OPTION)ERRCHECK:%compiler %disableSemaVic  %cmp_opt -Woff unused %diag_json %n.cj
+// EXEC-PIPE-1: %compiler %cmp_opt -Woff unused %diag_json %n.cj 2>&1 | compare %f
+// ASSERT: scan "DiagKind": "chir_class_uninitialized_field"
 
 func createInt() {
     throw Exception()
@@ -34,4 +35,3 @@ main(): Unit {
     println(c.x)
     println(c.y)
 }
-// ASSERT: scan chir_class_uninitialized_field

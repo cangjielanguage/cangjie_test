@@ -4,7 +4,7 @@
 //
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
-// EXEC-PIPE: %compiler %disableSemaVic %cmp_opt %n.cj 2>&1 | compare %f
+// EXEC-PIPE-0: %compiler %cmp_opt %n.cj 2>&1 | compare %f
 // ASSERT: scan-not not all the member variables are initialized in this constructor
 
 var a: Array<Nothing> = []

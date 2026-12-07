@@ -1,0 +1,15 @@
+// Copyright (c) Huawei Technologies Co., Ltd. 2026. All rights reserved.
+// This source file is part of the Cangjie project, licensed under Apache-2.0
+// with Runtime Library Exception.
+//
+// See https://cangjie-lang.cn/pages/LICENSE for license information.
+
+// Intent: 验证 cjpm 只校验两段格式，01.03 由 cjc 按 semver 拒绝
+
+// LEVEL: 0
+
+// cjpm only checks the two-part format; cjc rejects 01.03 (semver forbids leading zeros).
+// DEPENDENCE: ../%n
+// EXEC: cd %n && %cjpm build --compat-version 01.3 2>&1 | compare %f
+// ASSERT: scan invalid compat version, supported compatible versions: [1.3]
+// ASSERT: scan cjpm build failed

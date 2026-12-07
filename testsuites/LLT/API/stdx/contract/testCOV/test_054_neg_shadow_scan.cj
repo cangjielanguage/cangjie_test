@@ -6,15 +6,14 @@
  * See https://cangjie-lang.cn/pages/LICENSE for license information.
  */
 
-// COV-054: member bodies that rebind the name of a function-level
-// contract `variable` in every declaration form the shadow scanner knows about:
-// let/var, for bindings, nested func name and parameter, plain and typed lambdas,
-// match case patterns, catch bindings and destructuring groups (declaration and
-// multiple assignment). Also exercises the in-body ghost/assert/loop-invariant
-// range scan performed by the type-level expansion.
-// EXEC-PIPE-1: %compiler %import-cangjie-stdx %cmp_opt %f -o %output 2>&1 | compare %f
-// ASSERT: scan contract variable `acc` is shadowed by a local declaration; rename one of them
-// ASSERT: scan-not core dumped
+// COV-054: member bodies may rebind the name of a function-level contract
+// `variable` in every declaration form: let/var, for bindings, nested func name
+// and parameter, plain and typed lambdas, match case patterns, catch bindings
+// and destructuring groups (declaration and multiple assignment). The body
+// scope and the contract expression scope are disjoint, so every form compiles
+// and the auxiliary slot keeps its initial value.
+// EXEC: %compiler %import-cangjie-stdx %cmp_opt -o %n.%suffix %f %cmp_utest_opt
+// RUN-EXEC: %set_stdx_path %run %run_opt %n.%suffix %run_utest_opt %run_args
 
 import stdx.contract.macros.*
 
@@ -135,4 +134,18 @@ class ShadowHost {
 }
 
 main() {
+    let h = ShadowHost()
+    if (h.letShadow(1) != 1 || h.varShadow(1) != 1 || h.forShadow(1) != 1) {
+        throw Exception("let/var/for local rebound the contract variable")
+    }
+    if (h.funcShadow(1) != 1 || h.lambdaShadow(1) != 2 || h.typedLambdaShadow(1) != 2) {
+        throw Exception("func/lambda local rebound the contract variable")
+    }
+    if (h.caseShadow(1) != 1 || h.catchShadow(1) != 1 || h.defaultShadow(1) != 1) {
+        throw Exception("case/catch local rebound the contract variable")
+    }
+    if (h.destructureShadow(1) != 2 || h.assignDestructureShadow(1) != 2) {
+        throw Exception("destructuring local rebound the contract variable")
+    }
+    println("ok")
 }

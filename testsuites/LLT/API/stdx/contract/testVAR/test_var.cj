@@ -6,10 +6,10 @@
  * See https://cangjie-lang.cn/pages/LICENSE for license information.
  */
 // CT-VAR-001~004/006/008/009/011~013 runtime cases. CT-VAR-005 is a
-// compile-negative and CT-VAR-010 a compile-positive control (implementation
-// difference R-VAR-2: the body can access the auxiliary variable) in their own
-// files. CT-VAR-007 (checks off) is covered by the compile-time
-// `contract_check` dual build (design §3.5 / R8).
+// compile-negative and CT-VAR-010 a compile-negative (the ordinary body may not
+// access the auxiliary variable) in their own files. CT-VAR-007 (checks off) is
+// covered by the compile-time
+// `contract_check` dual build.
 // EXEC: %compiler %import-cangjie-stdx %cmp_opt -o %n.%suffix %f %cmp_utest_opt
 // RUN-EXEC: %set_stdx_path %run %run_opt %n.%suffix %run_utest_opt %run_args
 
@@ -45,10 +45,9 @@ func varGhostUpdate(): Unit {
 }
 
 // CT-VAR-004: a variable declared inside @ghost is usable within that @ghost
-// block and its value can flow into a contract auxiliary variable. Note
-// (R-VAR-3): the declaration is scoped to its own @ghost expansion; the
-// design's "referenced by a later @contractAssert" is not supported by the
-// implementation and is recorded as a difference.
+// block and its value can flow into a contract auxiliary variable. The
+// declaration is scoped to its own @ghost expansion, so a later
+// @contractAssert cannot reference it; this is recorded as a known difference.
 @Contract[
     variable v: Int64 = 0
     ensures v == 42

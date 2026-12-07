@@ -1,0 +1,19 @@
+// Copyright (c) Huawei Technologies Co., Ltd. 2026. All rights reserved.
+// This source file is part of the Cangjie project, licensed under Apache-2.0
+// with Runtime Library Exception.
+//
+// See https://cangjie-lang.cn/pages/LICENSE for license information.
+// LEVEL: 0
+// DEPENDENCE: ../%n
+// INTENT: 验证 iOS workspace 成员的 combined 配置、库产出及根包链接行为；combined=b=static；output-type=static；lto=full
+// CONFIG: lto=full; output-type=static; combined=b=static
+// (target_ios_simulator)EXEC: cd %n && %cjpm build %cjpm_opt -V 2>&1 | compare %f
+// ASSERT: regex Compiling package `aoo`: [\s\S]*libaoo.a
+// ASSERT: regex Compiling package `boo`: [\s\S]*libboo.a
+// ASSERT: regex Compiling package `coo`: [\s\S]*libcoo.a
+// ASSERT: regex-not Compiling package `b`: [\s\S]*-L.*release[/|\\]coo[/|\\] -lcoo .*
+// ASSERT: regex-not Compiling package `b`: [\s\S]*-L.*release[/|\\]boo[/|\\] -lboo .*
+// ASSERT: regex-not Compiling package `b`: [\s\S]*-L.*release[/|\\]aoo[/|\\] -laoo .*
+// ASSERT: regex Compiling package `b`: [\s\S]*--lto-staticlib-format[ =]native
+// ASSERT: regex Compiling package `b`: [\s\S]*libb.a
+// ASSERT: scan cjpm build success

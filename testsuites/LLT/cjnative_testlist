@@ -19,10 +19,7 @@ compiler/CHIR/InvokeNodetest
 compiler/CHIR/RemoveRedundantRet
 compiler/CHIR/ScalarReplacementOfArray
 compiler/CHIROpt/FunctionInline
-compiler/CHIROpt/ValueRangeAnalysis
-compiler/CHIROpt/VarInitCheck
 compiler/CHIROpt/lambda_reduce
-compiler/CHIROpt/match
 compiler/Parser/declFile
 compiler/FFI/ffi_python
 

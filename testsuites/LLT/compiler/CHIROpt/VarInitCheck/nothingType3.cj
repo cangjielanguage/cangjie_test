@@ -4,7 +4,10 @@
 //
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
-// (DEBUG_OPTION)ERRCHECK: %compiler %disableSemaVic %cmp_opt %n.cj 2>&1 | compare %f
+// EXEC-PIPE-1: %compiler %cmp_opt -Woff unused %diag_json %n.cj 2>&1 | compare %f
+// ASSERT: scan-1 "Severity": "error"
+// ASSERT: scan-1 "DiagKind": "sema_used_before_initialization"
+// ASSERT: scan-1 "Message": "variable 'n' is used before initialization"
 
 main(): Int64 {
     var n: Nothing
@@ -14,14 +17,3 @@ main(): Int64 {
     } while (false)
     return n
 }
-
-/* SCAN-IN
-error: variable 'n' is used before initialization
-  ==> nothingType3.cj:15:12:
-   | 
-15 |     return n
-   |            ^ 
-   | 
-
-1 error generated, 1 error printed.
-*/

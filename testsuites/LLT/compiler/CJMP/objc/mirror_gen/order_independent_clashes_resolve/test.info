@@ -1,0 +1,86 @@
+/*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2026. All rights reserved.
+ * This source file is part of the Cangjie project, licensed under Apache-2.0
+ * with Runtime Library Exception.
+ * 
+ * See https://cangjie-lang.cn/pages/LICENSE for license information.
+ */
+ 
+// DEPENDENCE: ./test.toml test.h
+// EXEC: ObjCInteropGen test.toml
+// EXEC: %cat test.cj | compare %f
+/* SCAN-IN
+@ObjC
+public open foreign class A {
+    @ForeignName["p"] public static func pStatic(): Unit
+    @ForeignName["p:"] public open func p(a: Int32): Unit
+    @ForeignGetterName["getSP"] @ForeignSetterName["setSP:"] public static mut prop pProp: Int32
+}
+
+@ObjC
+public open foreign class AA {
+    @ForeignName["p:"] public open func p(a: Int32): Unit
+    @ForeignName["p"] public static func pStatic(): Unit
+    @ForeignGetterName["getSP"] @ForeignSetterName["setSP:"] public static mut prop pProp: Int32
+}
+
+@ObjC
+public open foreign class B {
+    @ForeignName["p:"] public static func pStatic(a: Int32): Unit
+    public open func p(): Unit
+    @ForeignGetterName["getSP"] @ForeignSetterName["setSP:"] public static mut prop pProp: Int32
+}
+
+@ObjC
+public open foreign class BB {
+    public open func p(): Unit
+    @ForeignName["p:"] public static func pStatic(a: Int32): Unit
+    @ForeignGetterName["getSP"] @ForeignSetterName["setSP:"] public static mut prop pProp: Int32
+}
+
+@ObjC
+public open foreign class C {
+    @ForeignName["p"] public static func pStatic(): Unit
+    public open func p(): Unit
+    @ForeignName["p:"] public static func pStatic(a: Int32): Unit
+    @ForeignGetterName["getSP"] @ForeignSetterName["setSP:"] public static mut prop pProp: Int32
+}
+
+@ObjC
+public open foreign class CC {
+    public open func p(): Unit
+    @ForeignName["p"] public static func pStatic(): Unit
+    @ForeignName["p:"] public static func pStatic(a: Int32): Unit
+    @ForeignGetterName["getSP"] @ForeignSetterName["setSP:"] public static mut prop pProp: Int32
+}
+
+@ObjC
+public open foreign class D {
+    @ForeignName["p:"] public static func pStatic(a: Int32): Unit
+    @ForeignName["p"] public static func pStatic(): Unit
+    @ForeignGetterName["getIP"] @ForeignSetterName["setIP:"] public open mut prop p: Int32
+}
+
+@ObjC
+public open foreign class DD {
+    @ForeignName["p"] public static func pStatic(): Unit
+    @ForeignName["p:"] public static func pStatic(a: Int32): Unit
+    @ForeignGetterName["getIP"] @ForeignSetterName["setIP:"] public open mut prop p: Int32
+}
+
+@ObjC
+public open foreign class F {
+    @ForeignName["p:"] public static func pStatic(a: Int32): Unit
+    @ForeignName["p"] public static func pStatic(): Unit
+    @ForeignGetterName["getSP"] @ForeignSetterName["setSP:"] public static mut prop pStaticProp: Int32
+    @ForeignGetterName["getIP"] @ForeignSetterName["setIP:"] public open mut prop p: Int32
+}
+
+@ObjC
+public open foreign class FF {
+    @ForeignName["p"] public static func pStatic(): Unit
+    @ForeignName["p:"] public static func pStatic(a: Int32): Unit
+    @ForeignGetterName["getSP"] @ForeignSetterName["setSP:"] public static mut prop pStaticProp: Int32
+    @ForeignGetterName["getIP"] @ForeignSetterName["setIP:"] public open mut prop p: Int32
+}
+*/

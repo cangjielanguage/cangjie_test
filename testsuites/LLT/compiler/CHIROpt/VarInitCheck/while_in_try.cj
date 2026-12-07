@@ -4,7 +4,7 @@
 //
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
-// EXEC-0:%compiler %disableSemaVic  %cmp_opt -Woff unused %n.cj
+// EXEC:%compiler %cmp_opt -Woff unused %n.cj
 
 class CA {
     var x = 1

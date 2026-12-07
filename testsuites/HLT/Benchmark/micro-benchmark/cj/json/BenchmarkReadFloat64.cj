@@ -15,7 +15,7 @@ import std.io.*
 import std.time.*
 import std.unittest.*
 
-let reps = 1000000
+let reps = 10
 
 func getReader(): JsonReader {
     var out = ByteBuffer()
@@ -26,30 +26,33 @@ func getReader(): JsonReader {
     }
     w.endArray()
     w.flush()
-    return JsonReader(out)
+    var r = JsonReader(out)
+    r.startArray() // array begin, matching java @Setup(Level.Invocation)
+    return r
 }
 
 func testReadNumber(r: JsonReader) {
-    r.startArray()
+    var value: Float64 = 0.0
     while (let Some(v) <- r.peek()) {
         match(v) {
-            case JsonNumber => r.readValue<Float64>()
-            case EndArray => r.endArray()
-                                return
+            case JsonNumber => value = r.readValue<Float64>()
+            case EndArray => break
             case _ => r.skip()
         }
     }
+    blackBox(value)
 }
 
 @Test
 @Configure[minDuration: Duration.second * 3]
+@Configure[batchSize: 1]
 @Configure[warmup: Duration.second]
 @Measure[TimeNow(Nanos)]
 public class Test_Json_Read_Float64 {
 
     @Strategy
-    func readerData(): GenerateEachInputProvider<JsonReader> {
-        GenerateEachInputProvider { => getReader() }
+    func readerData(): BatchSizeOneInputProvider<JsonReader> {
+        BatchSizeOneInputProvider { => getReader() }
     }
 
     @Bench[data in readerData]

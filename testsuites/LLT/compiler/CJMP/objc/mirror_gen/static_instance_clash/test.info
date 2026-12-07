@@ -12,9 +12,9 @@
 /* SCAN-IN
 @ObjC
 public open foreign class M {
-    @ForeignName["foo:"] public open func foo_(x: Int32): Unit
-    public open mut prop foo: Int32
-    @ForeignName["foo:"] public static func fooStatic_(x: Int32): Unit
-    @ForeignName["foo"] public static mut prop fooStatic: Int32
+    @ForeignName["foo:"] public open func foo(x: Int32): Unit
+    @ForeignName["foo"] public open mut prop fooProp: Int32
+    @ForeignName["foo:"] public static func fooStatic(x: Int32): Unit
+    @ForeignName["foo"] public static mut prop fooStaticProp: Int32
 }
 */

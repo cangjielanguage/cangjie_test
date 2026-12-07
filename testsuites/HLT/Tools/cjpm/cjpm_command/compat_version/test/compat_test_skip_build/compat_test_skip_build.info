@@ -1,0 +1,17 @@
+// Copyright (c) Huawei Technologies Co., Ltd. 2026. All rights reserved.
+// This source file is part of the Cangjie project, licensed under Apache-2.0
+// with Runtime Library Exception.
+//
+// See https://cangjie-lang.cn/pages/LICENSE for license information.
+
+// Intent: 验证 test --skip-build 只运行已有测试产物，不编译
+
+// LEVEL: 0
+
+// test --skip-build must run existing test artifacts without compiling.
+// DEPENDENCE: ../%n
+// (native_compilation)EXEC: cd %n && %cjpm test %cjpm_opt --no-run --compat-version 1.3
+// (native_compilation)EXEC: cd %n && %cjpm test %cjpm_opt --skip-build --compat-version 1.3 -V %run_utest_opt 2>&1 | compare %f
+// (native_compilation)ASSERT: scan cjpm test success
+// (native_compilation)ASSERT: scan-not cjc
+// (native_compilation)ASSERT: regex-not Compiling (test )?package

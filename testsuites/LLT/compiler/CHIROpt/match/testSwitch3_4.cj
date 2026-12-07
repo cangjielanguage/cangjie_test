@@ -1,8 +1,14 @@
-// (CJNATIVE) EXEC-PIPE: %compiler %cmp_opt %enableSwitchOpt %debugCHIROpt %f -o %output 2>&1 | compare %f
-// (CJNATIVE) RUN-EXEC: %run %run_opt %output %run_args
-// ASSERT: scan line:12 and the column:12 was optimized by The opt: switchOpt
-// ASSERT: scan line:13 and the column:14 was optimized by The opt: switchOpt
-// ASSERT: scan line:13 and the column:31 was optimized by The opt: switchOpt
+// Copyright (c) Huawei Technologies Co., Ltd. 2025. All rights reserved.
+// This source file is part of the Cangjie project, licensed under Apache-2.0
+// with Runtime Library Exception.
+//
+// See https://cangjie-lang.cn/pages/LICENSE for license information.
+
+// DEPENDENCE: ../pick_defination.py
+// EXEC: %compiler %cmp_opt %enableO2 %dumpCHIRDebug %n.cj
+// EXEC: %python pick_defination.py "default_CHIR/[0-9]*_AST_CHIR.chirtxt" "Func @_CN7default1fHNNY_8RGBColorE" | compare %f
+// RUN-EXEC-PIPE-0: %run main
+// ASSERT: scan-3 MultiBranch(
 
 enum RGBColor {
     | Red(Int32)  | Green(Int64, Int64, Int64) | Blue 
@@ -32,10 +38,3 @@ main() {
     }        
     return 0
 }
-
-
-// Copyright (c) Huawei Technologies Co., Ltd. 2025. All rights reserved.
-// This source file is part of the Cangjie project, licensed under Apache-2.0
-// with Runtime Library Exception.
-//
-// See https://cangjie-lang.cn/pages/LICENSE for license information.

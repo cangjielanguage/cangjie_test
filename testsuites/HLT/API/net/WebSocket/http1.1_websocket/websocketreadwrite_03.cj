@@ -64,12 +64,12 @@ class Testwebsocketreadwrite_03 {
             var frame1 = websocketServer.read()
             @Expect(frame1.fin, true)
             @Expect(frame1.frameType, CloseWebFrame)
-            @Expect(frame1.payload[0..], Array<UInt8>(124, repeat: 9))
+            @Expect(frame1.payload[0..], Array<UInt8>(124, repeat: 12))
             sleep(Duration.millisecond * 100)
             var frame2 = websocketServer.read()
             @Expect(frame2.fin, true)
             @Expect(frame2.frameType, CloseWebFrame)
-            @Expect(frame2.payload[0..], Array<UInt8>(125, repeat: 10))
+            @Expect(frame2.payload[0..], Array<UInt8>(125, repeat: 12))
         }
         func startServer() {
             server.logger.level = LogLevel.DEBUG
@@ -106,9 +106,9 @@ class Testwebsocketreadwrite_03 {
             sum1 += 1
         }
         @Expect(sum1, 2)
-        websocket.write(CloseWebFrame, Array<UInt8>(124, repeat: 9))
+        websocket.write(CloseWebFrame, Array<UInt8>(124, repeat: 12))
         sleep(Duration.millisecond * 100)
-        websocket.write(CloseWebFrame, Array<UInt8>(125, repeat: 10))
+        websocket.write(CloseWebFrame, Array<UInt8>(125, repeat: 12))
         sleep(Duration.millisecond * 600)
         websocket.closeConn()
         client.close()
@@ -137,7 +137,7 @@ class Testwebsocketreadwrite_03 {
             var frame1 = websocketServer.read()
             @Expect(frame1.fin, true)
             @Expect(frame1.frameType, CloseWebFrame)
-            @Expect(frame1.payload[0..], Array<UInt8>(124, repeat: 9))
+            @Expect(frame1.payload[0..], Array<UInt8>(124, repeat: 12))
         }
         func startServer() {
             server.logger.level = LogLevel.DEBUG
@@ -159,7 +159,7 @@ class Testwebsocketreadwrite_03 {
         (websocket, respHeaders) = WebSocket.upgradeFromClient(client, u, headers: headers)
         let value1 = respHeaders.getFirst("resp") ?? ""
         @Expect(value1, "zpstest")
-        websocket.write(CloseWebFrame, Array<UInt8>(124, repeat: 9))
+        websocket.write(CloseWebFrame, Array<UInt8>(124, repeat: 12))
         sleep(Duration.millisecond * 100)
         try {
             websocket.write(TextWebFrame, Array<UInt8>(125, repeat: 10))
@@ -199,7 +199,7 @@ class Testwebsocketreadwrite_03 {
             var frame1 = websocketServer.read()
             @Expect(frame1.fin, true)
             @Expect(frame1.frameType, CloseWebFrame)
-            @Expect(frame1.payload[0..], Array<UInt8>(123, repeat: 10))
+            @Expect(frame1.payload[0..], Array<UInt8>(123, repeat: 12))
             sleep(Duration.millisecond * 100)
             var frame2 = websocketServer.read()
             @Expect(frame2.fin, true)
@@ -231,7 +231,7 @@ class Testwebsocketreadwrite_03 {
         (websocket, respHeaders) = WebSocket.upgradeFromClient(client, u, headers: headers)
         let value1 = respHeaders.getFirst("resp") ?? ""
         @Expect(value1, "zpstest")
-        websocket.write(CloseWebFrame, Array<UInt8>(123, repeat: 10))
+        websocket.write(CloseWebFrame, Array<UInt8>(123, repeat: 12))
         sleep(Duration.millisecond * 100)
         websocket.write(PingWebFrame, Array<UInt8>(124, repeat: 10))
         sleep(Duration.millisecond * 100)

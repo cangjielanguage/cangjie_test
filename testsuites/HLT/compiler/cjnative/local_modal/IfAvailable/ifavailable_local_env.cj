@@ -1,8 +1,10 @@
-// Copyright (c) Huawei Technologies Co., Ltd. 2026. All rights reserved.
-// This source file is part of the Cangjie project, licensed under Apache-2.0
-// with Runtime Library Exception.
-//
-// See https://cangjie-lang.cn/pages/LICENSE for license information.
+/*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2025. All rights reserved.
+ * This source file is part of the Cangjie project, licensed under Apache-2.0
+ * with Runtime Library Exception.
+ *
+ * See https://cangjie-lang.cn/pages/LICENSE for license information.
+ */
 
 // [看护点]: local-modal-runtime + local-modal-std 下 @IfAvailable 融合链路的正向看护。
 //   1) 应用侧全部源码由带 local modal 特性的 SDK 编译：系统 API mock（device_info_19.cj）
@@ -16,9 +18,9 @@
 
 // LEVEL: 0
 // (target_linux) DEPENDENCE: main.cj cpu.cj device_info_19.cj
-// (target_linux) EXEC: %compiler %local %cmp_opt device_info_19.cj %compile_dylib_opt -o libohos.device_info.%dylib_suffix
-// (target_linux) EXEC: %compiler %local %cmp_opt cpu.cj %compile_lib_opt -o cpu.a
-// (target_linux) EXEC: %compiler %local %cmp_opt main.cj cpu.cjo cpu.a -L. -lohos.device_info -o %output
+// (target_linux) EXEC: %compiler --experimental --enable-local-mode %cmp_opt device_info_19.cj %compile_dylib_opt -o libohos.device_info.%dylib_suffix
+// (target_linux) EXEC: %compiler --experimental --enable-local-mode %cmp_opt cpu.cj %compile_lib_opt -o cpu.a
+// (target_linux) EXEC: %compiler --experimental --enable-local-mode %cmp_opt main.cj cpu.cjo cpu.a -L. -lohos.device_info -o %output
 // (target_linux) EXEC: LD_LIBRARY_PATH=$PWD:$LD_LIBRARY_PATH %run %run_opt %output %run_args 2>&1 | compare %f
 // (target_linux) ASSERT: scan local branch: 42
 // (target_linux) ASSERT: scan-not fallback branch

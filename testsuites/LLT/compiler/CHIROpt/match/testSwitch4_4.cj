@@ -1,9 +1,20 @@
-// (CJNATIVE) EXEC: %compiler %cmp_opt %enableSwitchOpt %debugCHIROpt %n.cj -o %output 2>&1 | compare %f
-// (CJNATIVE) EXEC: %run %run_opt %output %run_args
-// ASSERT: scan line:9 and the column:12 was optimized by The opt: switchOpt
-// ASSERT: scan line:19 and the column:12 was optimized by The opt: switchOpt
-// ASSERT: scan line:29 and the column:12 was optimized by The opt: switchOpt
-// ASSERT: scan line:39 and the column:12 was optimized by The opt: switchOpt
+// Copyright (c) Huawei Technologies Co., Ltd. 2025. All rights reserved.
+// This source file is part of the Cangjie project, licensed under Apache-2.0
+// with Runtime Library Exception.
+//
+// See https://cangjie-lang.cn/pages/LICENSE for license information.
+
+// DEPENDENCE: ../pick_defination.py
+// EXEC: %compiler %cmp_opt %enableO2 %dumpCHIRDebug %n.cj
+// EXEC: %python pick_defination.py "default_CHIR/[0-9]*_AST_CHIR.chirtxt" "Func @_CN7default3fi8Ha" | compare %f --assert_flag=ASSERT_FI8
+// EXEC: %python pick_defination.py "default_CHIR/[0-9]*_AST_CHIR.chirtxt" "Func @_CN7default4fi16Hs" | compare %f --assert_flag=ASSERT_FI16
+// EXEC: %python pick_defination.py "default_CHIR/[0-9]*_AST_CHIR.chirtxt" "Func @_CN7default4fi32Hi" | compare %f --assert_flag=ASSERT_FI32
+// EXEC: %python pick_defination.py "default_CHIR/[0-9]*_AST_CHIR.chirtxt" "Func @_CN7default4fi64Hl" | compare %f --assert_flag=ASSERT_FI64
+// RUN-EXEC-PIPE-0: %run main
+// ASSERT_FI8: scan MultiBranch(
+// ASSERT_FI16: scan MultiBranch(
+// ASSERT_FI32: scan MultiBranch(
+// ASSERT_FI64: scan MultiBranch(
 
 func fi8(c:Int8){
   let cs = match (c) { 
@@ -55,10 +66,3 @@ main() {
     }
     return 1
 }
-
-
-// Copyright (c) Huawei Technologies Co., Ltd. 2025. All rights reserved.
-// This source file is part of the Cangjie project, licensed under Apache-2.0
-// with Runtime Library Exception.
-//
-// See https://cangjie-lang.cn/pages/LICENSE for license information.

@@ -45,10 +45,12 @@ API/std/socket/redesign/functional/unix_connection_timeout.cj
 API/std/socket/redesign/functional/unix_datagram_connection.cj
 API/std/socket/redesign/functional/unix_datagram_disconnect_and_reconnect.cj
 API/std/socket/redesign/functional/unix_datagram_disconnect_unconnected_socket.cj
+API/std/socket/redesign/functional/unix_datagram_single_packet.cj
 API/std/socket/redesign/functional/unix_datagram_without_connect.cj
 API/std/socket/redesign/functional/unix_negative_duration.cj
 API/std/socket/redesign/functional/unix_read_timeout.cj
 API/std/socket/redesign/functional/unix_serversocket_close.cj
+API/std/socket/redesign/functional/unix_write_large_payload.cj
 API/std/socket/redesign/methods/unix_datagram_close.cj
 API/std/socket/redesign/methods/unix_server_accept_timeout.cj
 API/std/socket/redesign/methods/unix_server_close.cj

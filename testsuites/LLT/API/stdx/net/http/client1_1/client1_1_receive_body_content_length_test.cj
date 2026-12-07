@@ -51,16 +51,13 @@ class TestClient1_1ReceiveContentLengthBody {
         @Expect(i, 10)
         @Expect(String.fromUtf8(buf[0..i]), "abcdefghij")
 
-        // reuse this conn
-        try {
-            client.send(r)
-        } catch (e: Exception) {
-            @Expect(e.message, "Invalid response status line: 'klmnopqHTTPHTTP/1.1 204 ok'.")
-        }
-
-        // try read again
-        let ii = response.body.read(buf)
-        @Expect(ii, 0)
+        // Reuse this conn. The server wrote 10 bytes past the declared
+        // content-length, so the pooled connection starts with leftovers and the
+        // next status line cannot parse. The client must drop that connection and
+        // replay the request on a fresh one instead of failing the caller: the
+        // response the server sends next is valid.
+        let response2 = client.send(r)
+        @Expect(response2.toString().contains("HTTP/1.1 204 No Content\r\n"))
 
         client.close()
         fut.get()
@@ -69,14 +66,24 @@ class TestClient1_1ReceiveContentLengthBody {
 
     func serverPacketCapture() {
         serverSocket.bind()
-        let server = serverSocket.accept()
         let buf = Array<UInt8>(500, repeat: 0)
+
+        // First connection: a valid response whose body overruns the declared
+        // content-length, leaving leftovers on the connection.
+        let first = serverSocket.accept()
         sleep(Duration.millisecond * 10)
-        server.read(buf)
-        server.write(
+        first.read(buf)
+        first.write(
             "HTTP/1.1 200 ok\r\ncontent-length: 10\r\n\r\nabcdefghijklmnopqHTTPHTTP/1.1 204 ok\r\n\r\n".toArray())
+
+        // The client drops that connection and replays the request, so serve the
+        // replay with a clean response on a fresh connection.
+        let second = serverSocket.accept()
+        second.read(buf)
+        second.write("HTTP/1.1 204 No Content\r\n\r\n".toArray())
         sleep(Duration.millisecond * 100)
-        server.close()
+        second.close()
+        serverSocket.close()
     }
 
     let serverSocket2 = TcpServerSocket(bindAt: 0)

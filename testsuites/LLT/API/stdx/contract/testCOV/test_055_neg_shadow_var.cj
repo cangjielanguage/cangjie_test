@@ -6,12 +6,13 @@
  * See https://cangjie-lang.cn/pages/LICENSE for license information.
  */
 
-// COV-055: every binding form that can shadow a function-level
-// contract variable must be detected: `let`, `var`, `for-in`, destructuring,
-// nested functions, lambdas, `match` cases and `catch` parameters.
-// EXEC-PIPE-1: %compiler %import-cangjie-stdx %cmp_opt %f -o %output 2>&1 | compare %f
-// ASSERT: scan is shadowed by a local declaration
-// ASSERT: scan-not core dumped
+// COV-055: every binding form that can reuse the name of a function-level
+// contract variable is legal: `let`, `var`, `for-in`, destructuring, nested
+// functions, lambdas, `match` cases and `catch` parameters. The auxiliary
+// rewrite is confined to the generated contract gate blocks, so each body keeps
+// its own binding and the contract variable is untouched.
+// EXEC: %compiler %import-cangjie-stdx %cmp_opt -o %n.%suffix %f %cmp_utest_opt
+// RUN-EXEC: %set_stdx_path %run %run_opt %n.%suffix %run_utest_opt %run_args
 
 import stdx.contract.macros.*
 
@@ -73,4 +74,17 @@ func covShadowCatch(): Int64 {
 }
 
 main() {
+    if (covShadowLet() != 1 || covShadowVar() != 1) {
+        throw Exception("let/var binding was hijacked by the contract variable")
+    }
+    if (covShadowFor([1, 2, 3]) != 6 || covShadowDestructure() != 3) {
+        throw Exception("for/destructuring binding was hijacked by the contract variable")
+    }
+    if (covShadowNestedFunc() != 1 || covShadowLambda() != 2) {
+        throw Exception("nested function/lambda binding was hijacked by the contract variable")
+    }
+    if (covShadowMatch(7) != 7 || covShadowCatch() <= 0) {
+        throw Exception("match/catch binding was hijacked by the contract variable")
+    }
+    println("ok")
 }

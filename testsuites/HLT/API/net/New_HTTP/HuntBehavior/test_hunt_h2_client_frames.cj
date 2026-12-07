@@ -16,6 +16,8 @@ import stdx.net.tls.*
 import stdx.net.tls.common.*
 import stdx.crypto.x509.*
 import stdx.crypto.keys.*
+import stdx.log.LogLevel
+import stdx.logger.SimpleLogger
 import std.net.*
 import std.io.*
 import std.convert.*
@@ -34,6 +36,7 @@ func iminhf(a: Int64, b: Int64): Int64 { if (a < b) { a } else { b } }
 
 const FT_DATA_HF: UInt8 = 0x0
 const FT_HEADERS_HF: UInt8 = 0x1
+const FT_RST_STREAM_HF: UInt8 = 0x3
 const FT_SETTINGS_HF: UInt8 = 0x4
 const FT_PING_HF: UInt8 = 0x6
 const FT_GOAWAY_HF: UInt8 = 0x7
@@ -85,10 +88,12 @@ func settingsPayloadHf(entries: Array<(Int64, Int64)>): Array<UInt8> {
     return out.toArray()
 }
 
-func goawayPayloadHf(lastSid: Int64): Array<UInt8> {
+func goawayPayloadHf(lastSid: Int64, errorCode!: Int64 = 0): Array<UInt8> {
     let out = Array<UInt8>(8, repeat: 0)
     let id = lastSid & 0x7FFFFFFF
     out[0] = u8hf(id >> 24); out[1] = u8hf(id >> 16); out[2] = u8hf(id >> 8); out[3] = u8hf(id)
+    out[4] = u8hf(errorCode >> 24); out[5] = u8hf(errorCode >> 16)
+    out[6] = u8hf(errorCode >> 8); out[7] = u8hf(errorCode)
     return out
 }
 
@@ -292,7 +297,6 @@ func startH2FrameServer(mode: String): (TcpServerSocket, Int64, AtomicBool, Atom
                                         if (!goawaySent) {
                                             sock.write(frameBytesHf(FT_HEADERS_HF, 0x4, sid, hpackRespHeadersHf("5")))
                                             sock.write(frameBytesHf(FT_DATA_HF, 0x1, sid, Array<UInt8>(5, repeat: 0x42)))
-                                            sleep(Duration.millisecond * 100)
                                             sock.write(frameBytesHf(FT_GOAWAY_HF, 0, 0, goawayPayloadHf(sid)))
                                             goawaySent = true
                                         } else {
@@ -382,11 +386,531 @@ func startH2FrameServer(mode: String): (TcpServerSocket, Int64, AtomicBool, Atom
     return (listener, port, reuseFlag, observe)
 }
 
-func h2FrameClient(): Client {
+func h2FrameClientBuilder(): ClientBuilder {
     var cfg = TlsClientConfig()
     cfg.verifyMode = TrustAll
     cfg.supportedAlpnProtocols = ["h2"]
-    return ClientBuilder().tlsConfig(cfg).readTimeout(6 * Duration.second).build()
+    return ClientBuilder().tlsConfig(cfg).readTimeout(6 * Duration.second)
+}
+
+func h2FrameClient(): Client {
+    h2FrameClientBuilder().build()
+}
+
+class GoawayLogSink <: OutputStream {
+    let first = SyncCounter(1)
+    let second = SyncCounter(1)
+    let noError = SyncCounter(1)
+
+    public func write(bytes: Array<Byte>): Unit {
+        let line = String.fromUtf8(bytes)
+        if (line.contains("received goaway, error code:2,") && first.count != 0) {
+            first.dec()
+        } else if (line.contains("received goaway, error code:11,") && second.count != 0) {
+            second.dec()
+        } else if (line.contains("received goaway, error code:0,") && noError.count != 0) {
+            noError.dec()
+        }
+    }
+}
+
+func acceptGoawayTestConnection(listener: TcpServerSocket): TlsSocket {
+    var cfg = TlsServerConfig(X509Certificate.decodeFromPem(pemHf("end_rsa.cer")),
+        GeneralPrivateKey.decodeFromPem(pemHf("end_rsa_private_key.pem")))
+    cfg.supportedAlpnProtocols = ["h2"]
+    let tcp = listener.accept(timeout: Duration.second * 6)
+    try {
+        tcp.readTimeout = Duration.second * 6
+        tcp.writeTimeout = Duration.second * 6
+        let sock = TlsSocket.server(tcp, serverConfig: cfg)
+        sock.handshake()
+        let preface = Array<UInt8>(24, repeat: 0)
+        if (!readExactHf(sock, preface)) {
+            throw Exception("Missing HTTP/2 connection preface.")
+        }
+        let (ok, frameType, _, _, _) = h2ReadFrameHf(sock)
+        if (!ok || frameType != FT_SETTINGS_HF) {
+            throw Exception("Missing initial HTTP/2 SETTINGS.")
+        }
+        sock.write(frameBytesHf(FT_SETTINGS_HF, 0, 0, Array<UInt8>()))
+        sock.write(frameBytesHf(FT_SETTINGS_HF, 0x1, 0, Array<UInt8>()))
+        return sock
+    } catch (e: Exception) {
+        tcp.close()
+        throw e
+    }
+}
+
+func readGoawayTestHeaders(sock: TlsSocket): Int64 {
+    for (_ in 0..32) {
+        let (ok, frameType, flags, id, payload) = h2ReadFrameHf(sock)
+        if (!ok) {
+            break
+        }
+        if (frameType == FT_HEADERS_HF) {
+            return id
+        }
+        if (frameType == FT_PING_HF && (flags & 0x1) == 0) {
+            sock.write(frameBytesHf(FT_PING_HF, 0x1, 0, payload))
+        }
+    }
+    throw Exception("Missing request HEADERS.")
+}
+
+func readGoawayTestBody(sock: TlsSocket, id: Int64): String {
+    let bytes = ArrayList<UInt8>()
+    for (_ in 0..32) {
+        let (ok, frameType, flags, streamId, payload) = h2ReadFrameHf(sock)
+        if (!ok) {
+            break
+        }
+        if (frameType == FT_DATA_HF && streamId == id) {
+            bytes.add(all: payload)
+            if ((flags & 0x1) != 0) {
+                return String.fromUtf8(bytes.toArray())
+            }
+        }
+    }
+    throw Exception("Missing request DATA with END_STREAM.")
+}
+
+func serveGoawayReplay(listener: TcpServerSocket, rejectRetry: Bool): (String, String) {
+    let first = acceptGoawayTestConnection(listener)
+    try {
+        let acceptedId = readGoawayTestHeaders(first)
+        let acceptedBody = "accepted".toArray()
+        first.write(frameBytesHf(FT_HEADERS_HF, 0x4, acceptedId, hpackRespHeadersHf("${acceptedBody.size}")))
+
+        let rejectedId = readGoawayTestHeaders(first)
+        if (rejectedId <= acceptedId) {
+            throw Exception("The second request must use a higher stream ID on the same connection.")
+        }
+        // Wait for END_STREAM so the first attempt has already consumed the input.
+        let firstBody = readGoawayTestBody(first, rejectedId)
+        first.write(frameBytesHf(FT_GOAWAY_HF, 0, 0, goawayPayloadHf(rejectedId)))
+        first.write(frameBytesHf(FT_GOAWAY_HF, 0, 0, goawayPayloadHf(acceptedId)))
+        first.write(frameBytesHf(FT_DATA_HF, 0x1, acceptedId, acceptedBody))
+
+        // Keep the first connection open so a transport close cannot cause the retry.
+        let second = acceptGoawayTestConnection(listener)
+        try {
+            let retryId = readGoawayTestHeaders(second)
+            let retryBody = readGoawayTestBody(second, retryId)
+            if (rejectRetry) {
+                second.write(frameBytesHf(FT_GOAWAY_HF, 0, 0, goawayPayloadHf(0)))
+                try {
+                    let unexpected = listener.accept(timeout: Duration.second)
+                    unexpected.close()
+                    throw Exception("The client attempted a second replay after another GOAWAY.")
+                } catch (_: SocketTimeoutException) {
+                    ()
+                }
+            } else {
+                let reply = "retried".toArray()
+                second.write(frameBytesHf(FT_HEADERS_HF, 0x4, retryId, hpackRespHeadersHf("${reply.size}")))
+                second.write(frameBytesHf(FT_DATA_HF, 0x1, retryId, reply))
+            }
+            return (firstBody, retryBody)
+        } finally {
+            second.close()
+        }
+    } finally {
+        first.close()
+    }
+}
+
+func serveDrainingGoawayConnections(listener: TcpServerSocket): Unit {
+    let sockets = ArrayList<TlsSocket>()
+    let bodies = ["below-limit", "at-limit", "new-connection"]
+    try {
+        for (i in 0..bodies.size) {
+            let socket = acceptGoawayTestConnection(listener)
+            sockets.add(socket)
+            let id = readGoawayTestHeaders(socket)
+            if (id != 1) {
+                throw Exception("Expected stream 1 on a new connection, got stream ${id}.")
+            }
+            socket.write(frameBytesHf(FT_HEADERS_HF, 0x4, id, hpackRespHeadersHf("${bodies[i].size}")))
+            if (i == 0) {
+                socket.write(frameBytesHf(FT_GOAWAY_HF, 0, 0, goawayPayloadHf(id + 2, errorCode: 0x2)))
+            } else if (i == 1) {
+                socket.write(frameBytesHf(FT_GOAWAY_HF, 0, 0, goawayPayloadHf(id, errorCode: 0xb)))
+            }
+        }
+        // Wait until both old connections have been replaced before completing either body.
+        for (i in 0..bodies.size) {
+            sockets[i].write(frameBytesHf(FT_DATA_HF, 0x1, 1, bodies[i].toArray()))
+        }
+        // Keep the retired peer sockets open until the client closes them.
+        for (i in 0..2) {
+            waitForGoawayConnectionClose(sockets[i])
+        }
+    } finally {
+        for (socket in sockets) {
+            socket.close()
+        }
+    }
+}
+
+func waitForGoawayConnectionClose(socket: TlsSocket): Unit {
+    for (_ in 0..32) {
+        let (ok, _, _, _, _) = h2ReadFrameHf(socket)
+        if (!ok) {
+            return
+        }
+    }
+    throw Exception("The client did not close the drained GOAWAY connection.")
+}
+
+func serveDisconnectAfterGoaway(listener: TcpServerSocket): Unit {
+    let first = acceptGoawayTestConnection(listener)
+    try {
+        let warmup = readGoawayTestHeaders(first)
+        first.write(frameBytesHf(FT_HEADERS_HF, 0x5, warmup, hpackRespHeadersHf("0")))
+        let accepted = readGoawayTestHeaders(first)
+        if (accepted <= warmup) {
+            throw Exception("Expected the second request on the original connection.")
+        }
+        first.write(frameBytesHf(FT_GOAWAY_HF, 0, 0, goawayPayloadHf(accepted, errorCode: 0x2)))
+    } finally {
+        first.close()
+    }
+    // Answer any request on the replacement, so a hidden replay would return 200.
+    let second = acceptGoawayTestConnection(listener)
+    try {
+        let id = readGoawayTestHeaders(second)
+        second.write(frameBytesHf(FT_HEADERS_HF, 0x5, id, hpackRespHeadersHf("0")))
+    } finally {
+        second.close()
+    }
+}
+
+@Test
+class HuntH2GoawayReplay {
+    private func checkReplay(rejectRetry: Bool): Unit {
+        let loopback = IPv4Address(127, 0, 0, 1)
+        let listener = TcpServerSocket(bindAt: IPSocketAddress(loopback, 0))
+        listener.bind()
+        let client = h2FrameClient()
+        try {
+            let origin = "https://${listener.localAddress}"
+            let server = spawn { serveGoawayReplay(listener, rejectRetry) }
+            let accepted = client.get("${origin}/accepted")
+            @Expect(accepted.status, 200)
+
+            let expectedBody = "body-consumed-before-goaway"
+            let body = ByteBuffer(expectedBody.toArray())
+            if (rejectRetry) {
+                @AssertThrows[HttpException](client.post("${origin}/upload", body))
+            } else {
+                let retried = client.post("${origin}/upload", body)
+                @Expect(retried.status, 200)
+                @Expect(bodyStrHf(retried), "retried")
+            }
+            @Expect(bodyStrHf(accepted), "accepted")
+            let (originalBody, replayedBody) = server.get(Duration.second * 10)
+            @Expect(originalBody, expectedBody)
+            @Expect(replayedBody, expectedBody)
+        } finally {
+            try {
+                client.close()
+            } finally {
+                listener.close()
+            }
+        }
+    }
+
+    @TestCase
+    func replayExcludedStreamWithoutReplayingAcceptedStream(): Unit {
+        checkReplay(false)
+    }
+
+    @TestCase
+    func stopAfterOneReplayWhenPeerSendsAnotherGoaway(): Unit {
+        checkReplay(true)
+    }
+
+    @TestCase
+    func errorGoawayKeepsAcceptedStreamsOnBothDrainingConnections(): Unit {
+        let listener = TcpServerSocket(bindAt: IPSocketAddress(IPv4Address(127, 0, 0, 1), 0))
+        listener.bind()
+        let warnings = GoawayLogSink()
+        let logger = SimpleLogger(warnings)
+        logger.level = LogLevel.WARN
+        let client = h2FrameClientBuilder().logger(logger).build()
+        try {
+            let origin = "https://${listener.localAddress}"
+            let peer = spawn { serveDrainingGoawayConnections(listener) }
+            let first = client.get("${origin}/below-limit")
+            warnings.first.waitUntilZero(timeout: Duration.second * 6)
+            @Assert(warnings.first.count, 0)
+            let second = client.get("${origin}/at-limit")
+            warnings.second.waitUntilZero(timeout: Duration.second * 6)
+            @Assert(warnings.second.count, 0)
+            let third = client.get("${origin}/new-connection")
+            @Expect(first.status, 200)
+            @Expect(second.status, 200)
+            @Expect(third.status, 200)
+            @Expect(bodyStrHf(first), "below-limit")
+            @Expect(bodyStrHf(second), "at-limit")
+            @Expect(bodyStrHf(third), "new-connection")
+            peer.get(Duration.second * 6)
+        } finally {
+            try {
+                client.close()
+            } finally {
+                listener.close()
+            }
+        }
+    }
+
+    @TestCase
+    func acceptedRequestIsNotReplayedWhenDrainingPeerDisconnects(): Unit {
+        let listener = TcpServerSocket(bindAt: IPSocketAddress(IPv4Address(127, 0, 0, 1), 0))
+        listener.bind()
+        let client = h2FrameClient()
+        try {
+            let origin = "https://${listener.localAddress}"
+            let peer = spawn { serveDisconnectAfterGoaway(listener) }
+            @Assert(client.get("${origin}/warmup").status, 200)
+            @AssertThrows[HttpException](client.get("${origin}/accepted"))
+            @Expect(client.get("${origin}/new-request").status, 200)
+            peer.get(Duration.second * 6)
+        } finally {
+            try {
+                client.close()
+            } finally {
+                listener.close()
+            }
+        }
+    }
+}
+
+class PausedInitialHeadersSocket <: TlsConnection {
+    let headersOnWire = AtomicBool(false)
+    let finishWrite = SyncCounter(1)
+
+    private var receivedBytes = 0
+
+    PausedInitialHeadersSocket(private let socket: TlsSocket, private let releaseAfterBytes: ?Int64) {}
+
+    public prop handshakeResult: ?TlsHandshakeResult {
+        get() { socket.handshakeResult }
+    }
+
+    public prop localAddress: SocketAddress {
+        get() { socket.localAddress }
+    }
+
+    public prop remoteAddress: SocketAddress {
+        get() { socket.remoteAddress }
+    }
+
+    public mut prop readTimeout: ?Duration {
+        get() { socket.readTimeout }
+        set(value) { socket.readTimeout = value }
+    }
+
+    public mut prop writeTimeout: ?Duration {
+        get() { socket.writeTimeout }
+        set(value) { socket.writeTimeout = value }
+    }
+
+    public func handshake(timeout!: ?Duration): TlsHandshakeResult {
+        socket.handshake(timeout: timeout)
+    }
+
+    public func read(buffer: Array<UInt8>): Int64 {
+        if (let Some(boundary) <- releaseAfterBytes) {
+            // The next read after the peer's last frame means that frame has
+            // been processed. Release the writer without relying on a sleep.
+            if (receivedBytes == boundary && finishWrite.count != 0) {
+                finishWrite.dec()
+            }
+        }
+        let n = socket.read(buffer)
+        receivedBytes += n
+        return n
+    }
+
+    public func write(buffer: Array<UInt8>): Unit {
+        socket.write(buffer)
+        if (buffer.size >= 9 && buffer[3] == FT_HEADERS_HF && (buffer[4] & 0x4) != 0 &&
+            buffer[5] == 0 && buffer[6] == 0 && buffer[7] == 0 && buffer[8] == 1) {
+            headersOnWire.store(true)
+            finishWrite.waitUntilZero(timeout: Duration.second * 6)
+        }
+    }
+
+    public func close(): Unit {
+        socket.close()
+    }
+
+    public func isClosed(): Bool {
+        socket.isClosed()
+    }
+
+    public func toString(): String {
+        socket.toString()
+    }
+}
+
+func pausedH2FrameClient(transport: AtomicOptionReference<PausedInitialHeadersSocket>,
+    releaseAfterBytes!: ?Int64 = None): Client {
+    var tlsConfig = TlsClientConfig()
+    tlsConfig.verifyMode = TrustAll
+    tlsConfig.supportedAlpnProtocols = ["h2"]
+    let config = tlsConfig
+    return ClientBuilder().tlsConfig(config).connector({ address: SocketAddress =>
+        let tcp = TcpSocket(address)
+        try {
+            tcp.connect()
+            let socket = TlsSocket.client(tcp, clientConfig: config)
+            socket.handshake()
+            let wrapped = PausedInitialHeadersSocket(socket, releaseAfterBytes)
+            transport.store(Some(wrapped))
+            wrapped
+        } catch (e: Exception) {
+            tcp.close()
+            throw e
+        }
+    }).readTimeout(Duration.second * 6).build()
+}
+
+func expectCancelAfterHeaders(sock: TlsSocket, streamId: Int64): Unit {
+    for (_ in 0..32) {
+        let (ok, frameType, _, id, payload) = h2ReadFrameHf(sock)
+        if (!ok) {
+            break
+        }
+        if (id == streamId) {
+            if (frameType == 0x3 && payload.size == 4 && wuIncHf(payload) == 0x8) {
+                return
+            }
+            throw Exception("Expected RST_STREAM(CANCEL), got frame type ${frameType} on stream ${id}.")
+        }
+    }
+    throw Exception("Missing RST_STREAM(CANCEL) after the first HEADERS.")
+}
+
+@Test
+func cancelTimedOutRequestAfterInitialHeadersReachPeer(): Unit {
+    let listener = TcpServerSocket(bindAt: IPSocketAddress(IPv4Address(127, 0, 0, 1), 0))
+    listener.bind()
+    let cancelSeen = SyncCounter(1)
+    let transport = AtomicOptionReference<PausedInitialHeadersSocket>(None)
+    let client = pausedH2FrameClient(transport)
+    try {
+        let peer = spawn {
+            let socket = acceptGoawayTestConnection(listener)
+            try {
+                let firstId = readGoawayTestHeaders(socket)
+                expectCancelAfterHeaders(socket, firstId)
+                cancelSeen.dec()
+                let secondId = readGoawayTestHeaders(socket)
+                socket.write(frameBytesHf(FT_HEADERS_HF, 0x5, secondId, hpackRespHeadersHf("0")))
+                (firstId, secondId)
+            } finally {
+                socket.close()
+            }
+        }
+        let origin = "https://${listener.localAddress}"
+        let request = HttpRequestBuilder().url("${origin}/timeout").version(HTTP2_0).post()
+            .body("body").writeTimeout(Duration.second * 2).build()
+        try {
+            @AssertThrows[HttpTimeoutException](client.send(request))
+            @Assert(transport.load().getOrThrow().headersOnWire.load())
+        } finally {
+            if (let Some(wrapped) <- transport.load()) {
+                wrapped.finishWrite.dec()
+            }
+        }
+        cancelSeen.waitUntilZero(timeout: Duration.second * 6)
+        @Assert(cancelSeen.count, 0)
+        @Expect(client.get("${origin}/next").status, 200)
+        let (firstId, secondId) = peer.get(Duration.second * 6)
+        @Expect(firstId, 1)
+        @Expect(secondId, 3)
+    } finally {
+        try {
+            client.close()
+        } finally {
+            listener.close()
+        }
+    }
+}
+
+@Test
+class HuntH2EarlyPeerReset {
+    private func checkEarlyReset(withResponse: Bool): Unit {
+        let headers = frameBytesHf(FT_HEADERS_HF, 0x4, 1, hpackRespHeadersHf("8"))
+        let data = frameBytesHf(FT_DATA_HF, 0, 1, "part".toArray())
+        let reset = frameBytesHf(FT_RST_STREAM_HF, 0, 1, intPayloadHf(0x2))
+        let frames = if (withResponse) { [headers, data, reset] } else { [reset] }
+        // The peer starts with two empty SETTINGS frames (9 bytes each).
+        let peerBytes = 18 + (if (withResponse) { headers.size + data.size } else { 0 }) + reset.size
+        let listener = TcpServerSocket(bindAt: IPSocketAddress(IPv4Address(127, 0, 0, 1), 0))
+        listener.bind()
+        let finished = SyncCounter(1)
+        let transport = AtomicOptionReference<PausedInitialHeadersSocket>(None)
+        let client = pausedH2FrameClient(transport, releaseAfterBytes: peerBytes)
+        let peer = spawn {
+            let socket = acceptGoawayTestConnection(listener)
+            try {
+                let id = readGoawayTestHeaders(socket)
+                if (id != 1) {
+                    throw Exception("Expected first request on stream 1, got stream ${id}.")
+                }
+                for (frame in frames) {
+                    socket.write(frame)
+                }
+                finished.waitUntilZero(timeout: Duration.second * 6)
+            } finally {
+                socket.close()
+            }
+        }
+        try {
+            let url = "https://${listener.localAddress}/peer-reset"
+            let request = HttpRequestBuilder().url(url).version(HTTP2_0).post().body("request").build()
+            if (withResponse) {
+                let response = client.send(request)
+                @Assert(response.status, 200)
+                let prefix = Array<UInt8>(4, repeat: 0)
+                @Assert(response.body.read(prefix), 4)
+                @Expect(String.fromUtf8(prefix), "part")
+                @AssertThrows[HttpException](response.body.read(prefix))
+            } else {
+                try {
+                    _ = client.send(request)
+                    @Fail("Expected HttpException for reset before response HEADERS.")
+                } catch (e: HttpException) {
+                    @Expect(e.message, "Stream closed.")
+                }
+            }
+            let wrapped = transport.load().getOrThrow()
+            @Assert(wrapped.headersOnWire.load())
+            wrapped.finishWrite.waitUntilZero(timeout: Duration.second * 6)
+            @Assert(wrapped.finishWrite.count, 0)
+        } finally {
+            finished.dec()
+            try {
+                client.close()
+            } finally {
+                listener.close()
+            }
+        }
+        peer.get(Duration.second * 6)
+    }
+
+    @TestCase
+    func keepsQueuedResponseWhenPeerResetsDuringInitialHeadersWrite(): Unit {
+        checkEarlyReset(true)
+    }
+
+    @TestCase
+    func preservesClosedErrorWhenPeerResetsBeforeResponseHeaders(): Unit {
+        checkEarlyReset(false)
+    }
 }
 
 @Test
@@ -394,13 +918,25 @@ class HuntH2ClientFrames {
     @TestCase
     func clientMustNotOpenStreamsAfterGoaway(): Unit {
         let (listener, port, reused, _) = startH2FrameServer("goaway")
-        let c = h2FrameClient()
-        let r1 = c.get("https://127.0.0.1:${port}/p2a")
-        let r2 = c.get("https://127.0.0.1:${port}/p2b")
-        println("[GOAWAY] req1=${r1.status} req2=${r2.status} reused=${reused.load()}")
-        @Expect(reused.load(), false)
-        c.close()
-        listener.close()
+        let logs = GoawayLogSink()
+        let logger = SimpleLogger(logs)
+        logger.level = LogLevel.DEBUG
+        let client = h2FrameClientBuilder().logger(logger).build()
+        try {
+            let first = client.get("https://127.0.0.1:${port}/p2a")
+            logs.noError.waitUntilZero(timeout: Duration.second * 6)
+            @Assert(logs.noError.count, 0)
+            let second = client.get("https://127.0.0.1:${port}/p2b")
+            @Expect(first.status, 200)
+            @Expect(second.status, 200)
+            @Expect(reused.load(), false)
+        } finally {
+            try {
+                client.close()
+            } finally {
+                listener.close()
+            }
+        }
     }
 
     @TestCase

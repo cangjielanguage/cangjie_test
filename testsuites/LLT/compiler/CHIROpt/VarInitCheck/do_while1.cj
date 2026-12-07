@@ -1,4 +1,14 @@
-// ERRCHECK:%compiler %cmp_opt %n.cj 2>&1 | compare %f
+// Copyright (c) Huawei Technologies Co., Ltd. 2025. All rights reserved.
+// This source file is part of the Cangjie project, licensed under Apache-2.0
+// with Runtime Library Exception.
+//
+// See https://cangjie-lang.cn/pages/LICENSE for license information.
+
+// EXEC-PIPE-1: %compiler %cmp_opt -Woff unused %diag_json %n.cj 2>&1 | compare %f
+// ASSERT: scan-2 "Severity": "error"
+// ASSERT: scan-2 "DiagKind": "sema_used_before_initialization"
+// ASSERT: scan-1 "Message": "variable 'b' is used before initialization"
+// ASSERT: scan-1 "Message": "variable 'a' is used before initialization"
 
 public func foo1() {
     var a: Int32
@@ -19,25 +29,6 @@ public func foo2() {
 main() : Int32 {
     return 0
 }
-
-/* SCAN
-error: variable 'b' is used before initialization
- ==> do_while1.cj:8:24:
-  | 
-8 |     } while (a == 0 && b == 0)
-  |                        ^ 
-  | 
-
-error: variable 'a' is used before initialization
-  ==> do_while1.cj:15:17:
-   | 
-15 |         println(a)
-   |                 ^ 
-   | 
-
-2 errors generated, 2 errors printed.
-*/
-
 
 // Copyright (c) Huawei Technologies Co., Ltd. 2025. All rights reserved.
 // This source file is part of the Cangjie project, licensed under Apache-2.0
