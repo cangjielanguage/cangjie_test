@@ -4,12 +4,15 @@
 //
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
-// (Linux and LLVM) EXEC: %compiler %f -o %output
-// (Linux and LLVM) RUN-EXEC-PIPE: %run %run_opt %output %run_args
-// (Linux and LLVM) ASSERT: scan e: 2
+// (Linux and CJNATIVE) EXEC: %compiler %cmp_opt %f -o %output
+// (Linux and CJNATIVE) RUN-EXEC-PIPE: %run env cjEnableGC=1 %run_opt %output %run_args 2>&1 | compare %f
+// ASSERT: scan collection completed: true
+// ASSERT: scan e: 2
+// ASSERT: scan removed handle resolves: false
+// ASSERT: scan reused handle: true, value: 4
+// ASSERT: scan-not An exception has occurred
 import std.interop.*
 import std.runtime.*
-import std.sync.*
 
 class TestInteropContext <: InteropContext {
     init() {
@@ -46,22 +49,29 @@ class TestExportedRef <: ExportedRef {
     }
 }
 
-main() {
-    var m = MockObj(2)
-    var test = TestExportedRef(m, testInteropContext)
-    var handle = test.GetHandle()
-    var e = ExportTable.getExportedRef(handle)
-    var f = match(e) {
-        case Some(v) => v
-        case None => TestExportedRef(MockObj(4), testInteropContext)
-    } as TestExportedRef
-    ExportTable.removeExportedRef(handle)
-    GC()
-    match(f) {
-        case Some(v) =>
-            sleep(Duration.second * 2)
-            println("e: ${v.GetMock().Get()}")
+func readValue(handle: UInt64): Int32 {
+    (ExportTable.getExportedRef(handle).getOrThrow() as TestExportedRef).getOrThrow().GetMock().Get()
+}
 
-        case None => println("e: invalid")
+main(): Unit {
+    let handle = TestExportedRef(MockObj(2), testInteropContext).GetHandle()
+    try {
+        let before = getGCCount()
+        gc(heavy: true)
+        for (_ in 0..400) {
+            if (getGCCount() > before) {
+                break
+            }
+            sleep(5 * Duration.millisecond)
+        }
+        println("collection completed: ${getGCCount() > before}")
+        ExportTable.crossAccessBarrier(handle)
+        println("e: ${readValue(handle)}")
+    } finally {
+        ExportTable.removeExportedRef(handle)
     }
+    println("removed handle resolves: ${ExportTable.getExportedRef(handle).isSome()}")
+    let replacement = TestExportedRef(MockObj(4), testInteropContext).GetHandle()
+    println("reused handle: ${replacement == handle}, value: ${readValue(replacement)}")
+    ExportTable.removeExportedRef(replacement)
 }

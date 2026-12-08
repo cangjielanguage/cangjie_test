@@ -38,6 +38,37 @@ static void SleepForMilliseconds(long milliseconds)
     assert(result == 0);
 }
 
+static void* SuspendAndReturn(void* arg)
+{
+    assert(SuspendCJThread() == E_OK);
+    return arg;
+}
+
+#if defined(__linux__)
+extern void* CJ_MRT_RuntimeNewSubScheduler(void);
+extern int8_t CJ_MRT_StopSubScheduler(void* schedule);
+extern bool CJ_ScheduleIsRunning(void* schedule);
+
+static void CheckSubScheduler(CJTaskFunc task, void* arg)
+{
+    void* schedule = CJ_MRT_RuntimeNewSubScheduler();
+    assert(schedule != NULL);
+    for (unsigned int retry = 0; retry < 500 && !CJ_ScheduleIsRunning(schedule); ++retry) {
+        SleepForMilliseconds(10);
+    }
+    assert(CJ_ScheduleIsRunning(schedule));
+
+    CJThreadHandle future = RunCJTaskToSchedule(task, arg, schedule);
+    assert(future != NULL);
+    void* result = NULL;
+    assert(GetTaskRetWithTimeout(future, &result, INT64_C(5000000000)) == E_OK);
+    assert(result == arg);
+    ReleaseHandle(future);
+    assert(CJ_MRT_StopSubScheduler(schedule) == E_OK);
+    assert(CJ_MRT_StopSubScheduler(NULL) != E_OK);
+}
+#endif
+
 int main(void)
 {
     struct RuntimeParam param = {0};
@@ -45,6 +76,7 @@ int main(void)
 
     assert(InitCJRuntime(&param) == E_OK);
     assert(LoadCJLibraryWithInit(TEST_LIBRARY) == E_OK);
+    assert(LoadCJLibraryWithInit("missing-runtime-api-library.dylib") == E_ARGS);
     assert(InitCJLibrary(NULL) == E_ARGS);
     assert(FindCJSymbol(NULL, "RuntimeApiImmediateTask") == NULL);
     assert(FindCJSymbol(TEST_LIBRARY, NULL) == NULL);
@@ -55,6 +87,7 @@ int main(void)
     assert(slowTask != NULL);
     assert(immediateTask != NULL);
     assert(RunCJTask(NULL, NULL) == NULL);
+    assert(CreateCJThread(NULL, NULL, NULL, 0) == NULL);
     assert(RunCJTaskToSchedule(immediateTask, NULL, NULL) == NULL);
     assert(GetTaskRet(NULL, NULL) == E_ARGS);
     assert(GetTaskRetWithTimeout(NULL, NULL, 1) == E_ARGS);
@@ -64,6 +97,7 @@ int main(void)
     void* result = NULL;
     CJThreadHandle future = RunCJTask(slowTask, &value);
     assert(future != NULL);
+    assert(GetTaskRet(future, NULL) == E_ARGS);
     assert(GetTaskRetWithTimeout(future, &result, 1) == E_TIMEOUT);
     assert(GetTaskRet(future, &result) == E_OK);
     assert(result == &value);
@@ -84,13 +118,22 @@ int main(void)
     ReleaseHandle(future);
     SleepForMilliseconds(100);
 
-    SemiCJThreadHandle semi = CreateCJThread(immediateTask, &value, NULL, 0);
+    SemiCJThreadHandle semi = CreateCJThread(SuspendAndReturn, &value, &local, 1);
     assert(semi != NULL);
     assert(GetCJThreadState(semi) == SEMI_CJTHREAD_INIT);
     assert(ResumeCJThread(semi) == E_OK);
+    assert(GetCJThreadState(semi) == SEMI_CJTHREAD_SUSPENDING);
+    assert(GetCJThreadResult(semi) == NULL);
+    assert(DestoryCJThread(semi) != E_OK);
+    assert(ResumeCJThread(semi) == E_OK);
     assert(GetCJThreadState(semi) == SEMI_CJTHREAD_DONE);
     assert(GetCJThreadResult(semi) == &value);
+    assert(ResumeCJThread(semi) != E_OK);
     assert(DestoryCJThread(semi) == E_OK);
+
+#if defined(__linux__)
+    CheckSubScheduler(immediateTask, &value);
+#endif
 
     assert(UnloadCJLibrary(NULL) == E_ARGS);
     assert(UnloadCJLibrary("missing-runtime-api-library.dylib") == E_ARGS);

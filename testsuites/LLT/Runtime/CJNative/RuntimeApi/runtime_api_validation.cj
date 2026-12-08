@@ -8,6 +8,10 @@
 // EXEC: %clang -std=c11 %n.c %cffi_runtime_link -o %output
 // RUN-EXEC-PIPE: %run %run_opt %output %run_args 2>&1 | compare %f
 // ASSERT: scan runtime api validation pass
+// (Linux) ASSERT: scan signal chain: 2
+// (Linux) ASSERT: scan signal info: 3
+// (Linux) ASSERT: scan signal ignored: 0
+// (Linux) ASSERT: scan managed signal masked: 0
 
 main(): Int64 {
     return 0
