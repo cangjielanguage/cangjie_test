@@ -7,6 +7,8 @@
  */
 
 // LEVEL: 2
+// (Windows) EXEC: %compiler %cmp_opt %f -o %output %cmp_utest_opt
+// (Windows) RUN-EXEC: %run %run_opt %output %run_utest_opt %run_args
 import std.posix.*
 import std.process.*
 import std.sync.*
@@ -20,7 +22,7 @@ class Test_terminate {
         let subprocess = Process.start("sleep", "1s")
         subprocess.terminate()
         let res = subprocess.wait()
-        @Expect(res, 15)
+        @Expect(res, 1)
     }
 
     @TestCase
@@ -28,7 +30,7 @@ class Test_terminate {
         let subprocess = Process.start("sleep", "1s")
         subprocess.terminate(force: false)
         let res = subprocess.wait()
-        @Expect(res, 15)
+        @Expect(res, 1)
     }
 
     @TestCase
@@ -48,7 +50,7 @@ class Test_terminate {
             subprocess.terminate()
         } catch (e: ProcessException) {
             cnt++
-            @Expect(e.message, "Process pid \"${subprocess.pid}\" not exist, not allow kill process.")
+            @Expect(e.message, "Process '${subprocess.pid}' does not exist.")
         }
         @Expect(cnt, 1)
     }
@@ -63,7 +65,7 @@ class Test_terminate {
             subprocess.terminate()
         } catch (e: ProcessException) {
             cnt++
-            @Expect(e.message, "Process pid \"${subprocess.pid}\" not exist, not allow kill process.")
+            @Expect(e.message, "Process '${subprocess.pid}' does not exist.")
         }
         @Expect(cnt, 1)
     }

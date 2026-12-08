@@ -7,7 +7,9 @@
  */
 
 // LEVEL: 2
-import std.fs.*
+// (Windows) EXEC: %compiler %cmp_opt %f -o %output %cmp_utest_opt
+// (Windows) RUN-EXEC: %run %run_opt %output %run_utest_opt %run_args
+import std.fs.{Path}
 import std.posix.*
 import std.process.*
 import std.math.*
@@ -21,7 +23,7 @@ class test_workDirectory {
             let process = Process.start("sleep", "5s", workingDirectory: Path("\0"))
         } catch (e: IllegalArgumentException) {
             cnt++
-            @Expect(e.message, "The `rawPath` cannot contain null character!")
+            @Expect(e.message, "Invalid argument 'path': value '[0]' contains null character.")
         }
         @Expect(cnt, 1)
 
@@ -29,7 +31,7 @@ class test_workDirectory {
             let process = Process.start("sleep", "5s", workingDirectory: Path("  "))
         } catch (e: IllegalArgumentException) {
             cnt++
-            @Expect(e.message, "WorkingDirectory \"  \" not exist in the file system.")
+            @Expect(e.message, "Working directory '  ' does not exist.")
         }
         @Expect(cnt, 2)
 
@@ -37,7 +39,7 @@ class test_workDirectory {
             let process = Process.start("sleep", "5s", workingDirectory: Path("notExistFilePath"))
         } catch (e: IllegalArgumentException) {
             cnt++
-            @Expect(e.message, "WorkingDirectory \"notExistFilePath\" not exist in the file system.")
+            @Expect(e.message, "Working directory 'notExistFilePath' does not exist.")
         }
         @Expect(cnt, 3)
     }

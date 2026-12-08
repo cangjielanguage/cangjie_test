@@ -7,34 +7,25 @@
  */
 
 // LEVEL: 0
-// DEPENDENCE: caserunner.cj
-// EXEC: %compiler %cmp_opt %f caserunner.cj -o %output
-// RUN-EXEC-PIPE: %run %run_opt %output %run_args | compare %f
-// ASSERT: scan-not AssertionError
-// ASSERT: scan-not Exception
+// DEPENDENCE: common.cj
+// EXEC: %compiler %cmp_opt %f common.cj %cmp_utest_opt -o %output
+// RUN-EXEC: %run %run_opt %output %run_utest_opt %run_args
 import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+@Test
+public class Test_math_sin_03_nan {
+    @TestCase
+    func case01(): Unit {
 
-main() {
-    CaseRunner<Bool>().runCasesTrue(
-        [
-            sin(nan16).isNaN(),
-            sin(-nan16).isNaN()
-        ],
-        description: "public func sin(x: Float16): Float16"
-    )
-    CaseRunner<Bool>().runCasesTrue(
-        [
-            sin(nan32).isNaN(),
-            sin(-nan32).isNaN()
-        ],
-        description: "public func sin(x: Float32): Float32"
-    )
-    CaseRunner<Bool>().runCasesTrue(
-        [
-            sin(nan64).isNaN(),
-            sin(-nan64).isNaN()
-        ],
-        description: "public func sin(x: Float64): Float64"
-    )
-    return 0
+            // Scenario: public func sin(x: Float16): Float16
+        @Expect(sin(nan16).isNaN(), true)
+        @Expect(sin(-nan16).isNaN(), true)
+            // Scenario: public func sin(x: Float32): Float32
+        @Expect(sin(nan32).isNaN(), true)
+        @Expect(sin(-nan32).isNaN(), true)
+            // Scenario: public func sin(x: Float64): Float64
+        @Expect(sin(nan64).isNaN(), true)
+        @Expect(sin(-nan64).isNaN(), true)
+    }
 }

@@ -7,12 +7,14 @@
  */
 
 // LEVEL: 1
+// (Windows) EXEC: %compiler %cmp_opt %f -o %output %cmp_utest_opt
+// (Windows) RUN-EXEC: %run %run_opt %output %run_utest_opt %run_args
 import std.posix.*
 import std.process.*
 import std.math.*
 import std.time.*
 import std.sync.*
-import std.fs.*
+import std.fs.{File, OpenMode}
 import std.io.*
 
 func readUtil(inputStream: InputStream): Array<Byte> {
@@ -65,7 +67,7 @@ class Test_stdErr {
         var subprocess = Process.start("sleep", "fggerw", stdErr: Pipe)
         let buf = readUtil(subprocess.stdErr)
         subprocess.wait()
-        @Expect(String.fromUtf8(buf).contains("sleep: invalid time interval ‘fggerw’\nTry 'sleep --help' for more information."))
+        @Expect(String.fromUtf8(buf), "sleep: invalid time interval 'fggerw'\nTry 'sleep --help' for more information.\n")
     }
 
     @TestCase
@@ -80,7 +82,7 @@ class Test_stdErr {
             @Expect(buffer, expect)
             file.seek(SeekPosition.Begin(0))
             file.read(buffer)
-            @Expect(String.fromUtf8(buffer), "sleep: invalid time interval ‘fggerw’\nTry 'sleep --help' for more information.\n\0\0\0\0\0\0\0")
+            @Expect(String.fromUtf8(buffer), "sleep: invalid time interval 'fggerw'\nTry 'sleep --help' for more information.\n\0\0\0\0\0\0\0\0\0\0\0")
         } finally {
             file.close()
             remove("./test.txt")
@@ -95,7 +97,7 @@ class Test_stdErr {
         try {
             Process.start("sleep", "fggerw", stdErr: FromFile(file))
         } catch (e: ProcessException) {
-            @Expect(e.message, "Redirect file closed or not existed, not allow redirect.")
+            @Expect(e.message, "Redirect file is closed or does not exist.")
             cnt++
         } finally {
             remove("./stdErr.txt")
@@ -112,7 +114,7 @@ class Test_stdErr {
         try {
             Process.start("sleep", "fggerw", stdErr: FromFile(file))
         } catch (e: ProcessException) {
-            @Expect(e.message, "Redirect file closed or not existed, not allow redirect.")
+            @Expect(e.message, "Redirect file is closed or does not exist.")
             flag++
         }
         @Expect(flag, 1)

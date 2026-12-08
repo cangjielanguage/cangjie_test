@@ -7,39 +7,34 @@
  */
 
 // LEVEL: 1
-// DEPENDENCE: caserunner.cj
-// EXEC: %compiler %cmp_opt %f caserunner.cj -o %output
-// RUN-EXEC-PIPE: %run %run_opt %output %run_args | compare %f
-// ASSERT: scan-not AssertionError
-// ASSERT: scan-not Exception
+// DEPENDENCE: common.cj
+// EXEC: %compiler %cmp_opt %f common.cj %cmp_utest_opt -o %output
+// RUN-EXEC: %run %run_opt %output %run_utest_opt %run_args
 import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+@Test
+public class Test_math_pow_05_nan {
+    @TestCase
+    func case01(): Unit {
 
-main() {
-    CaseRunner<Bool>().runCasesTrue(
-        [
-            pow(Float32(2.2), nan32).isNaN(),
-            pow(Float32(2.2), -nan32).isNaN(),
-            pow(nan32, Float32(2.2)).isNaN(),
-            pow(-nan32, Float32(2.2)).isNaN(),
-            pow(nan32, nan32).isNaN(),
-            pow(nan32, -nan32).isNaN(),
-            pow(-nan32, nan32).isNaN(),
-            pow(-nan32, -nan32).isNaN()
-        ],
-        description: "public func pow(base: float32, exponent: float32) : float32"
-    )
-    CaseRunner<Bool>().runCasesTrue(
-        [
-            pow(Float64(2.2), nan64).isNaN(),
-            pow(Float64(2.2), (-nan64)).isNaN(),
-            pow(nan64, Float64(2.2)).isNaN(),
-            pow(-nan64, Float64(2.2)).isNaN(),
-            pow(nan64, nan64).isNaN(),
-            pow(nan64, -nan64).isNaN(),
-            pow(-nan64, nan64).isNaN(),
-            pow(-nan64, -nan64).isNaN()
-        ],
-        description: "public func pow(base: float64, exponent: float64) : float64"
-    )
-    return 0
+            // Scenario: public func pow(base: float32, exponent: float32) : float32
+        @Expect(pow(Float32(2.2), nan32).isNaN(), true)
+        @Expect(pow(Float32(2.2), -nan32).isNaN(), true)
+        @Expect(pow(nan32, Float32(2.2)).isNaN(), true)
+        @Expect(pow(-nan32, Float32(2.2)).isNaN(), true)
+        @Expect(pow(nan32, nan32).isNaN(), true)
+        @Expect(pow(nan32, -nan32).isNaN(), true)
+        @Expect(pow(-nan32, nan32).isNaN(), true)
+        @Expect(pow(-nan32, -nan32).isNaN(), true)
+            // Scenario: public func pow(base: float64, exponent: float64) : float64
+        @Expect(pow(Float64(2.2), nan64).isNaN(), true)
+        @Expect(pow(Float64(2.2), (-nan64)).isNaN(), true)
+        @Expect(pow(nan64, Float64(2.2)).isNaN(), true)
+        @Expect(pow(-nan64, Float64(2.2)).isNaN(), true)
+        @Expect(pow(nan64, nan64).isNaN(), true)
+        @Expect(pow(nan64, -nan64).isNaN(), true)
+        @Expect(pow(-nan64, nan64).isNaN(), true)
+        @Expect(pow(-nan64, -nan64).isNaN(), true)
+    }
 }

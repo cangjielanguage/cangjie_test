@@ -7,18 +7,15 @@
  */
 
 // LEVEL: 2
-// DEPENDENCE: caserunner.cj
-// EXEC: %compiler %cmp_opt %f caserunner.cj -o %output
-// RUN-EXEC-PIPE: %run %run_opt %output %run_args|compare %f
-// ASSERT: scan-not AssertionError
-// ASSERT: scan-not Exception
+// EXEC: %compiler %cmp_opt %f %cmp_utest_opt -o %output
+// RUN-EXEC: %run %run_opt %output %run_utest_opt %run_args
 import std.math.*
-
-main() {
-    try {
-        lcm(UInt8(17), UInt8(19))
-    } catch (e: IllegalArgumentException) {
-        return 0
+import std.unittest.*
+import std.unittest.testmacro.*
+@Test
+public class Test_math_lcm_exp_01 {
+    @TestCase
+    func case01(): Unit {
+        @ExpectThrows[IllegalArgumentException](lcm(UInt8(17), UInt8(19)))
     }
-    return 1
 }

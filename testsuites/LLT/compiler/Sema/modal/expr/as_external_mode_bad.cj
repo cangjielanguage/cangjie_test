@@ -4,7 +4,7 @@
 //
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
-// EXEC-PIPE-1: %compiler %local %f %diag_json -Woff all 2>&1 | compare %f
+// EXEC-PIPE-1: %compiler %local %f %diag_json --error-count-limit=all -Woff all 2>&1 | compare %f
 
 class V { init(this @local!) { exclave {} } }
 
@@ -69,6 +69,6 @@ func returned(c: Cell @local!): ?Cell @local! {
 
 main() {}
 
-// ASSERT: scan-4 "DiagKind": "sema_bad_local_half_ma",
 // ASSERT: scan-4 "DiagKind": "sema_mismatched_types",
+// ASSERT: scan-4 "DiagKind": "sema_bad_local_half_ma",
 // ASSERT: scan "Errors": 8,

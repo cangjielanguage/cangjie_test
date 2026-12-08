@@ -7,23 +7,22 @@
  */
 
 // LEVEL: 1
-// DEPENDENCE: caserunner.cj
-// EXEC: %compiler %cmp_opt %f caserunner.cj -o %output
-// RUN-EXEC-PIPE: %run %run_opt %output %run_args | compare %f
-// ASSERT: scan-not AssertionError
-// ASSERT: scan-not Exception
-import std.math.*
 
-main() {
-    var m: Int64 = 0b111111111111111111111111111111111111111111111111111111111111101
-    CaseRunner<Int64>().runCases(
-        [(leadingZeros(m), 0)],
-        description: "不连续0，不在首位"
-    )
-    var n: Int64 = 0b111111111111111111111111111111111111111111111111111111111111111
-    CaseRunner<Int64>().runCases(
-        [(trailingZeros(n), 0)],
-        description: "全1"
-    )
-    return 0
+// EXEC: %compiler %cmp_opt %f %cmp_utest_opt -o %output
+// RUN-EXEC: %run %run_opt %output %run_utest_opt %run_args
+import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+@Test
+public class Test_math_trailingZeros_02_n {
+    @TestCase
+    func case01(): Unit {
+
+        var m: Int64 = 0b111111111111111111111111111111111111111111111111111111111111101
+            // Scenario: 不连续0，不在首位
+        @Expect(leadingZeros(m), 1)
+        var n: Int64 = 0b111111111111111111111111111111111111111111111111111111111111111
+            // Scenario: 全1
+        @Expect(trailingZeros(n), 0)
+    }
 }

@@ -9,7 +9,7 @@
 // RUN-EXEC-PIPE-0: %set_stdx_path %run %run_opt %output %run_utest_opt %run_args 2>&1
 
 /*
- * Test description: Test server will respond 413 to client when request body exceeds limit
+ * Test description: Test server closes the connection without writing a response when reading the request body times out, aligned with Go http.Server timeout semantics
  */
 
 package tests.go_serve
@@ -54,8 +54,10 @@ class RequestBodyTimeoutClosesConnection {
 
         let arr = Array<UInt8>(1000, repeat: 0)
         let len = client.read(arr)
-        let resp = String.fromUtf8(arr.slice(0, len))
-        @Expect(resp.contains("408"))
+        // readTimeout covers reading the request body: once it fires, the
+        // server closes the connection without writing a response (no 408),
+        // so the client reads EOF.
+        @Expect(len, 0)
         server.close()
         sleep(Duration.millisecond * 100)
         client.close()

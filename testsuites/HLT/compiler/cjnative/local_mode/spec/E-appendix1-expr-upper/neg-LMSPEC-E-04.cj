@@ -8,14 +8,16 @@
 
 // LEVEL: 0
 // EXEC-PIPE-1: %compiler %cmp_opt --experimental --enable-local-mode %f -o %output  2>&1 | compare %f
-// ASSERT: scan cannot assign external @local!
+// ASSERT: scan mismatched types
+// ASSERT: scan expected 'Tuple<Class-C, Class-C> @local!', found 'Tuple<Class-C, Class-C> @local?'
+// ASSERT: scan expected 'Struct-Array<Class-C> @local!', found 'Struct-Array<Class-C> @local?'
 
 // neg-LMSPEC-E-04: External @local! elements are rejected in @local! tuple and array literals
 // Intent: When a tuple or array literal is annotated @local!, every element must be internal; an external @local! parameter used as a tuple element and as an array element must be rejected in both shapes. A regression that accepts either shape turns this case red.
 // Steps:
 //   1. Declare: the all-internal rule for @local! tuple/array literals against an external element.
 //   2. Trigger: probeT(p: C @ local!) binds t: (C, C) @local! = (p, p); probeA(p: C @ local!) binds a: Array<C> @local! = [p, p].
-//   3. Assert: compile-time rejection anchored on `cannot assign external @local!` (compile stage).
+//   3. Assert: compile-time rejection anchored on the element mismatch: a literal of external @local! elements is inferred @local? and does not meet the @local! annotation (compile stage).
 
 class C {
     var v: Int64

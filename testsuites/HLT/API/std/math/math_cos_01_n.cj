@@ -7,59 +7,42 @@
  */
 
 // LEVEL: 0
-// DEPENDENCE: caserunner.cj
-// EXEC: %compiler %cmp_opt %f caserunner.cj -o %output
-// RUN-EXEC-PIPE: %run %run_opt %output %run_args | compare %f
-// ASSERT: scan-not AssertionError
-// ASSERT: scan-not Exception
+// DEPENDENCE: common.cj
+// EXEC: %compiler %cmp_opt %f common.cj %cmp_utest_opt -o %output
+// RUN-EXEC: %run %run_opt %output %run_utest_opt %run_args
 import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+@Test
+public class Test_math_cos_01_n {
+    @TestCase
+    func case01(): Unit {
 
-main() {
-    CaseRunner<Float16>().runCases(
-        [
-            (cos(Float16(-1.57)), Float16(0.000796), Float16(0.001)),
-            (cos(Float16(1.57)), Float16(0.000796), Float16(0.001)),
-            (cos(Float16(0)), Float16(1), Float16(0.001))
-        ],
-        description: "public func cos(x: Float16): Float16"
-    )
-    CaseRunner<Float32>().runCases(
-        [
-            (cos(Float32(-1.57)), Float32(0.000796), Float32(0.0001)),
-            (cos(Float32(1.57)), Float32(0.000796), Float32(0.0001)),
-            (cos(Float32(0)), Float32(1), Float32(0.001))
-        ],
-        description: "public func cos(x: Float32): Float32"
-    )
-    CaseRunner<Float64>().runCases(
-        [
-            (cos(Float64(-1.57)), Float64(0.000796), Float64(0.0001)),
-            (cos(Float64(1.57)), Float64(0.000796), Float64(0.0001)),
-            (cos(Float64(0)), Float64(1), Float64(0.001))
-        ],
-        description: "public func cos(x: Float64): Float64"
-    )
-    CaseRunner<Bool>().runCasesTrue(
-        [
-            cos(inf16).isNaN(),
-            cos(-inf16).isNaN(),
-            cos(inf32).isNaN(),
-            cos(-inf32).isNaN(),
-            cos(inf64).isNaN(),
-            cos(-inf64).isNaN()
-        ],
-        description: "入参是inf"
-    )
-    CaseRunner<Bool>().runCasesTrue(
-        [
-            cos(nan16).isNaN(),
-            cos(-nan16).isNaN(),
-            cos(nan32).isNaN(),
-            cos(-nan32).isNaN(),
-            cos(nan64).isNaN(),
-            cos(-nan64).isNaN()
-        ],
-        description: "入参是nan"
-    )
-    return 0
+            // Scenario: public func cos(x: Float16): Float16
+        @Expect(cos(Float16(-1.57)), Float16(0.000796), delta: Float16(0.001))
+        @Expect(cos(Float16(1.57)), Float16(0.000796), delta: Float16(0.001))
+        @Expect(cos(Float16(0)), Float16(1), delta: Float16(0.001))
+            // Scenario: public func cos(x: Float32): Float32
+        @Expect(cos(Float32(-1.57)), Float32(0.000796), delta: Float32(0.0001))
+        @Expect(cos(Float32(1.57)), Float32(0.000796), delta: Float32(0.0001))
+        @Expect(cos(Float32(0)), Float32(1), delta: Float32(0.001))
+            // Scenario: public func cos(x: Float64): Float64
+        @Expect(cos(Float64(-1.57)), Float64(0.000796), delta: Float64(0.0001))
+        @Expect(cos(Float64(1.57)), Float64(0.000796), delta: Float64(0.0001))
+        @Expect(cos(Float64(0)), Float64(1), delta: Float64(0.001))
+            // Scenario: 入参是inf
+        @Expect(cos(inf16).isNaN(), true)
+        @Expect(cos(-inf16).isNaN(), true)
+        @Expect(cos(inf32).isNaN(), true)
+        @Expect(cos(-inf32).isNaN(), true)
+        @Expect(cos(inf64).isNaN(), true)
+        @Expect(cos(-inf64).isNaN(), true)
+            // Scenario: 入参是nan
+        @Expect(cos(nan16).isNaN(), true)
+        @Expect(cos(-nan16).isNaN(), true)
+        @Expect(cos(nan32).isNaN(), true)
+        @Expect(cos(-nan32).isNaN(), true)
+        @Expect(cos(nan64).isNaN(), true)
+        @Expect(cos(-nan64).isNaN(), true)
+    }
 }

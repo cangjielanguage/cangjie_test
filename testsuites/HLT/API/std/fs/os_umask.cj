@@ -7,8 +7,8 @@
  */
 
 // LEVEL: 0
-// DEPENDENCE: caserunner.cj test_fj.txt test_fj_notnull.txt
-// EXEC: %compiler %cmp_opt caserunner.cj -o %output %f
+// DEPENDENCE: test_fj.txt test_fj_notnull.txt
+// EXEC: %compiler %cmp_opt -o %output %f
 // RUN-EXEC-PIPE-1: %run %run_opt %output %run_args | compare %f
 // ASSERT: scan-not AssertionError
 

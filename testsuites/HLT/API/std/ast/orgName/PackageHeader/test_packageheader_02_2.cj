@@ -8,7 +8,7 @@
 
 // LEVEL: 0
 // EXEC: %compiler %cmp_opt %use_ast %f -o %output %cmp_utest_opt
-// RUN-EXEC-PIPE: %run %run_opt %output %run_args | compare %f
+// RUN-EXEC-PIPE: %run %run_opt %output %run_utest_opt %run_args | compare %f
 
 import std.ast.*
 

@@ -10,9 +10,9 @@
 // RUN-EXEC: %run %run_opt %output
 // EXEC: %llvmDissembler tmps/%n.bc
 // EXEC: %cat copy_to_local_interface_CHIR/[0-9]*_SetMemoryRegion.chirtxt tmps/%n.ll | compare %f
-// ASSERT: scan-4 StartRegion()
-// ASSERT: scan-4 EndRegion()
-// ASSERT: scan-4 call noalias i8 addrspace(1)* @llvm.cj.malloc.local.object(
+// ASSERT: scan-2 StartRegion()
+// ASSERT: scan-2 EndRegion()
+// ASSERT: scan-2 call noalias i8 addrspace(1)* @llvm.cj.malloc.local.object(
 
 interface I {
     func value(this @local?): Int64

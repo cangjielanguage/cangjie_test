@@ -8,23 +8,21 @@
 
 interface I {}
 struct S <: Copyable & I {}
-func explicitFull(x: S @~local): I @local! { return x }
-func explicitHalf(x: S @~local): I @local? { return x }
+func explicitFull(x: S): I @local! { return x }
 func implicitFull(): I @local! {
     let x: S @~local = S()
     x
 }
-func implicitHalf(): I @local? {
-    let x: S @~local = S()
-    x
-}
 func primitiveFull(x: Int64 @~local): ToString @local! { x }
-func primitiveHalf(x: Int64 @~local): ToString @local? { x }
 func optionalFull(x: S): ?I @local! { x }
-func optionalHalf(x: S): ?I @local? { x }
 func nestedFull(x: S): ??I @local! { x }
-func nestedHalf(x: S): ??I @local? { x }
+func externalFull(x: S @local!): I @local! { x }
+func externalNestedFull(x: S @local!): ??I @local! { return x }
+func internalInterface(): I @local! {
+    let local: I @local! = S()
+    local
+}
 main() {}
 
-// ASSERT: scan-10 "DiagKind": "sema_internal_local_return",
-// ASSERT: scan "Errors": 10,
+// ASSERT: scan-1 "DiagKind": "sema_internal_local_return",
+// ASSERT: scan "Errors": 1,

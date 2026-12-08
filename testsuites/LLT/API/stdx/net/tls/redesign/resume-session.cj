@@ -33,7 +33,8 @@ class TestResumeSession {
             let server1 = runTlsServer(tcpServer, version)
             println("accepted the first")
             sleep(Duration.second)
-            server1.socket.close()
+            // close the TLS connection properly so the peer observes a
+            // close_notify alert (bare FIN now reports truncation, issue 557)
             server1.close()
             sleep(Duration.second)
             let server2 = runTlsServer(tcpServer, version)

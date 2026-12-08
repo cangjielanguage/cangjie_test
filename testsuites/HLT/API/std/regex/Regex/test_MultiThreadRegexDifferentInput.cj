@@ -7,16 +7,16 @@
  */
 
 // LEVEL: 2
-// EXEC: %compiler %cmp_opt %f -o %output 
-// RUN-EXEC-PIPE: %run %run_opt %output %run_args | compare %f 
+// EXEC: %compiler %cmp_opt %f %cmp_utest_opt -o %output 
+// RUN-EXEC-PIPE: %run %run_opt %output %run_utest_opt %run_args | compare %f 
 // ASSERT: scan-not core dumped
 // ASSERT: scan-not double free
 
 import std.regex.*
 import std.sync.*
 import std.collection.*
-import std.unittest.*
 import std.unittest.common.*
+import std.unittest.*
 import std.unittest.testmacro.*
 
 @Test
@@ -1710,4 +1710,3 @@ gagatacctttgcaattttt\n
 """
 }
 
-main() {}

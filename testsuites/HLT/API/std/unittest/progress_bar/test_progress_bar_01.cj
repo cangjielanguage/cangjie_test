@@ -7,8 +7,8 @@
  */
 
 //LEVEL: 2
-// EXEC: %compiler %cmp_opt %f -o %output --test
-// RUN-EXEC-PIPE-0: %run %run_opt %output --no-progress %run_args --no-color 2>&1 | compare %f
+// EXEC: %compiler %cmp_opt %f -o %output %cmp_utest_opt
+// RUN-EXEC-PIPE: %run %run_opt %output --no-progress %run_args --no-color 2>&1 | compare %f
 
 // Check no progress bar
 // ASSERT: regex-not \[(\|*)(\-*)\]

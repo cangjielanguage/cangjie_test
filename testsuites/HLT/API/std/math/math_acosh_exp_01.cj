@@ -7,8 +7,8 @@
  */
 
 // LEVEL: 2
-// DEPENDENCE: caserunner.cj
-// EXEC: %compiler %cmp_opt %f caserunner.cj -o %output %cmp_utest_opt
+// DEPENDENCE: common.cj
+// EXEC: %compiler %cmp_opt %f common.cj -o %output %cmp_utest_opt
 // RUN-EXEC: %run %run_opt %output %run_utest_opt %run_args
 
 import std.math.*

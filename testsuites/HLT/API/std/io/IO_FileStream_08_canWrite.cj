@@ -7,27 +7,26 @@
  */
 
 // LEVEL: 0
-// DEPENDENCE: caserunner.cj file_02_01_cz.txt
-// EXEC: %compiler %cmp_opt %f caserunner.cj -o %output
-// RUN-EXEC-PIPE: %run %run_opt %output %run_args | compare %f
-// ASSERT: scan-not AssertionError
+// DEPENDENCE: file_02_01_cz.txt
+// EXEC: %compiler %cmp_opt %f %cmp_utest_opt -o %output
+// RUN-EXEC: %run %run_opt %output %run_utest_opt %run_args
 import std.io.*
 import std.fs.*
+import std.unittest.*
+import std.unittest.testmacro.*
+@Test
+public class Test_IO_FileStream_08_canWrite {
+    @TestCase
+    func case01(): Unit {
 
-main() {
-    var fileName = "file_02_01_cz.txt"
-    var file1 = File(fileName, ReadWrite)
-    CaseRunner<Bool>().runCasesTrue(
-        [file1.canWrite()],
-        description: "File可写"
-    )
-    file1.close()
-    var file2 = File(fileName, Read)
-    CaseRunner<Bool>().runCasesTrue(
-        [file2.canWrite()],
-        description: "File不可写",
-        checktype: "AssertFalse"
-    )
-    file2.close()
-    return 0
+        var fileName = "file_02_01_cz.txt"
+        var file1 = File(fileName, ReadWrite)
+            // Scenario: File可写
+        @Expect(file1.canWrite(), true)
+        file1.close()
+        var file2 = File(fileName, Read)
+            // Scenario: File不可写
+        @Expect(file2.canWrite(), false)
+        file2.close()
+    }
 }

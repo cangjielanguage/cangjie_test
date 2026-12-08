@@ -8,14 +8,14 @@
 
 // LEVEL: 2
 // EXEC: %compiler %cmp_opt %f %cmp_utest_opt -o %output
-// RUN-EXEC-PIPE: %run %run_opt %output --bench %run_args 2>&1 | compare %f
+// RUN-EXEC-PIPE: %run %run_opt %output --bench %run_utest_opt %run_args 2>&1 | compare %f
 // ASSERT: scan-not 0 ms
+
 
 import std.unittest.*
 import std.unittest.testmacro.*
 
 var str = "123"
-
 @Test
 class TestBench {
     @Bench[10]

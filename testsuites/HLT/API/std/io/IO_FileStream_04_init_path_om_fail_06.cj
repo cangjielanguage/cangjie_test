@@ -7,21 +7,21 @@
  */
 
 // LEVEL: 0
-// DEPENDENCE: caserunner.cj b
-// EXEC: %compiler %cmp_opt %f caserunner.cj -o %output
+// DEPENDENCE: b
+// EXEC: %compiler %cmp_opt %f -o %output
 // RUN-EXEC-PIPE: %run %run_opt %output %run_args
 
 import std.io.*
 import std.fs.*
 
 main(): Int64 {
-    try {
-        var fs1 = File("./b/", ReadWrite) //Directory existed but can't open ,throw FSException
-        ()
-    } catch (e: FSException) {
-        if (!e.toString().contains("FSException: Failed to open file")) {
-            return 1
-        }
-    }
-    return 0
+ try {
+ var fs1 = File("./b/", ReadWrite) //Directory existed but can't open ,throw FSException
+ ()
+ } catch (e: FSException) {
+ if (!e.toString().contains("FSException: Failed to open file")) {
+ return 1
+ }
+ }
+ return 0
 }

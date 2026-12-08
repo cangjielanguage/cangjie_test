@@ -7,48 +7,36 @@
  */
 
 // LEVEL: 0
-// DEPENDENCE: caserunner.cj test_fj.txt test_fj_notnull.txt
-// EXEC-PIPE: %compiler %cmp_opt caserunner.cj -o %output %f
-// RUN-EXEC-PIPE: %run %run_opt %output %run_args|compare %f
-// ASSERT: scan-not AssertionError
+// DEPENDENCE: test_fj.txt test_fj_notnull.txt
+// (!target_win) EXEC: %compiler %cmp_opt -o %output %f %cmp_utest_opt
+// (!target_win) RUN-EXEC: %run %run_opt %output %run_utest_opt %run_args
 import std.posix.*
+import std.unittest.*
+import std.unittest.testmacro.*
+@Test
+public class Test_os_access {
+    @TestCase
+    func case01(): Unit {
 
-main(): Int64 {
-    CaseRunner<Int32>().runCases(
-        [
-            (access("test_fj.txt", Int32(4)), Int32(0)),
-            (access("test_fj.txt", Int32(2)), Int32(0)),
-            (access("test_fj.txt", Int32(1)), Int32(-1)),
-            (access("test_fj.txt", Int32(0)), Int32(0))
-        ],
-        description: "access()函数入参是已存在，但内容为空的文件"
-    )
-    CaseRunner<Int32>().runCases(
-        [
-            (access("test_fj1.txt", Int32(4)), Int32(-1)),
-            (access("test_fj1.txt", Int32(2)), Int32(-1)),
-            (access("test_fj1.txt", Int32(1)), Int32(-1)),
-            (access("test_fj1.txt", Int32(0)), Int32(-1))
-        ],
-        description: "access()函数入参是不存在的文件"
-    )
-    CaseRunner<Int32>().runCases(
-        [
-            (access("", Int32(4)), Int32(-1)),
-            (access("", Int32(2)), Int32(-1)),
-            (access("", Int32(1)), Int32(-1)),
-            (access("", Int32(0)), Int32(-1))
-        ],
-        description: "access()函数入参文件是空路径"
-    )
-    CaseRunner<Int32>().runCases(
-        [
-            (access("test_fj_notnull1.txt", Int32(4)), Int32(-1)),
-            (access("test_fj_notnull1.txt", Int32(2)), Int32(-1)),
-            (access("test_fj_notnull1.txt", Int32(1)), Int32(-1)),
-            (access("test_fj_notnull1.txt", Int32(0)), Int32(-1))
-        ],
-        description: "access()函数入参是存在的文件，且文件内容不为空"
-    )
-    return 0
+            // Scenario: access()函数入参是已存在，但内容为空的文件
+        @Expect(access("test_fj.txt", Int32(4)), Int32(0))
+        @Expect(access("test_fj.txt", Int32(2)), Int32(0))
+        @Expect(access("test_fj.txt", Int32(1)), Int32(-1))
+        @Expect(access("test_fj.txt", Int32(0)), Int32(0))
+            // Scenario: access()函数入参是不存在的文件
+        @Expect(access("test_fj1.txt", Int32(4)), Int32(-1))
+        @Expect(access("test_fj1.txt", Int32(2)), Int32(-1))
+        @Expect(access("test_fj1.txt", Int32(1)), Int32(-1))
+        @Expect(access("test_fj1.txt", Int32(0)), Int32(-1))
+            // Scenario: access()函数入参文件是空路径
+        @Expect(access("", Int32(4)), Int32(-1))
+        @Expect(access("", Int32(2)), Int32(-1))
+        @Expect(access("", Int32(1)), Int32(-1))
+        @Expect(access("", Int32(0)), Int32(-1))
+            // Scenario: access()函数入参是存在的文件，且文件内容不为空
+        @Expect(access("test_fj_notnull1.txt", Int32(4)), Int32(-1))
+        @Expect(access("test_fj_notnull1.txt", Int32(2)), Int32(-1))
+        @Expect(access("test_fj_notnull1.txt", Int32(1)), Int32(-1))
+        @Expect(access("test_fj_notnull1.txt", Int32(0)), Int32(-1))
+    }
 }

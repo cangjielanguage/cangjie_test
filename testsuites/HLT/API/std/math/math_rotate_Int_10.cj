@@ -7,57 +7,46 @@
  */
 
 // LEVEL: 1
-// DEPENDENCE: caserunner.cj
-// EXEC: %compiler %cmp_opt %f caserunner.cj -o %output
-// RUN-EXEC-PIPE: %run %run_opt %output %run_args | compare %f
-// ASSERT: scan-not AssertionError
-// ASSERT: scan-not Exception
-import std.math.*
 
-main() {
-    CaseRunner<Int8>().runCases(
-        [
-            (rotate(Int8(64), Int8(0)), Int8(64)),
-            (rotate(Int8(0b01000000), Int8(0)), Int8(64)),
-            (rotate(Int8(64), Int8(-0)), Int8(64)),
-            (rotate(Int8(0b01000000), Int8(-0)), Int8(64)),
-            (rotate(Int8(-64), Int8(0)), Int8(-64)),
-            (rotate(Int8(-64), Int8(-0)), Int8(-64))
-        ],
-        description: "public func rotate(num: Int8, d: Int8): Int8"
-    )
-    CaseRunner<Int16>().runCases(
-        [
-            (rotate(Int16(32367), Int8(0)), Int16(32367)),
-            (rotate(Int16(0b0111111001101111), Int8(0)), Int16(32367)),
-            (rotate(Int16(32367), Int8(-0)), Int16(32367)),
-            (rotate(Int16(0b0111111001101111), Int8(-0)), Int16(32367)), //注意二进制不能表示负数
-            (rotate(Int16(-32367), Int8(0)), Int16(-32367)),
-            (rotate(Int16(-32367), Int8(-0)), Int16(-32367))
-        ],
-        description: "public func rotate(num: Int16, d: Int8): Int16"
-    )
-    CaseRunner<Int32>().runCases(
-        [
-            (rotate(Int32(1073741824), Int8(0)), Int32(1073741824)),
-            (rotate(Int32(0b01000000000000000000000000000000), Int8(0)), Int32(1073741824)),
-            (rotate(Int32(1073741824), Int8(-0)), Int32(1073741824)),
-            (rotate(Int32(0b01000000000000000000000000000000), Int8(-0)), Int32(1073741824)), //注意二进制不能表示负数
-            (rotate(Int32(-1073741824), Int8(0)), Int32(-1073741824)),
-            (rotate(Int32(-1073741824), Int8(-0)), Int32(-1073741824))
-        ],
-        description: "public func rotate(num: Int32, d: Int8): Int32"
-    )
-    CaseRunner<Int64>().runCases(
-        [
-            (rotate(Int64(4611686018427387904), Int8(0)), Int64(4611686018427387904)),
-            (rotate(Int64(0b0100000000000000000000000000000000000000000000000000000000000000), Int8(0)), Int64(4611686018427387904)),
-            (rotate(Int64(4611686018427387904), Int8(-0)), Int64(4611686018427387904)),
-            (rotate(Int64(0b0100000000000000000000000000000000000000000000000000000000000000), Int8(-0)), Int64(4611686018427387904)),
-            (rotate(Int64(-4611686018427387904), Int8(0)), Int64(-4611686018427387904)),
-            (rotate(Int64(-4611686018427387904), Int8(-0)), Int64(-4611686018427387904))
-        ],
-        description: "public func rotate(num: Int64, d: Int8): Int64"
-    )
-    return 0
+// EXEC: %compiler %cmp_opt %f %cmp_utest_opt -o %output
+// RUN-EXEC: %run %run_opt %output %run_utest_opt %run_args
+import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+@Test
+public class Test_math_rotate_Int_10 {
+    @TestCase
+    func case01(): Unit {
+
+            // Scenario: public func rotate(num: Int8, d: Int8): Int8
+        @Expect(rotate(Int8(64), Int8(0)), Int8(64))
+        @Expect(rotate(Int8(0b01000000), Int8(0)), Int8(64))
+        @Expect(rotate(Int8(64), Int8(-0)), Int8(64))
+        @Expect(rotate(Int8(0b01000000), Int8(-0)), Int8(64))
+        @Expect(rotate(Int8(-64), Int8(0)), Int8(-64))
+        @Expect(rotate(Int8(-64), Int8(-0)), Int8(-64))
+            // Scenario: public func rotate(num: Int16, d: Int8): Int16
+        @Expect(rotate(Int16(32367), Int8(0)), Int16(32367))
+        @Expect(rotate(Int16(0b0111111001101111), Int8(0)), Int16(32367))
+        @Expect(rotate(Int16(32367), Int8(-0)), Int16(32367))
+        @Expect(rotate(Int16(0b0111111001101111), Int8(-0)), Int16(32367))
+        //注意二进制不能表示负数
+        @Expect(rotate(Int16(-32367), Int8(0)), Int16(-32367))
+        @Expect(rotate(Int16(-32367), Int8(-0)), Int16(-32367))
+            // Scenario: public func rotate(num: Int32, d: Int8): Int32
+        @Expect(rotate(Int32(1073741824), Int8(0)), Int32(1073741824))
+        @Expect(rotate(Int32(0b01000000000000000000000000000000), Int8(0)), Int32(1073741824))
+        @Expect(rotate(Int32(1073741824), Int8(-0)), Int32(1073741824))
+        @Expect(rotate(Int32(0b01000000000000000000000000000000), Int8(-0)), Int32(1073741824))
+        //注意二进制不能表示负数
+        @Expect(rotate(Int32(-1073741824), Int8(0)), Int32(-1073741824))
+        @Expect(rotate(Int32(-1073741824), Int8(-0)), Int32(-1073741824))
+            // Scenario: public func rotate(num: Int64, d: Int8): Int64
+        @Expect(rotate(Int64(4611686018427387904), Int8(0)), Int64(4611686018427387904))
+        @Expect(rotate(Int64(0b0100000000000000000000000000000000000000000000000000000000000000), Int8(0)), Int64(4611686018427387904))
+        @Expect(rotate(Int64(4611686018427387904), Int8(-0)), Int64(4611686018427387904))
+        @Expect(rotate(Int64(0b0100000000000000000000000000000000000000000000000000000000000000), Int8(-0)), Int64(4611686018427387904))
+        @Expect(rotate(Int64(-4611686018427387904), Int8(0)), Int64(-4611686018427387904))
+        @Expect(rotate(Int64(-4611686018427387904), Int8(-0)), Int64(-4611686018427387904))
+    }
 }

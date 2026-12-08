@@ -164,6 +164,9 @@ API/stdx/aspect_cj
 # TlsSocket.server(KeylessTlsServerConfig) 永不返回（探针验证，与用例回调无关），待 stdx 修复后恢复
 API/net/TLS_new/KeylessTlsServerConfig/test_KeylessTlsServerConfig.cj
 
+# https://gitcode.com/Cangjie/cangjie_runtime/issues/1269
+API/std/runtime/gc_setgcthreadhold/test_dumpHeapData.cj
+
 # https://gitcode.com/Cangjie/cangjie_stdx/issues/566
 API/stdx/contract/testD_class/TC-D-09_init_reads_member_rejected.cj
 API/stdx/contract/testD_class/TC-D-10_init_calls_member_rejected.cj

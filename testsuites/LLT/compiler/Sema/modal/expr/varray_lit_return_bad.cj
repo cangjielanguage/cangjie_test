@@ -22,5 +22,6 @@ func varrayReturnInternal(): VArray<P, $2> @local! {
 
 main() {}
 
-// ASSERT: scan-2 "DiagKind": "sema_internal_local_return",
+// ASSERT: scan-1 "DiagKind": "sema_mismatched_types",
+// ASSERT: scan-1 "DiagKind": "sema_internal_local_return",
 // ASSERT: scan "Errors": 2,

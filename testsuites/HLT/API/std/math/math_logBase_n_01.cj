@@ -7,37 +7,30 @@
  */
 
 // LEVEL: 1
-// DEPENDENCE: caserunner.cj
-// EXEC: %compiler %cmp_opt %f caserunner.cj -o %output
-// RUN-EXEC-PIPE: %run %run_opt %output %run_args | compare %f
-// ASSERT: scan-not AssertionError
-// ASSERT: scan-not Exception
+// DEPENDENCE: common.cj
+// EXEC: %compiler %cmp_opt %f common.cj %cmp_utest_opt -o %output
+// RUN-EXEC: %run %run_opt %output %run_utest_opt %run_args
 import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+@Test
+public class Test_math_logBase_n_01 {
+    @TestCase
+    func case01(): Unit {
 
-main() {
-    CaseRunner<Float16>().runCases(
-        [
-            //x是正小数，y取正小数
-            (logBase(Float16(2.718281), Float16(7.389056)), Float16(0.5), Float16(0.15)),
-            //x是正小数，y取正整数
-            (logBase(Float16(2.718281), Float16(4)), Float16(0.721348), Float16(0.15)),
-            //x是正整数，y取正小数
-            (logBase(Float16(4), Float16(2.718281)), Float16(1.386294), Float16(0.15)),
-            //x是正整数，y取正整数
-            (logBase(Float16(2), Float16(2)), Float16(1), Float16(0.001))
-        ],
-        description: "入参是正数"
-    )
-    CaseRunner<Float16>().runCases(
-        [
-            (logBase(inf16, Float16(7.389056)), inf16, Float16(0.15)),
-            (logBase(Float16(2.718281), inf16), Float16(0), Float16(0.15))
-        ],
-        description: "入参存在一个是inf16"
-    )
-    CaseRunner<Bool>().runCasesTrue(
-        [logBase(inf16, inf16).isNaN()],
-        description: "入参两个都是inf"
-    )
-    return 0
+            // Scenario: 入参是正数
+        //x是正小数，y取正小数
+        @Expect(logBase(Float16(2.718281), Float16(7.389056)), Float16(0.5), delta: Float16(0.15))
+        //x是正小数，y取正整数
+        @Expect(logBase(Float16(2.718281), Float16(4)), Float16(0.721348), delta: Float16(0.15))
+        //x是正整数，y取正小数
+        @Expect(logBase(Float16(4), Float16(2.718281)), Float16(1.386294), delta: Float16(0.15))
+        //x是正整数，y取正整数
+        @Expect(logBase(Float16(2), Float16(2)), Float16(1), delta: Float16(0.001))
+            // Scenario: 入参存在一个是inf16
+        @Expect(logBase(inf16, Float16(7.389056)), inf16)
+        @Expect(logBase(Float16(2.718281), inf16), Float16(0), delta: Float16(0.15))
+            // Scenario: 入参两个都是inf
+        @Expect(logBase(inf16, inf16).isNaN(), true)
+    }
 }

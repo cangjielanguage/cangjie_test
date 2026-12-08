@@ -7,117 +7,101 @@
  */
 
 // LEVEL: 0
-// DEPENDENCE: caserunner.cj test_fj.txt test_fj_notnull.txt
-// (!target_win) EXEC-PIPE: %compiler %cmp_opt caserunner.cj -o %output %f
-// (!target_win) RUN-EXEC-PIPE: %run %run_opt %output %run_args | compare %f
-// (!target_win) ASSERT: scan-not AssertionError
+// DEPENDENCE: test_fj.txt test_fj_notnull.txt
+// (!target_win) EXEC: %compiler %cmp_opt -o %output %f %cmp_utest_opt
+// (!target_win) RUN-EXEC: %run %run_opt %output %run_utest_opt %run_args
 import std.posix.*
+import std.unittest.*
+import std.unittest.testmacro.*
+@Test
+public class Test_os_faccessat {
+    @TestCase
+    func case01(): Unit {
 
-main(): Int64 {
-    var op = `open`("test_fj.txt", O_NOCTTY)
-    CaseRunner<Int32>().runCases(
-        [
-            (faccessat(op, "test_fj.txt", Int32(S_IRUSR), Int32(S_IRUSR)), Int32(-1)),
-            (faccessat(op, "test_fj.txt", Int32(S_IWUSR), Int32(S_IWUSR)), Int32(-1)),
-            (faccessat(op, "test_fj.txt", Int32(S_IXUSR), Int32(S_IXUSR)), Int32(-1)),
-            (faccessat(op, "test_fj.txt", Int32(S_IRWXU), Int32(S_IRWXU)), Int32(-1)),
-            (faccessat(op, "test_fj.txt", Int32(S_IRGRP), Int32(S_IRGRP)), Int32(-1)),
-            (faccessat(op, "test_fj.txt", Int32(S_IWGRP), Int32(S_IWGRP)), Int32(-1)),
-            (faccessat(op, "test_fj.txt", Int32(S_IXGRP), Int32(S_IXGRP)), Int32(-1)),
-            (faccessat(op, "test_fj.txt", Int32(S_IWUSR), Int32(S_IWUSR)), Int32(-1)),
-            (faccessat(op, "test_fj.txt", Int32(S_IRWXG), Int32(S_IRWXG)), Int32(-1)),
-            (faccessat(op, "test_fj.txt", Int32(S_IWOTH), Int32(S_IWOTH)), Int32(-1)),
-            (faccessat(op, "test_fj.txt", Int32(S_IXOTH), Int32(S_IXOTH)), Int32(-1)),
-            (faccessat(op, "test_fj.txt", Int32(S_IRWXO), Int32(S_IRWXO)), Int32(-1)),
-            (faccessat(op, "test_fj.txt", Int32(S_IXOTH), Int32(S_IRWXO)), Int32(-1)),
-            (faccessat(op, "test_fj.txt", Int32(S_IXOTH), Int32(S_IRWXO)), Int32(-1)),
-            (faccessat(op, "", Int32(S_IXOTH), Int32(S_IRWXO)), Int32(-1))
-        ],
-        description: "test case 1"
-    )
-    var op1 = `open`("", O_RDONLY)
-    CaseRunner<Int32>().runCases(
-        [
-            (faccessat(op1, "test_fj.txt", Int32(S_IRUSR), Int32(S_IRUSR)), Int32(-1)),
-            (faccessat(op1, "test_fj.txt", Int32(S_IWUSR), Int32(S_IWUSR)), Int32(-1)),
-            (faccessat(op1, "test_fj.txt", Int32(S_IXUSR), Int32(S_IXUSR)), Int32(-1)),
-            (faccessat(op1, "test_fj.txt", Int32(S_IRWXU), Int32(S_IRWXU)), Int32(-1)),
-            (faccessat(op1, "test_fj.txt", Int32(S_IRGRP), Int32(S_IRGRP)), Int32(-1)),
-            (faccessat(op1, "test_fj.txt", Int32(S_IWGRP), Int32(S_IWGRP)), Int32(-1)),
-            (faccessat(op1, "test_fj.txt", Int32(S_IXGRP), Int32(S_IXGRP)), Int32(-1)),
-            (faccessat(op1, "test_fj.txt", Int32(S_IWUSR), Int32(S_IWUSR)), Int32(-1)),
-            (faccessat(op1, "test_fj.txt", Int32(S_IRWXG), Int32(S_IRWXG)), Int32(-1)),
-            (faccessat(op1, "test_fj.txt", Int32(S_IWOTH), Int32(S_IWOTH)), Int32(-1)),
-            (faccessat(op1, "test_fj.txt", Int32(S_IXOTH), Int32(S_IXOTH)), Int32(-1)),
-            (faccessat(op1, "test_fj.txt", Int32(S_IRWXO), Int32(S_IRWXO)), Int32(-1)),
-            (faccessat(op1, "test_fj.txt", Int32(S_IXOTH), Int32(S_IRWXO)), Int32(-1)),
-            (faccessat(op1, "test_fj.txt", Int32(S_IXOTH), Int32(S_IRWXO)), Int32(-1)),
-            (faccessat(op1, "", Int32(S_IXOTH), Int32(S_IRWXO)), Int32(-1))
-        ],
-        description: "test case 2"
-    )
-    var op2 = `open`("test_fj_notnull.txt", O_TRUNC)
-    CaseRunner<Int32>().runCases(
-        [
-            (faccessat(op2, "test_fj_notnull.txt", Int32(S_IRUSR), Int32(S_IRUSR)), Int32(-1)),
-            (faccessat(op2, "test_fj_notnull.txt", Int32(S_IWUSR), Int32(S_IWUSR)), Int32(-1)),
-            (faccessat(op2, "test_fj_notnull.txt", Int32(S_IXUSR), Int32(S_IXUSR)), Int32(-1)),
-            (faccessat(op2, "test_fj_notnull.txt", Int32(S_IRWXU), Int32(S_IRWXU)), Int32(-1)),
-            (faccessat(op2, "test_fj_notnull.txt", Int32(S_IRGRP), Int32(S_IRGRP)), Int32(-1)),
-            (faccessat(op2, "test_fj_notnull.txt", Int32(S_IWGRP), Int32(S_IWGRP)), Int32(-1)),
-            (faccessat(op2, "test_fj_notnull.txt", Int32(S_IXGRP), Int32(S_IXGRP)), Int32(-1)),
-            (faccessat(op2, "test_fj_notnull.txt", Int32(S_IWUSR), Int32(S_IWUSR)), Int32(-1)),
-            (faccessat(op2, "test_fj_notnull.txt", Int32(S_IRWXG), Int32(S_IRWXG)), Int32(-1)),
-            (faccessat(op2, "test_fj_notnull.txt", Int32(S_IWOTH), Int32(S_IWOTH)), Int32(-1)),
-            (faccessat(op2, "test_fj_notnull.txt", Int32(S_IXOTH), Int32(S_IXOTH)), Int32(-1)),
-            (faccessat(op2, "test_fj_notnull.txt", Int32(S_IRWXO), Int32(S_IRWXO)), Int32(-1)),
-            (faccessat(op2, "test_fj_notnull.txt", Int32(S_IXOTH), Int32(S_IRWXO)), Int32(-1)),
-            (faccessat(op2, "test_fj_notnull.txt", Int32(S_IXOTH), Int32(S_IRWXO)), Int32(-1)),
-            (faccessat(op2, "", Int32(S_IXOTH), Int32(S_IRWXO)), Int32(-1))
-        ],
-        description: "test case 3"
-    )
-    var op3 = `open`("test_fj1.txt", O_TRUNC)
-    CaseRunner<Int32>().runCases(
-        [
-            (faccessat(op3, "test_fj_notnull.txt", Int32(S_IRUSR), Int32(S_IRUSR)), Int32(-1)),
-            (faccessat(op3, "test_fj_notnull.txt", Int32(S_IWUSR), Int32(S_IWUSR)), Int32(-1)),
-            (faccessat(op3, "test_fj_notnull.txt", Int32(S_IXUSR), Int32(S_IXUSR)), Int32(-1)),
-            (faccessat(op3, "test_fj_notnull.txt", Int32(S_IRWXU), Int32(S_IRWXU)), Int32(-1)),
-            (faccessat(op3, "test_fj_notnull.txt", Int32(S_IRGRP), Int32(S_IRGRP)), Int32(-1)),
-            (faccessat(op3, "test_fj_notnull.txt", Int32(S_IWGRP), Int32(S_IWGRP)), Int32(-1)),
-            (faccessat(op3, "test_fj_notnull.txt", Int32(S_IXGRP), Int32(S_IXGRP)), Int32(-1)),
-            (faccessat(op3, "test_fj_notnull.txt", Int32(S_IWUSR), Int32(S_IWUSR)), Int32(-1)),
-            (faccessat(op3, "test_fj_notnull.txt", Int32(S_IRWXG), Int32(S_IRWXG)), Int32(-1)),
-            (faccessat(op3, "test_fj_notnull.txt", Int32(S_IWOTH), Int32(S_IWOTH)), Int32(-1)),
-            (faccessat(op3, "test_fj_notnull.txt", Int32(S_IXOTH), Int32(S_IXOTH)), Int32(-1)),
-            (faccessat(op3, "test_fj_notnull.txt", Int32(S_IRWXO), Int32(S_IRWXO)), Int32(-1)),
-            (faccessat(op3, "test_fj_notnull.txt", Int32(S_IXOTH), Int32(S_IRWXO)), Int32(-1)),
-            (faccessat(op3, "test_fj_notnull.txt", Int32(S_IXOTH), Int32(S_IRWXO)), Int32(-1)),
-            (faccessat(op3, "", Int32(S_IXOTH), Int32(S_IRWXO)), Int32(-1))
-        ],
-        description: "test case 4"
-    )
-    var op4 = `open`("test_fj_notnull.txt", O_TRUNC)
-    CaseRunner<Int32>().runCases(
-        [
-            (faccessat(op4, "test_fj1.txt", Int32(S_IRUSR), Int32(S_IRUSR)), Int32(-1)),
-            (faccessat(op4, "test_fj1.txt", Int32(S_IWUSR), Int32(S_IWUSR)), Int32(-1)),
-            (faccessat(op4, "test_fj1.txt", Int32(S_IXUSR), Int32(S_IXUSR)), Int32(-1)),
-            (faccessat(op4, "test_fj1.txt", Int32(S_IRWXU), Int32(S_IRWXU)), Int32(-1)),
-            (faccessat(op4, "test_fj1.txt", Int32(S_IRGRP), Int32(S_IRGRP)), Int32(-1)),
-            (faccessat(op4, "test_fj1.txt", Int32(S_IWGRP), Int32(S_IWGRP)), Int32(-1)),
-            (faccessat(op4, "test_fj1.txt", Int32(S_IXGRP), Int32(S_IXGRP)), Int32(-1)),
-            (faccessat(op4, "test_fj1.txt", Int32(S_IWUSR), Int32(S_IWUSR)), Int32(-1)),
-            (faccessat(op4, "test_fj1.txt", Int32(S_IRWXG), Int32(S_IRWXG)), Int32(-1)),
-            (faccessat(op4, "test_fj1.txt", Int32(S_IWOTH), Int32(S_IWOTH)), Int32(-1)),
-            (faccessat(op4, "test_fj1.txt", Int32(S_IXOTH), Int32(S_IXOTH)), Int32(-1)),
-            (faccessat(op4, "test_fj1.txt", Int32(S_IRWXO), Int32(S_IRWXO)), Int32(-1)),
-            (faccessat(op4, "test_fj1.txt", Int32(S_IXOTH), Int32(S_IRWXO)), Int32(-1)),
-            (faccessat(op4, "test_fj1.txt", Int32(S_IXOTH), Int32(S_IRWXO)), Int32(-1)),
-            (faccessat(op4, "", Int32(S_IXOTH), Int32(S_IRWXO)), Int32(-1))
-        ],
-        description: "test case 5"
-    )
-    return 0
+        var op = `open`("test_fj.txt", O_NOCTTY)
+            // Scenario: test case 1
+        @Expect(faccessat(op, "test_fj.txt", Int32(S_IRUSR), Int32(S_IRUSR)), Int32(-1))
+        @Expect(faccessat(op, "test_fj.txt", Int32(S_IWUSR), Int32(S_IWUSR)), Int32(-1))
+        @Expect(faccessat(op, "test_fj.txt", Int32(S_IXUSR), Int32(S_IXUSR)), Int32(-1))
+        @Expect(faccessat(op, "test_fj.txt", Int32(S_IRWXU), Int32(S_IRWXU)), Int32(-1))
+        @Expect(faccessat(op, "test_fj.txt", Int32(S_IRGRP), Int32(S_IRGRP)), Int32(-1))
+        @Expect(faccessat(op, "test_fj.txt", Int32(S_IWGRP), Int32(S_IWGRP)), Int32(-1))
+        @Expect(faccessat(op, "test_fj.txt", Int32(S_IXGRP), Int32(S_IXGRP)), Int32(-1))
+        @Expect(faccessat(op, "test_fj.txt", Int32(S_IWUSR), Int32(S_IWUSR)), Int32(-1))
+        @Expect(faccessat(op, "test_fj.txt", Int32(S_IRWXG), Int32(S_IRWXG)), Int32(-1))
+        @Expect(faccessat(op, "test_fj.txt", Int32(S_IWOTH), Int32(S_IWOTH)), Int32(-1))
+        @Expect(faccessat(op, "test_fj.txt", Int32(S_IXOTH), Int32(S_IXOTH)), Int32(-1))
+        @Expect(faccessat(op, "test_fj.txt", Int32(S_IRWXO), Int32(S_IRWXO)), Int32(-1))
+        @Expect(faccessat(op, "test_fj.txt", Int32(S_IXOTH), Int32(S_IRWXO)), Int32(-1))
+        @Expect(faccessat(op, "test_fj.txt", Int32(S_IXOTH), Int32(S_IRWXO)), Int32(-1))
+        @Expect(faccessat(op, "", Int32(S_IXOTH), Int32(S_IRWXO)), Int32(-1))
+        var op1 = `open`("", O_RDONLY)
+            // Scenario: test case 2
+        @Expect(faccessat(op1, "test_fj.txt", Int32(S_IRUSR), Int32(S_IRUSR)), Int32(-1))
+        @Expect(faccessat(op1, "test_fj.txt", Int32(S_IWUSR), Int32(S_IWUSR)), Int32(-1))
+        @Expect(faccessat(op1, "test_fj.txt", Int32(S_IXUSR), Int32(S_IXUSR)), Int32(-1))
+        @Expect(faccessat(op1, "test_fj.txt", Int32(S_IRWXU), Int32(S_IRWXU)), Int32(-1))
+        @Expect(faccessat(op1, "test_fj.txt", Int32(S_IRGRP), Int32(S_IRGRP)), Int32(-1))
+        @Expect(faccessat(op1, "test_fj.txt", Int32(S_IWGRP), Int32(S_IWGRP)), Int32(-1))
+        @Expect(faccessat(op1, "test_fj.txt", Int32(S_IXGRP), Int32(S_IXGRP)), Int32(-1))
+        @Expect(faccessat(op1, "test_fj.txt", Int32(S_IWUSR), Int32(S_IWUSR)), Int32(-1))
+        @Expect(faccessat(op1, "test_fj.txt", Int32(S_IRWXG), Int32(S_IRWXG)), Int32(-1))
+        @Expect(faccessat(op1, "test_fj.txt", Int32(S_IWOTH), Int32(S_IWOTH)), Int32(-1))
+        @Expect(faccessat(op1, "test_fj.txt", Int32(S_IXOTH), Int32(S_IXOTH)), Int32(-1))
+        @Expect(faccessat(op1, "test_fj.txt", Int32(S_IRWXO), Int32(S_IRWXO)), Int32(-1))
+        @Expect(faccessat(op1, "test_fj.txt", Int32(S_IXOTH), Int32(S_IRWXO)), Int32(-1))
+        @Expect(faccessat(op1, "test_fj.txt", Int32(S_IXOTH), Int32(S_IRWXO)), Int32(-1))
+        @Expect(faccessat(op1, "", Int32(S_IXOTH), Int32(S_IRWXO)), Int32(-1))
+        var op2 = `open`("test_fj_notnull.txt", O_TRUNC)
+            // Scenario: test case 3
+        @Expect(faccessat(op2, "test_fj_notnull.txt", Int32(S_IRUSR), Int32(S_IRUSR)), Int32(-1))
+        @Expect(faccessat(op2, "test_fj_notnull.txt", Int32(S_IWUSR), Int32(S_IWUSR)), Int32(-1))
+        @Expect(faccessat(op2, "test_fj_notnull.txt", Int32(S_IXUSR), Int32(S_IXUSR)), Int32(-1))
+        @Expect(faccessat(op2, "test_fj_notnull.txt", Int32(S_IRWXU), Int32(S_IRWXU)), Int32(-1))
+        @Expect(faccessat(op2, "test_fj_notnull.txt", Int32(S_IRGRP), Int32(S_IRGRP)), Int32(-1))
+        @Expect(faccessat(op2, "test_fj_notnull.txt", Int32(S_IWGRP), Int32(S_IWGRP)), Int32(-1))
+        @Expect(faccessat(op2, "test_fj_notnull.txt", Int32(S_IXGRP), Int32(S_IXGRP)), Int32(-1))
+        @Expect(faccessat(op2, "test_fj_notnull.txt", Int32(S_IWUSR), Int32(S_IWUSR)), Int32(-1))
+        @Expect(faccessat(op2, "test_fj_notnull.txt", Int32(S_IRWXG), Int32(S_IRWXG)), Int32(-1))
+        @Expect(faccessat(op2, "test_fj_notnull.txt", Int32(S_IWOTH), Int32(S_IWOTH)), Int32(-1))
+        @Expect(faccessat(op2, "test_fj_notnull.txt", Int32(S_IXOTH), Int32(S_IXOTH)), Int32(-1))
+        @Expect(faccessat(op2, "test_fj_notnull.txt", Int32(S_IRWXO), Int32(S_IRWXO)), Int32(-1))
+        @Expect(faccessat(op2, "test_fj_notnull.txt", Int32(S_IXOTH), Int32(S_IRWXO)), Int32(-1))
+        @Expect(faccessat(op2, "test_fj_notnull.txt", Int32(S_IXOTH), Int32(S_IRWXO)), Int32(-1))
+        @Expect(faccessat(op2, "", Int32(S_IXOTH), Int32(S_IRWXO)), Int32(-1))
+        var op3 = `open`("test_fj1.txt", O_TRUNC)
+            // Scenario: test case 4
+        @Expect(faccessat(op3, "test_fj_notnull.txt", Int32(S_IRUSR), Int32(S_IRUSR)), Int32(-1))
+        @Expect(faccessat(op3, "test_fj_notnull.txt", Int32(S_IWUSR), Int32(S_IWUSR)), Int32(-1))
+        @Expect(faccessat(op3, "test_fj_notnull.txt", Int32(S_IXUSR), Int32(S_IXUSR)), Int32(-1))
+        @Expect(faccessat(op3, "test_fj_notnull.txt", Int32(S_IRWXU), Int32(S_IRWXU)), Int32(-1))
+        @Expect(faccessat(op3, "test_fj_notnull.txt", Int32(S_IRGRP), Int32(S_IRGRP)), Int32(-1))
+        @Expect(faccessat(op3, "test_fj_notnull.txt", Int32(S_IWGRP), Int32(S_IWGRP)), Int32(-1))
+        @Expect(faccessat(op3, "test_fj_notnull.txt", Int32(S_IXGRP), Int32(S_IXGRP)), Int32(-1))
+        @Expect(faccessat(op3, "test_fj_notnull.txt", Int32(S_IWUSR), Int32(S_IWUSR)), Int32(-1))
+        @Expect(faccessat(op3, "test_fj_notnull.txt", Int32(S_IRWXG), Int32(S_IRWXG)), Int32(-1))
+        @Expect(faccessat(op3, "test_fj_notnull.txt", Int32(S_IWOTH), Int32(S_IWOTH)), Int32(-1))
+        @Expect(faccessat(op3, "test_fj_notnull.txt", Int32(S_IXOTH), Int32(S_IXOTH)), Int32(-1))
+        @Expect(faccessat(op3, "test_fj_notnull.txt", Int32(S_IRWXO), Int32(S_IRWXO)), Int32(-1))
+        @Expect(faccessat(op3, "test_fj_notnull.txt", Int32(S_IXOTH), Int32(S_IRWXO)), Int32(-1))
+        @Expect(faccessat(op3, "test_fj_notnull.txt", Int32(S_IXOTH), Int32(S_IRWXO)), Int32(-1))
+        @Expect(faccessat(op3, "", Int32(S_IXOTH), Int32(S_IRWXO)), Int32(-1))
+        var op4 = `open`("test_fj_notnull.txt", O_TRUNC)
+            // Scenario: test case 5
+        @Expect(faccessat(op4, "test_fj1.txt", Int32(S_IRUSR), Int32(S_IRUSR)), Int32(-1))
+        @Expect(faccessat(op4, "test_fj1.txt", Int32(S_IWUSR), Int32(S_IWUSR)), Int32(-1))
+        @Expect(faccessat(op4, "test_fj1.txt", Int32(S_IXUSR), Int32(S_IXUSR)), Int32(-1))
+        @Expect(faccessat(op4, "test_fj1.txt", Int32(S_IRWXU), Int32(S_IRWXU)), Int32(-1))
+        @Expect(faccessat(op4, "test_fj1.txt", Int32(S_IRGRP), Int32(S_IRGRP)), Int32(-1))
+        @Expect(faccessat(op4, "test_fj1.txt", Int32(S_IWGRP), Int32(S_IWGRP)), Int32(-1))
+        @Expect(faccessat(op4, "test_fj1.txt", Int32(S_IXGRP), Int32(S_IXGRP)), Int32(-1))
+        @Expect(faccessat(op4, "test_fj1.txt", Int32(S_IWUSR), Int32(S_IWUSR)), Int32(-1))
+        @Expect(faccessat(op4, "test_fj1.txt", Int32(S_IRWXG), Int32(S_IRWXG)), Int32(-1))
+        @Expect(faccessat(op4, "test_fj1.txt", Int32(S_IWOTH), Int32(S_IWOTH)), Int32(-1))
+        @Expect(faccessat(op4, "test_fj1.txt", Int32(S_IXOTH), Int32(S_IXOTH)), Int32(-1))
+        @Expect(faccessat(op4, "test_fj1.txt", Int32(S_IRWXO), Int32(S_IRWXO)), Int32(-1))
+        @Expect(faccessat(op4, "test_fj1.txt", Int32(S_IXOTH), Int32(S_IRWXO)), Int32(-1))
+        @Expect(faccessat(op4, "test_fj1.txt", Int32(S_IXOTH), Int32(S_IRWXO)), Int32(-1))
+        @Expect(faccessat(op4, "", Int32(S_IXOTH), Int32(S_IRWXO)), Int32(-1))
+    }
 }

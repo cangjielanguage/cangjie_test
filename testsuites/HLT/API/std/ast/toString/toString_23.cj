@@ -9,8 +9,8 @@
 // LEVEL: 1
 // DEPENDENCE: stringFile.cj
 // EXEC: %compiler %cmp_opt %f -o %output
-// （not Windows）RUN-EXEC-PIPE: %run %run_opt %output %run_args 2>&1| compare %f
-// （Windows）RUN-EXEC-PIPE: %run %run_opt %output %run_args 2>&1 1>result.txt && dos2unix result.txt && cat result.txt | compare %f
+// (not Windows) RUN-EXEC-PIPE: %run %run_opt %output %run_args 2>&1| compare %f
+// (Windows) RUN-EXEC-PIPE: %run %run_opt %output %run_args 2>&1 1>result.txt && dos2unix result.txt && cat result.txt | compare %f
 
 import std.fs.*
 import std.io.*
@@ -52,8 +52,8 @@ public func readfromFile(path: Path): String {
 Hello,
 Cangjie
 Lang#"##
-"""
+'''
 Hello,
-Cangjie\\"""
+Cangjie\\'''
 ###"#asdfaf"#"###
- */
+*/

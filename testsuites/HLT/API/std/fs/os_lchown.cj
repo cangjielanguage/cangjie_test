@@ -7,7 +7,7 @@
  */
 
 // LEVEL: 0
-// DEPENDENCE: caserunner.cj test_fj.txt test_fj_notnull.txt
+// DEPENDENCE: test_fj.txt test_fj_notnull.txt
 // (!target_win) EXEC-PIPE: %compiler %cmp_opt -o %output %f
 // (!target_win) RUN-EXEC-PIPE: %run %run_opt %output %run_args
 

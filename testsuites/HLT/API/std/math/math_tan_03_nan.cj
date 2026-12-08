@@ -7,24 +7,23 @@
  */
 
 // LEVEL: 1
-// DEPENDENCE: caserunner.cj
-// EXEC: %compiler %cmp_opt %f caserunner.cj -o %output
-// RUN-EXEC-PIPE: %run %run_opt %output %run_args | compare %f
-// ASSERT: scan-not AssertionError
-// ASSERT: scan-not Exception
+// DEPENDENCE: common.cj
+// EXEC: %compiler %cmp_opt %f common.cj %cmp_utest_opt -o %output
+// RUN-EXEC: %run %run_opt %output %run_utest_opt %run_args
 import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+@Test
+public class Test_math_tan_03_nan {
+    @TestCase
+    func case01(): Unit {
 
-main() {
-    CaseRunner<Bool>().runCasesTrue(
-        [
-            tan(nan16).isNaN(),
-            tan(-nan16).isNaN(),
-            tan(nan32).isNaN(),
-            tan(-nan32).isNaN(),
-            tan(nan64).isNaN(),
-            tan(-nan64).isNaN()
-        ],
-        description: "入参是nan，返回nan"
-    )
-    return 0
+            // Scenario: 入参是nan，返回nan
+        @Expect(tan(nan16).isNaN(), true)
+        @Expect(tan(-nan16).isNaN(), true)
+        @Expect(tan(nan32).isNaN(), true)
+        @Expect(tan(-nan32).isNaN(), true)
+        @Expect(tan(nan64).isNaN(), true)
+        @Expect(tan(-nan64).isNaN(), true)
+    }
 }

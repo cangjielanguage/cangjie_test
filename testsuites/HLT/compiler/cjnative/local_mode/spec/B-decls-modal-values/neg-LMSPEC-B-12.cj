@@ -8,14 +8,14 @@
 
 // LEVEL: 0
 // EXEC-PIPE-1: %compiler %cmp_opt --experimental --enable-local-mode %f -o %output  2>&1 | compare %f
-// ASSERT: scan cannot assign internal @local! to expression of 'external Struct-String @local!' type
+// ASSERT: scan cannot assign internal @local! expression to expression of 'external Struct-String @local!' type
 
 // neg-LMSPEC-B-12: An internal local! right-hand side assigned to an external left-hand side is rejected
 // Intent: Pin that assigning an internal local! value (declared in the body) to an external local! parameter's field is forbidden outside exclave — the internal object would outlive its region through the caller-visible field — so a.name = newName fails to compile; acceptance turns this case red.
 // Steps:
 //   1. Declare: Person with a local! ctor, modify(a: Person @ local!) holding newName: String @ local! declared in the body.
 //   2. Trigger: a.name = newName inside modify (no exclave wrapper).
-//   3. Assert: compile must fail, scan "cannot assign internal @local! to expression of 'external Struct-String @local!' type".
+//   3. Assert: compile must fail, scan "cannot assign internal @local! expression to expression of 'external Struct-String @local!' type".
 
 class Person {
     var name: String = "n"

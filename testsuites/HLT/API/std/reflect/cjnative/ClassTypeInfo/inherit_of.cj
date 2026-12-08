@@ -8,7 +8,7 @@
 
 // LEVEL: 2
 // EXEC: %compiler %cmp_opt %f -o %output %cmp_utest_opt
-// RUN-EXEC: %run %run_opt %output %run_args
+// RUN-EXEC: %run %run_opt %output %run_utest_opt %run_args
 
 import std.reflect.*
 

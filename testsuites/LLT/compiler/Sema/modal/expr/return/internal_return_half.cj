@@ -21,8 +21,25 @@ exclave func bar(): F@local? {
     return c
 }
 
+class CD {
+    var v: Int64 = 0
+    init(x: Int64) { v = x }
+}
+func ff(): CD @ local? {
+    CD(1)
+}
+
+class D<T> {
+    init(_: T) { }
+}
+func g(): Any @local? {
+    D("haha")
+}
+
 main() {
     foo()
     bar()
+    ff()
+    g()
     0
 }

@@ -22,6 +22,6 @@ func matchInternal(n: Int64): String @local! {
 
 main() {}
 
-// ASSERT: scan-1 "DiagKind": "sema_bad_local_assignment",
+// ASSERT: scan-1 "DiagKind": "sema_mismatched_types",
 // ASSERT: scan-1 "DiagKind": "sema_internal_local_return",
 // ASSERT: scan "Errors": 2,

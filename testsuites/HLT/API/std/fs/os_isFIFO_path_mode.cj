@@ -7,24 +7,24 @@
  */
 
 // LEVEL: 0
-// DEPENDENCE: caserunner.cj a
-// (not Windows) EXEC-PIPE: %compiler %cmp_opt caserunner.cj -o %output %f
-// (not Windows) EXEC-PIPE: mkfifo test_fifo
-// (not Windows) RUN-EXEC-PIPE: %run %run_opt %output %run_args | compare %f
-// (not Windows) ASSERT: scan-not AssertionError
+// DEPENDENCE: a
+// (not Windows) EXEC: %compiler %cmp_opt -o %output %f %cmp_utest_opt
+// (not Windows) EXEC: mkfifo test_fifo
+// (not Windows) RUN-EXEC: %run %run_opt %output %run_utest_opt %run_args
 import std.posix.*
+import std.unittest.*
+import std.unittest.testmacro.*
 
 //func isFIFO(path: String, mode: Int32): Bool
-main() {
-    CaseRunner<Bool>().runCasesTrue(
-        [isFIFO("./test_fifo")],
-        description: "isFIFO入参测试"
-    )
+@Test
+public class Test_os_isFIFO_path_mode {
+    @TestCase
+    func case01(): Unit {
 
-    CaseRunner<Bool>().runCasesTrue(
-        [isFIFO("./a")],
-        description: "isFIFO入参测试",
-        checktype: "AssertFalse"
-    )
-    return 0
+            // Scenario: isFIFO入参测试
+        @Expect(isFIFO("./test_fifo"), true)
+
+            // Scenario: isFIFO入参测试
+        @Expect(isFIFO("./a"), false)
+    }
 }

@@ -7,7 +7,7 @@
  */
 
 //LEVEL: 2
-// EXEC: %compiler %cmp_opt %f --test -o %output
+// EXEC: %compiler %cmp_opt %f %cmp_utest_opt -o %output
 // RUN-EXEC-PIPE-1: %run %run_opt %output %run_args --no-color 2>&1 | compare %f
 
 // Check groups status

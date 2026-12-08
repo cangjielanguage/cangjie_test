@@ -7,32 +7,27 @@
  */
 
 // LEVEL: 2
-// DEPENDENCE: caserunner.cj
-// EXEC: %compiler %cmp_opt %f caserunner.cj -o %output
-// RUN-EXEC-PIPE: %run %run_opt %output %run_args | compare %f
-// ASSERT: scan-not AssertionError
-// ASSERT: scan-not Exception
+
+// EXEC: %compiler %cmp_opt %f %cmp_utest_opt -o %output
+// RUN-EXEC: %run %run_opt %output %run_utest_opt %run_args
 
 import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+@Test
+public class Test_math_pow_07_exp {
+    @TestCase
+    func case01(): Unit {
 
-main() {
-    CaseRunner<Bool>().runCasesTrue(
-        [
-            pow(Float64(-2.2), Float64(2.2)).isNaN(),
-            pow(Float64(-2.2), Float64(-2.2)).isNaN(),
-            pow(Float64(-2), Float64(2.2)).isNaN(),
-            pow(Float64(-2), Float64(-2.2)).isNaN()
-        ],
-        description: "public func pow(base: float64, exponent: float64) : float64"
-    )
-    CaseRunner<Bool>().runCasesTrue(
-        [
-            pow(Float32(-2.2), Float32(2.2)).isNaN(),
-            pow(Float32(-2.2), Float32(-2.2)).isNaN(),
-            pow(Float32(-2), Float32(2.2)).isNaN(),
-            pow(Float32(-2), Float32(-2.2)).isNaN()
-        ],
-        description: "public func pow(base: float32, exponent: float32) : float32"
-    )
-    return 0
+            // Scenario: public func pow(base: float64, exponent: float64) : float64
+        @Expect(pow(Float64(-2.2), Float64(2.2)).isNaN(), true)
+        @Expect(pow(Float64(-2.2), Float64(-2.2)).isNaN(), true)
+        @Expect(pow(Float64(-2), Float64(2.2)).isNaN(), true)
+        @Expect(pow(Float64(-2), Float64(-2.2)).isNaN(), true)
+            // Scenario: public func pow(base: float32, exponent: float32) : float32
+        @Expect(pow(Float32(-2.2), Float32(2.2)).isNaN(), true)
+        @Expect(pow(Float32(-2.2), Float32(-2.2)).isNaN(), true)
+        @Expect(pow(Float32(-2), Float32(2.2)).isNaN(), true)
+        @Expect(pow(Float32(-2), Float32(-2.2)).isNaN(), true)
+    }
 }

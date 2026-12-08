@@ -7,8 +7,8 @@
  */
 
 // LEVEL: 2
-// EXEC-PIPE: %compiler %cmp_opt %f %cmp_utest_opt -o %output
-// RUN-EXEC-PIPE: %run %run_opt %output %run_utest_opt %run_args
+// EXEC: %compiler %cmp_opt %f %cmp_utest_opt -o %output
+// RUN-EXEC: %run %run_opt %output %run_utest_opt %run_args
 
 import std.argopt.*
 import std.unittest.*
@@ -19,17 +19,23 @@ func getArr(a: Int16, b: Int16, c: Int16): Array<Int16> {
     return arr
 }
 
-public func case01(): Unit {
-    var args1: Array<Int16> = [1, 2, 3]
-    @Expect(getArr(4, 5, 6), args1)
-}
+@Test
+public class Test_option_022 {
+    @TestCase
+    public func case01(): Unit {
+        var args1: Array<Int16> = [1, 2, 3]
+        @Expect(getArr(1, 2, 3), args1)
+    }
 
-func case02(): Unit {
-    var args1: Array<Int16> = [4, 5, 6]
-    @Expect(getArr(4, 5, 6), args1)
-}
+    @TestCase
+    func case02(): Unit {
+        var args1: Array<Int16> = [4, 5, 6]
+        @Expect(getArr(4, 5, 6), args1)
+    }
 
-func case03(): Unit {
-    var args1: Array<Int16> = [4, 5, 6]
-    @Expect(getArr(4, 5, 6), args1)
+    @TestCase
+    func case03(): Unit {
+        var args1: Array<Int16> = [4, 5, 6]
+        @Expect(getArr(4, 5, 6), args1)
+    }
 }

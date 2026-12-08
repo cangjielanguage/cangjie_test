@@ -88,4 +88,3 @@ class Test {
     }
 }
 
-main() {}

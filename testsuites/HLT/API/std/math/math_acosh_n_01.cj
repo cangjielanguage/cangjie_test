@@ -7,53 +7,36 @@
  */
 
 // LEVEL: 0
-// DEPENDENCE: caserunner.cj
-// EXEC: %compiler %cmp_opt %f caserunner.cj -o %output
-// RUN-EXEC-PIPE: %run %run_opt %output %run_args | compare %f
-// ASSERT: scan-not AssertionError
-// ASSERT: scan-not Exception
+// DEPENDENCE: common.cj
+// EXEC: %compiler %cmp_opt %f common.cj %cmp_utest_opt -o %output
+// RUN-EXEC: %run %run_opt %output %run_utest_opt %run_args
 import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+@Test
+public class Test_math_acosh_n_01 {
+    @TestCase
+    func case01(): Unit {
 
-main() {
-    CaseRunner<Float16>().runCases(
-        [
-            (acosh(Float16(1)), Float16(0.000000), Float16(0.001)), //x为边界值
-            (acosh(Float16(1.1)), Float16(0.443604), Float16(0.001)) //x为正数
-        ],
-        description: "acosh()函数入参是Float16,且在定义域范围之内，返回值是其函数值"
-    )
-    CaseRunner<Float32>().runCases(
-        [
-            (acosh(Float32(1)), Float32(0.000000), Float32(0.0001)), //x为边界值
-            (acosh(Float32(1.1)), Float32(0.443568), Float32(0.0001)) //x为正数
-        ],
-        description: "acosh()函数入参是Float32,且在定义域范围之内，返回值是其函数值" /**用例描述**/
-    )
-    CaseRunner<Float64>().runCases(
-        [
-            (acosh(Float64(1)), Float64(0.000000), Float64(0.0001)), //x为正数
-            (acosh(Float64(1.1)), Float64(0.443568), Float64(0.0001))
-        ],
-        description: "acosh()函数入参是Float64,且在定义域范围之内，返回值是其函数值"
-    )
-    CaseRunner<Bool>().runCasesTrue(
-        [
-            acosh(nan16).isNaN(),
-            acosh(-nan16).isNaN(),
-            acosh(nan32).isNaN(),
-            acosh(-nan32).isNaN(),
-            acosh(nan64).isNaN(),
-            acosh(-nan64).isNaN()
-        ],
-        description: "acosh()函数入参是nan,返回值是nan"
-    )
-    CaseRunner<Bool>().runCasesTrue(
-        [
-            acosh(inf16).isInf(),
-            acosh(inf32).isInf(),
-            acosh(inf64).isInf()
-        ],
-        description: "acosh()函数入参是inf,返回值是inf"
-    )
-    return 0
+            // Scenario: acosh()函数入参是Float16,且在定义域范围之内，返回值是其函数值
+        @Expect(acosh(Float16(1)), Float16(0.000000), delta: Float16(0.001))
+        @Expect(acosh(Float16(1.1)), Float16(0.443604), delta: Float16(0.001))
+            // Scenario: acosh()函数入参是Float32,且在定义域范围之内，返回值是其函数值
+        @Expect(acosh(Float32(1)), Float32(0.000000), delta: Float32(0.0001))
+        @Expect(acosh(Float32(1.1)), Float32(0.443568), delta: Float32(0.0001))
+            // Scenario: acosh()函数入参是Float64,且在定义域范围之内，返回值是其函数值
+        @Expect(acosh(Float64(1)), Float64(0.000000), delta: Float64(0.0001))
+        @Expect(acosh(Float64(1.1)), Float64(0.443568), delta: Float64(0.0001))
+            // Scenario: acosh()函数入参是nan,返回值是nan
+        @Expect(acosh(nan16).isNaN(), true)
+        @Expect(acosh(-nan16).isNaN(), true)
+        @Expect(acosh(nan32).isNaN(), true)
+        @Expect(acosh(-nan32).isNaN(), true)
+        @Expect(acosh(nan64).isNaN(), true)
+        @Expect(acosh(-nan64).isNaN(), true)
+            // Scenario: acosh()函数入参是inf,返回值是inf
+        @Expect(acosh(inf16).isInf(), true)
+        @Expect(acosh(inf32).isInf(), true)
+        @Expect(acosh(inf64).isInf(), true)
+    }
 }
