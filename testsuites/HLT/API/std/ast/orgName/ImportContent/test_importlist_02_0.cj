@@ -8,7 +8,7 @@
 
 // LEVEL: 0
 // EXEC: %compiler %cmp_opt %use_ast %f -o %output %cmp_utest_opt
-// RUN-EXEC: %run %run_opt %output %run_args
+// RUN-EXEC: %run %run_opt %output %run_utest_opt %run_args
 
 import std.ast.*
 
@@ -33,7 +33,7 @@ func test_importList(importList: ImportList) {
     }
     @Expect(importList.content.prefixPaths.toString(), "std ast a")
     @Assert(importList.content.prefixDots.toString(), "...")
-    @Assert(importList.content.identifier.value, "*") // 并未提供单独的字段�理*，当前只能存放在identifier�
+    @Assert(importList.content.identifier.value, "*") // 并未提供单独的字段�理*，当前只能存放在identifier�
     @Assert(importList.content.importAlias.toString(), "")
     @Assert(importList.content.lBrace.value, "")
     @Assert(importList.content.rBrace.value, "")

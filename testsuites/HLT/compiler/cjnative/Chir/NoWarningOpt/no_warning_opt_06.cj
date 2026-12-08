@@ -7,12 +7,12 @@
  */
 
 // LEVEL: 2
-// ERRCHECK: %compiler %cmp_opt %f  --package dsa -o %output  --warn-off all
+// EXEC-PIPE-1: %compiler %cmp_opt %f  --package dsa -o %output  --warn-off all 2>&1 | compare %f
 // ASSERT: scan-not warning
+
 
 import std.unittest.*
 import std.unittest.testmacro.*
-
 @Test
 class A {
     @TestCase

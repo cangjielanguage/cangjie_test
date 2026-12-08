@@ -7,7 +7,7 @@
  */
 
 // LEVEL: 2
-// ERRCHECK: %compiler %cmp_opt %cmp_utest_opt %f -o %output
+// EXEC-PIPE-1: %compiler %cmp_opt %cmp_utest_opt %f -o %output 2>&1 | compare %f
 
 @Test
 public class Test_Lifecycles_Illegal {

@@ -7,34 +7,25 @@
  */
 
 // LEVEL: 1
-// DEPENDENCE: caserunner.cj
-// EXEC: %compiler %cmp_opt %f caserunner.cj -o %output
-// RUN-EXEC-PIPE: %run %run_opt %output %run_args | compare %f
-// ASSERT: scan-not AssertionError
-// ASSERT: scan-not Exception
+// DEPENDENCE: common.cj
+// EXEC: %compiler %cmp_opt %f common.cj %cmp_utest_opt -o %output
+// RUN-EXEC: %run %run_opt %output %run_utest_opt %run_args
 import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+@Test
+public class Test_math_trunc_02_Inf {
+    @TestCase
+    func case01(): Unit {
 
-main() {
-    CaseRunner<Bool>().runCasesTrue(
-        [
-            trunc(inf16).isInf(),
-            trunc(-inf16).isInf()
-        ],
-        description: "public func trunc(x: float16) : float16"
-    )
-    CaseRunner<Bool>().runCasesTrue(
-        [
-            trunc(inf32).isInf(),
-            trunc(-inf32).isInf()
-        ],
-        description: "public func trunc(x: float32) : float32"
-    )
-    CaseRunner<Bool>().runCasesTrue(
-        [
-            trunc(inf64).isInf(),
-            trunc(-inf64).isInf()
-        ],
-        description: "public func trunc(x: float64) : float64"
-    )
-    return 0
+            // Scenario: public func trunc(x: float16) : float16
+        @Expect(trunc(inf16).isInf(), true)
+        @Expect(trunc(-inf16).isInf(), true)
+            // Scenario: public func trunc(x: float32) : float32
+        @Expect(trunc(inf32).isInf(), true)
+        @Expect(trunc(-inf32).isInf(), true)
+            // Scenario: public func trunc(x: float64) : float64
+        @Expect(trunc(inf64).isInf(), true)
+        @Expect(trunc(-inf64).isInf(), true)
+    }
 }

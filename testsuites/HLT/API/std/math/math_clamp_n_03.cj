@@ -7,25 +7,22 @@
  */
 
 // LEVEL: 1
-// DEPENDENCE: caserunner.cj
-// EXEC: %compiler %cmp_opt %f caserunner.cj -o %output
-// RUN-EXEC-PIPE: %run %run_opt %output %run_args | compare %f
-// ASSERT: scan-not AssertionError
-// ASSERT: scan-not Exception
-import std.math.*
 
-main() {
-    CaseRunner<Float16>().runCases(
-        [(clamp(Float16(2.83), Float16(5.83), Float16(5.83)), Float16(5.83), Float16(0.0001))],
-        description: "clamp（）函数入参是Float16，且min=max,v<min"
-    )
-    CaseRunner<Float32>().runCases(
-        [(clamp(Float32(2.83), Float32(5.83), Float32(5.83)), Float32(5.83), Float32(0.0001))],
-        description: "clamp（）函数入参是Float32，且min=max,v<min"
-    )
-    CaseRunner<Float64>().runCases(
-        [(clamp(Float64(2.83), Float64(5.83), Float64(5.83)), Float64(5.83), Float64(0.0001))],
-        description: "clamp（）函数入参是Float64，且min=max,v<min"
-    )
-    return 0
+// EXEC: %compiler %cmp_opt %f %cmp_utest_opt -o %output
+// RUN-EXEC: %run %run_opt %output %run_utest_opt %run_args
+import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+@Test
+public class Test_math_clamp_n_03 {
+    @TestCase
+    func case01(): Unit {
+
+            // Scenario: clamp（）函数入参是Float16，且min=max,v<min
+        @Expect(clamp(Float16(2.83), Float16(5.83), Float16(5.83)), Float16(5.83), delta: Float16(0.0001))
+            // Scenario: clamp（）函数入参是Float32，且min=max,v<min
+        @Expect(clamp(Float32(2.83), Float32(5.83), Float32(5.83)), Float32(5.83), delta: Float32(0.0001))
+            // Scenario: clamp（）函数入参是Float64，且min=max,v<min
+        @Expect(clamp(Float64(2.83), Float64(5.83), Float64(5.83)), Float64(5.83), delta: Float64(0.0001))
+    }
 }

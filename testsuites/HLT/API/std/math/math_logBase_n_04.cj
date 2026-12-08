@@ -7,37 +7,28 @@
  */
 
 // LEVEL: 1
-// DEPENDENCE: caserunner.cj
-// EXEC: %compiler %cmp_opt %f caserunner.cj -o %output
-// RUN-EXEC-PIPE: %run %run_opt %output %run_args | compare %f
-// ASSERT: scan-not AssertionError
-// ASSERT: scan-not Exception
+// DEPENDENCE: common.cj
+// EXEC: %compiler %cmp_opt %f common.cj %cmp_utest_opt -o %output
+// RUN-EXEC: %run %run_opt %output %run_utest_opt %run_args
 import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+@Test
+public class Test_math_logBase_n_04 {
+    @TestCase
+    func case01(): Unit {
 
-main() {
-    CaseRunner<Bool>().runCasesTrue(
-        [
-            logBase(nan16, Float16(5)).isNaN(),
-            logBase(Float16(5), nan16).isNaN(),
-            logBase(nan16, nan16).isNaN()
-        ],
-        description: "public func logBase(x: Float16, y: Float16): Float16"
-    )
-    CaseRunner<Bool>().runCasesTrue(
-        [
-            logBase(nan32, Float32(5)).isNaN(),
-            logBase(Float32(5), nan32).isNaN(),
-            logBase(nan32, nan32).isNaN()
-        ],
-        description: "public func logBase(x: Float32, y: Float32): Float32"
-    )
-    CaseRunner<Bool>().runCasesTrue(
-        [
-            logBase(nan64, Float64(5)).isNaN(),
-            logBase(Float64(5), nan64).isNaN(),
-            logBase(nan64, nan64).isNaN()
-        ],
-        description: "public func logBase(x: Float64, y: Float64): Float64"
-    )
-    return 0
+            // Scenario: public func logBase(x: Float16, y: Float16): Float16
+        @Expect(logBase(nan16, Float16(5)).isNaN(), true)
+        @Expect(logBase(Float16(5), nan16).isNaN(), true)
+        @Expect(logBase(nan16, nan16).isNaN(), true)
+            // Scenario: public func logBase(x: Float32, y: Float32): Float32
+        @Expect(logBase(nan32, Float32(5)).isNaN(), true)
+        @Expect(logBase(Float32(5), nan32).isNaN(), true)
+        @Expect(logBase(nan32, nan32).isNaN(), true)
+            // Scenario: public func logBase(x: Float64, y: Float64): Float64
+        @Expect(logBase(nan64, Float64(5)).isNaN(), true)
+        @Expect(logBase(Float64(5), nan64).isNaN(), true)
+        @Expect(logBase(nan64, nan64).isNaN(), true)
+    }
 }

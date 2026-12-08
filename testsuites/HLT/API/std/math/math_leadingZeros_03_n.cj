@@ -7,56 +7,43 @@
  */
 
 // LEVEL: 1
-// DEPENDENCE: caserunner.cj
-// EXEC: %compiler %cmp_opt %f caserunner.cj -o %output
-// RUN-EXEC-PIPE: %run %run_opt %output %run_args | compare %f
-// ASSERT: scan-not AssertionError
-// ASSERT: scan-not Exception
-import std.math.*
 
-main() {
-    CaseRunner<Int64>().runCases(
-        [
-            (leadingZeros(Int8(0b00011111)), 3),
-            (leadingZeros(31), 3),
-            (leadingZeros(Int16(0b0000000000011111)), 11),
-            (leadingZeros(Int16(31)), 11),
-            (leadingZeros(Int32(0b00000000000000000000000000011111)), 27),
-            (leadingZeros(Int32(31)), 27),
-            (leadingZeros(Int64(0b0000000000000000000000000000000000000000000000000000000000011111)), 59),
-            (leadingZeros(Int64(31)), 59)
-        ],
-        description: "连续0"
-    )
-    CaseRunner<Int64>().runCases(
-        [
-            (leadingZeros(Int8(-5)), 0),
-            (leadingZeros(Int16(-5)), 0),
-            (leadingZeros(Int32(-5)), 0),
-            (leadingZeros(Int64(-5)), 0)
-        ],
-        description: "不连续0，不在首位"
-    )
-    CaseRunner<Int64>().runCases(
-        [
-            (leadingZeros(Int8(0b00000000)), 8),
-            (leadingZeros(0), 8),
-            (leadingZeros(Int16(0b0000000000000000)), 16),
-            (leadingZeros(Int16(0)), 16),
-            (leadingZeros(Int32(0b00000000000000000000000000000000)), 32),
-            (leadingZeros(Int32(0)), 32),
-            (leadingZeros(Int64(0b0000000000000000000000000000000000000000000000000000000000000000)), 64),
-            (leadingZeros(Int64(0)), 64)
-        ],
-        description: "全0"
-    )
-    CaseRunner<Int64>().runCases(
-        [
-            (leadingZeros(Int16(-1)), 0),
-            (leadingZeros(Int32(-1)), 0),
-            (leadingZeros(Int64(-1)), 0)
-        ],
-        description: "全1"
-    )
-    return 0
+// EXEC: %compiler %cmp_opt %f %cmp_utest_opt -o %output
+// RUN-EXEC: %run %run_opt %output %run_utest_opt %run_args
+import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+@Test
+public class Test_math_leadingZeros_03_n {
+    @TestCase
+    func case01(): Unit {
+
+            // Scenario: 连续0
+        @Expect(leadingZeros(Int8(0b00011111)), 3)
+        @Expect(leadingZeros(31), 59)
+        @Expect(leadingZeros(Int16(0b0000000000011111)), 11)
+        @Expect(leadingZeros(Int16(31)), 11)
+        @Expect(leadingZeros(Int32(0b00000000000000000000000000011111)), 27)
+        @Expect(leadingZeros(Int32(31)), 27)
+        @Expect(leadingZeros(Int64(0b0000000000000000000000000000000000000000000000000000000000011111)), 59)
+        @Expect(leadingZeros(Int64(31)), 59)
+            // Scenario: 不连续0，不在首位
+        @Expect(leadingZeros(Int8(-5)), 0)
+        @Expect(leadingZeros(Int16(-5)), 0)
+        @Expect(leadingZeros(Int32(-5)), 0)
+        @Expect(leadingZeros(Int64(-5)), 0)
+            // Scenario: 全0
+        @Expect(leadingZeros(Int8(0b00000000)), 8)
+        @Expect(leadingZeros(0), 64)
+        @Expect(leadingZeros(Int16(0b0000000000000000)), 16)
+        @Expect(leadingZeros(Int16(0)), 16)
+        @Expect(leadingZeros(Int32(0b00000000000000000000000000000000)), 32)
+        @Expect(leadingZeros(Int32(0)), 32)
+        @Expect(leadingZeros(Int64(0b0000000000000000000000000000000000000000000000000000000000000000)), 64)
+        @Expect(leadingZeros(Int64(0)), 64)
+            // Scenario: 全1
+        @Expect(leadingZeros(Int16(-1)), 0)
+        @Expect(leadingZeros(Int32(-1)), 0)
+        @Expect(leadingZeros(Int64(-1)), 0)
+    }
 }

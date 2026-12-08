@@ -7,8 +7,10 @@
  */
 
 // LEVEL: 2
-// (not Windows) ASSERT: scan process_start.cj
-import std.fs.*
+// (Windows) EXEC: %compiler %cmp_opt %f -o %output %cmp_utest_opt
+// (Windows) RUN-EXEC-PIPE: %run %run_opt %output %run_utest_opt %run_args | compare %f
+// (Windows) ASSERT: scan process_start.cj
+import std.fs.{File, OpenMode}
 import std.posix.*
 import std.process.*
 import std.time.*
@@ -47,7 +49,7 @@ class Test_start {
             Process.start("abc")
         } catch (e: ProcessException) {
             cnt++
-            @Expect(e.message.contains("Created process failed, errMessage: \"The system cannot find the file specified."))
+            @Expect(e.message, "Failed to create process: the system cannot find the file specified.")
         }
         @Expect(cnt,1)
     }
@@ -58,7 +60,7 @@ class Test_start {
             Process.start("")
         } catch (e: ProcessException) {
             cnt++
-            @Expect(e.message.contains("Created process failed, errMessage: \"The parameter is incorrect."))
+            @Expect(e.message, "Failed to create process: the parameter is incorrect.")
         }
         @Expect(cnt,1)
     }
@@ -69,7 +71,7 @@ class Test_start {
             Process.start("\0")
         } catch (e: IllegalArgumentException) {
             cnt++
-            @Expect(e.message, "Command \"\0\" cannot contains null character.")
+            @Expect(e.message, "Command '\0' contains null character.")
         }
         @Expect(cnt,1)
     }
@@ -80,7 +82,7 @@ class Test_start {
             Process.start("echo\0")
         } catch (e: IllegalArgumentException) {
             cnt++
-            @Expect(e.message, "Command \"echo\0\" cannot contains null character.")
+            @Expect(e.message, "Command 'echo\0' contains null character.")
         }
         @Expect(cnt,1)
     }
@@ -91,7 +93,7 @@ class Test_start {
             Process.start("ec\0ho")
         } catch (e: IllegalArgumentException) {
             cnt++
-            @Expect(e.message, "Command \"ec\0ho\" cannot contains null character.")
+            @Expect(e.message, "Command 'ec\0ho' contains null character.")
         }
         @Expect(cnt,1)
     }
@@ -102,7 +104,7 @@ class Test_start {
             Process.start("echo", "\0")
         } catch (e: IllegalArgumentException) {
             cnt++
-            @Expect(e.message, "Argument \"\0\" cannot contains null character.")
+            @Expect(e.message, "Argument '\0' contains null character.")
         }
         @Expect(cnt,1)
     }
@@ -113,7 +115,7 @@ class Test_start {
             Process.start("echo", "a", "\0")
         } catch (e: IllegalArgumentException) {
             cnt++
-            @Expect(e.message, "Argument \"\0\" cannot contains null character.")
+            @Expect(e.message, "Argument '\0' contains null character.")
         }
         @Expect(cnt,1)
     }
@@ -136,7 +138,7 @@ class Test_start {
             let sub = Process.start("echo", "abcd" * 1024 * 1024, stdOut: FromFile(file))
         } catch (e: ProcessException) {
             cnt++
-            @Expect(e.message.contains("Created process failed, errMessage: \"The filename or extension is too long."))
+            @Expect(e.message, "Failed to create process: filename or extension is too long.")
         }
         @Expect(cnt,1)
         remove("./test.txt")

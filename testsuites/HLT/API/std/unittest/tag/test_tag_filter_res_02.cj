@@ -8,7 +8,7 @@
 
 // LEVEL: 2
 // EXEC: %compiler %cmp_opt %f -o %output %cmp_utest_opt
-// （not Windows）RUN-EXEC-PIPE: %run %run_opt %output %run_args --include-tags=用例_类_execute --exclude-tags=用例_func_nexe | compare %f
+// (not Windows) RUN-EXEC-PIPE: %run %run_opt %output %run_args --include-tags=用例_类_execute --exclude-tags=用例_func_nexe | compare %f
 // ASSERT: scan func_simple_case_tag_Function_Simple_01
 // ASSERT: scan func_simple_case_tag_Function_Simple_02
 

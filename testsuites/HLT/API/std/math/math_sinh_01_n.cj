@@ -7,34 +7,25 @@
  */
 
 // LEVEL: 0
-// DEPENDENCE: caserunner.cj
-// EXEC: %compiler %cmp_opt %f caserunner.cj -o %output
-// RUN-EXEC-PIPE: %run %run_opt %output %run_args | compare %f
-// ASSERT: scan-not AssertionError
-// ASSERT: scan-not Exception
-import std.math.*
 
-main() {
-    CaseRunner<Float16>().runCases(
-        [
-            (sinh(Float16(-1)), Float16(-1.174805), Float16(0.0001)),
-            (sinh(Float16(1)), Float16(1.174805), Float16(0.0001))
-        ],
-        description: "public func sinh(x: Float16): Float16"
-    )
-    CaseRunner<Float32>().runCases(
-        [
-            (sinh(Float32(-1)), Float32(-1.175201), Float32(0.0001)),
-            (sinh(Float32(1)), Float32(1.175201), Float32(0.0001))
-        ],
-        description: "public func sinh(x: Float32): Float32"
-    )
-    CaseRunner<Float64>().runCases(
-        [
-            (sinh(Float64(-1)), Float64(-1.175201), Float64(0.0001)),
-            (sinh(Float64(1)), Float64(1.175201), Float64(0.0001))
-        ],
-        description: "public func sinh(x: Float64): Float64"
-    )
-    return 0
+// EXEC: %compiler %cmp_opt %f %cmp_utest_opt -o %output
+// RUN-EXEC: %run %run_opt %output %run_utest_opt %run_args
+import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+@Test
+public class Test_math_sinh_01_n {
+    @TestCase
+    func case01(): Unit {
+
+            // Scenario: public func sinh(x: Float16): Float16
+        @Expect(sinh(Float16(-1)), Float16(-1.174805), delta: Float16(0.0001))
+        @Expect(sinh(Float16(1)), Float16(1.174805), delta: Float16(0.0001))
+            // Scenario: public func sinh(x: Float32): Float32
+        @Expect(sinh(Float32(-1)), Float32(-1.175201), delta: Float32(0.0001))
+        @Expect(sinh(Float32(1)), Float32(1.175201), delta: Float32(0.0001))
+            // Scenario: public func sinh(x: Float64): Float64
+        @Expect(sinh(Float64(-1)), Float64(-1.175201), delta: Float64(0.0001))
+        @Expect(sinh(Float64(1)), Float64(1.175201), delta: Float64(0.0001))
+    }
 }

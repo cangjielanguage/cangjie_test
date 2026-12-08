@@ -7,54 +7,41 @@
  */
 
 // LEVEL: 0
-// DEPENDENCE: caserunner.cj
-// EXEC: %compiler %cmp_opt %f caserunner.cj -o %output
-// RUN-EXEC-PIPE: %run %run_opt %output %run_args | compare %f
-// ASSERT: scan-not AssertionError
-// ASSERT: scan-not Exception
+// DEPENDENCE: common.cj
+// EXEC: %compiler %cmp_opt %f common.cj %cmp_utest_opt -o %output
+// RUN-EXEC: %run %run_opt %output %run_utest_opt %run_args
 import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+@Test
+public class Test_math_cosh_01_n {
+    @TestCase
+    func case01(): Unit {
 
-main() {
-    CaseRunner<Float16>().runCases(
-        [
-            (cosh(Float16(-1)), Float16(1.542969), Float16(0.0001)),
-            (cosh(Float16(1)), Float16(1.542969), Float16(0.0001)),
-            (cosh(Float16(0)), Float16(1), Float16(0.0001)),
-            (cosh(inf16), inf16, Float16(0.0001)),
-            (cosh(-inf16), inf16, Float16(0.0001))
-        ],
-        description: "public func cosh(x: Float16): Float16"
-    )
-    CaseRunner<Float32>().runCases(
-        [
-            (cosh(Float32(-1)), Float32(1.543081), Float32(0.0001)),
-            (cosh(Float32(1)), Float32(1.543081), Float32(0.0001)),
-            (cosh(Float32(0)), Float32(1), Float32(0.0001)),
-            (cosh(inf32), inf32, Float32(0.0001)),
-            (cosh(-inf32), inf32, Float32(0.0001))
-        ],
-        description: "public func cosh(x: Float32): Float32"
-    )
-    CaseRunner<Float64>().runCases(
-        [
-            (cosh(Float64(-1)), Float64(1.543081), Float64(0.0001)),
-            (cosh(Float64(1)), Float64(1.543081), Float64(0.0001)),
-            (cosh(Float64(0)), Float64(1), Float64(0.0001)),
-            (cosh(inf64), inf64, Float64(0.0001)),
-            (cosh(-inf64), inf64, Float64(0.0001))
-        ],
-        description: "public func cosh(x: Float64): Float64"
-    )
-    CaseRunner<Bool>().runCasesTrue(
-        [
-            cosh(nan16).isNaN(),
-            cosh(-nan16).isNaN(),
-            cosh(nan32).isNaN(),
-            cosh(-nan32).isNaN(),
-            cosh(nan64).isNaN(),
-            cosh(-nan64).isNaN()
-        ],
-        description: "入参是nan"
-    )
-    return 0
+            // Scenario: public func cosh(x: Float16): Float16
+        @Expect(cosh(Float16(-1)), Float16(1.542969), delta: Float16(0.0001))
+        @Expect(cosh(Float16(1)), Float16(1.542969), delta: Float16(0.0001))
+        @Expect(cosh(Float16(0)), Float16(1), delta: Float16(0.0001))
+        @Expect(cosh(inf16), inf16)
+        @Expect(cosh(-inf16), inf16)
+            // Scenario: public func cosh(x: Float32): Float32
+        @Expect(cosh(Float32(-1)), Float32(1.543081), delta: Float32(0.0001))
+        @Expect(cosh(Float32(1)), Float32(1.543081), delta: Float32(0.0001))
+        @Expect(cosh(Float32(0)), Float32(1), delta: Float32(0.0001))
+        @Expect(cosh(inf32), inf32)
+        @Expect(cosh(-inf32), inf32)
+            // Scenario: public func cosh(x: Float64): Float64
+        @Expect(cosh(Float64(-1)), Float64(1.543081), delta: Float64(0.0001))
+        @Expect(cosh(Float64(1)), Float64(1.543081), delta: Float64(0.0001))
+        @Expect(cosh(Float64(0)), Float64(1), delta: Float64(0.0001))
+        @Expect(cosh(inf64), inf64)
+        @Expect(cosh(-inf64), inf64)
+            // Scenario: 入参是nan
+        @Expect(cosh(nan16).isNaN(), true)
+        @Expect(cosh(-nan16).isNaN(), true)
+        @Expect(cosh(nan32).isNaN(), true)
+        @Expect(cosh(-nan32).isNaN(), true)
+        @Expect(cosh(nan64).isNaN(), true)
+        @Expect(cosh(-nan64).isNaN(), true)
+    }
 }

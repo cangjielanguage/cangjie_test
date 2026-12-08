@@ -7,33 +7,28 @@
  */
 
 // LEVEL: 1
-// DEPENDENCE: caserunner.cj
-// EXEC: %compiler %cmp_opt %f caserunner.cj -o %output
-// RUN-EXEC-PIPE: %run %run_opt %output %run_args | compare %f
-// ASSERT: scan-not AssertionError
-// ASSERT: scan-not Exception
+// DEPENDENCE: common.cj
+// EXEC: %compiler %cmp_opt %f common.cj %cmp_utest_opt -o %output
+// RUN-EXEC: %run %run_opt %output %run_utest_opt %run_args
 import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+@Test
+public class Test_math_pow_06_inf {
+    @TestCase
+    func case01(): Unit {
 
-main() {
-    CaseRunner<Bool>().runCasesTrue(
-        [
-            pow(-inf32, Float32(2.2)).isInf(),
-            pow(inf32, Float32(2.2)).isInf(),
-            pow(Float32(2.2), inf32).isInf(),
-            pow(-inf32, inf32).isInf(),
-            pow(inf32, inf32).isInf()
-        ],
-        description: "public func pow(base: float32, exponent: float32) : float32"
-    )
-    CaseRunner<Bool>().runCasesTrue(
-        [
-            pow(-inf64, Float64(2.2)).isInf(),
-            pow(inf64, Float64(2.2)).isInf(),
-            pow(Float64(2.2), inf64).isInf(),
-            pow(-inf64, inf64).isInf(),
-            pow(inf64, inf64).isInf()
-        ],
-        description: "public func pow(base: float64, exponent: float64) : float64"
-    )
-    return 0
+            // Scenario: public func pow(base: float32, exponent: float32) : float32
+        @Expect(pow(-inf32, Float32(2.2)).isInf(), true)
+        @Expect(pow(inf32, Float32(2.2)).isInf(), true)
+        @Expect(pow(Float32(2.2), inf32).isInf(), true)
+        @Expect(pow(-inf32, inf32).isInf(), true)
+        @Expect(pow(inf32, inf32).isInf(), true)
+            // Scenario: public func pow(base: float64, exponent: float64) : float64
+        @Expect(pow(-inf64, Float64(2.2)).isInf(), true)
+        @Expect(pow(inf64, Float64(2.2)).isInf(), true)
+        @Expect(pow(Float64(2.2), inf64).isInf(), true)
+        @Expect(pow(-inf64, inf64).isInf(), true)
+        @Expect(pow(inf64, inf64).isInf(), true)
+    }
 }

@@ -7,51 +7,38 @@
  */
 
 // LEVEL: 1
-// DEPENDENCE: caserunner.cj
-// EXEC: %compiler %cmp_opt %f caserunner.cj -o %output
-// RUN-EXEC-PIPE: %run %run_opt %output %run_args | compare %f
-// ASSERT: scan-not AssertionError
-// ASSERT: scan-not Exception
-import std.math.*
 
-main() {
-    CaseRunner<UInt8>().runCases(
-        [
-            (rotate(UInt8(128), Int8(-9)), UInt8(64)),
-            (rotate(UInt8(0b10000000), Int8(-9)), UInt8(64)),
-            (rotate(UInt8(128), Int8(9)), UInt8(1)),
-            (rotate(UInt8(0b10000000), Int8(9)), UInt8(1))
-        ],
-        description: "public func rotate(num: UInt8, d: Int8): UInt8"
-    )
-    CaseRunner<UInt16>().runCases(
-        [
-            (rotate(UInt16(32768), Int8(-17)), UInt16(16384)),
-            (rotate(UInt16(0b1000000000000000), Int8(-17)), UInt16(16384)),
-            (rotate(UInt16(32768), Int8(17)), UInt16(1)),
-            (rotate(UInt16(0b1000000000000000), Int8(17)), UInt16(1))
-        ],
-        description: "public func rotate(num: UInt16, d: Int8): UInt16"
-    )
-    CaseRunner<UInt32>().runCases(
-        [
-            (rotate(UInt32(2147483648), Int8(-33)), UInt32(1073741824)),
-            (rotate(UInt32(0b10000000000000000000000000000000), Int8(-33)), UInt32(1073741824)),
-            (rotate(UInt32(2147483648), Int8(33)), UInt32(1)),
-            (rotate(UInt32(0b10000000000000000000000000000000), Int8(33)), UInt32(1))
-        ],
-        description: "public func rotate(num: UInt32, d: Int8): UInt32"
-    )
-    var a1: UInt64 = 9223372036854775808
-    var a2: UInt64 = 0b1000000000000000000000000000000000000000000000000000000000000000
-    CaseRunner<UInt64>().runCases(
-        [
-            (rotate(a1, Int8(-65)), UInt64(4611686018427387904)),
-            (rotate(a2, Int8(-65)), UInt64(4611686018427387904)),
-            (rotate(a1, Int8(65)), UInt64(1)),
-            (rotate(a2, Int8(65)), UInt64(1))
-        ],
-        description: "public func rotate(num: UInt64, d: Int8): UInt64"
-    )
-    return 0
+// EXEC: %compiler %cmp_opt %f %cmp_utest_opt -o %output
+// RUN-EXEC: %run %run_opt %output %run_utest_opt %run_args
+import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+@Test
+public class Test_math_rotate_UInt_04 {
+    @TestCase
+    func case01(): Unit {
+
+            // Scenario: public func rotate(num: UInt8, d: Int8): UInt8
+        @Expect(rotate(UInt8(128), Int8(-9)), UInt8(64))
+        @Expect(rotate(UInt8(0b10000000), Int8(-9)), UInt8(64))
+        @Expect(rotate(UInt8(128), Int8(9)), UInt8(1))
+        @Expect(rotate(UInt8(0b10000000), Int8(9)), UInt8(1))
+            // Scenario: public func rotate(num: UInt16, d: Int8): UInt16
+        @Expect(rotate(UInt16(32768), Int8(-17)), UInt16(16384))
+        @Expect(rotate(UInt16(0b1000000000000000), Int8(-17)), UInt16(16384))
+        @Expect(rotate(UInt16(32768), Int8(17)), UInt16(1))
+        @Expect(rotate(UInt16(0b1000000000000000), Int8(17)), UInt16(1))
+            // Scenario: public func rotate(num: UInt32, d: Int8): UInt32
+        @Expect(rotate(UInt32(2147483648), Int8(-33)), UInt32(1073741824))
+        @Expect(rotate(UInt32(0b10000000000000000000000000000000), Int8(-33)), UInt32(1073741824))
+        @Expect(rotate(UInt32(2147483648), Int8(33)), UInt32(1))
+        @Expect(rotate(UInt32(0b10000000000000000000000000000000), Int8(33)), UInt32(1))
+        var a1: UInt64 = 9223372036854775808
+        var a2: UInt64 = 0b1000000000000000000000000000000000000000000000000000000000000000
+            // Scenario: public func rotate(num: UInt64, d: Int8): UInt64
+        @Expect(rotate(a1, Int8(-65)), UInt64(4611686018427387904))
+        @Expect(rotate(a2, Int8(-65)), UInt64(4611686018427387904))
+        @Expect(rotate(a1, Int8(65)), UInt64(1))
+        @Expect(rotate(a2, Int8(65)), UInt64(1))
+    }
 }

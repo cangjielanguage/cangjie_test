@@ -5,6 +5,12 @@
  * 
  * See https://cangjie-lang.cn/pages/LICENSE for license information.
  */
+// LEVEL: 2
+// DEPENDENCE: ../../okhttp_support
+// DEPENDENCE: ../data
+// EXEC: %compiler %import-cangjie-stdx %cmp_opt %link_openssl okhttp_support/common.cj %f -o %output %cmp_utest_opt
+// RUN-EXEC: %run_stdx %output %run_utest_opt --parallel=false
+
 
 import stdx.net.http.*
 import stdx.net.tls.*

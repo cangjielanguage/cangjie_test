@@ -7,8 +7,8 @@
  */
 
 // LEVEL: 1
-// (CJNATIVE and Linux) EXEC: %compiler %cmp_opt %f -o %output --test
-// (CJNATIVE and Linux) RUN-EXEC: %run %run_opt %output %run_args 
+// (CJNATIVE and Linux) EXEC: %compiler %cmp_opt %f -o %output %cmp_utest_opt
+// (CJNATIVE and Linux) RUN-EXEC: %run %run_opt %output %run_utest_opt %run_args 
 
 import std.net.*
 import std.time.*

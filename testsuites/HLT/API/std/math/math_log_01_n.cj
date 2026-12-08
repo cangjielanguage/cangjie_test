@@ -7,69 +7,51 @@
  */
 
 // LEVEL: 1
-// DEPENDENCE: caserunner.cj
-// EXEC: %compiler %cmp_opt %f caserunner.cj -o %output
-// RUN-EXEC-PIPE: %run %run_opt %output %run_args | compare %f
-// ASSERT: scan-not AssertionError
-// ASSERT: scan-not Exception
+// DEPENDENCE: common.cj
+// EXEC: %compiler %cmp_opt %f common.cj %cmp_utest_opt -o %output
+// RUN-EXEC: %run %run_opt %output %run_utest_opt %run_args
 import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+@Test
+public class Test_math_log_01_n {
+    @TestCase
+    func case01(): Unit {
 
-main() {
-    CaseRunner<Float16>().runCases(
-        [
-            (log(Float16(2.7182818284)), Float16(1), Float16(0.001)),
-            (log(Float16(1)), Float16(0), Float16(0.001)),
-            (log(-(-Float16(1))), Float16(0), Float16(0.001)),
-            (log(inf16), inf16, Float16(0.001)),
-            (log(Float16(0)), -inf16, Float16(0.001)),
-            (log(Float16(-0)), -inf16, Float16(0.001))
-        ],
-        description: "public func log(x: float16) : float16"
-    )
-    CaseRunner<Float32>().runCases(
-        [
-            (log(Float32(2.7182818284)), Float32(1), Float32(0.001)),
-            (log(Float32(1)), Float32(0), Float32(0.001)),
-            (log(-(-Float32(1))), Float32(0), Float32(0.001)),
-            (log(inf32), inf32, Float32(0.001)),
-            (log(Float32(0)), -inf32, Float32(0.001)),
-            (log(Float32(-0)), -inf32, Float32(0.001))
-        ],
-        description: "public func log(x: float32) : float32"
-    )
-    CaseRunner<Float64>().runCases(
-        [
-            (log(Float64(2.7182818284)), Float64(1), Float64(0.001)),
-            (log(Float64(1)), Float64(0), Float64(0.001)),
-            (log(-(-Float64(1))), Float64(0), Float64(0.001)),
-            (log(inf64), inf64, Float64(0.001)),
-            (log(Float64(0)), -inf64, Float64(0.001)),
-            (log(Float64(-0)), -inf64, Float64(0.001))
-        ],
-        description: "public func log(x: float64) : float64"
-    )
-    CaseRunner<Bool>().runCasesTrue(
-        [
-            log(nan16).isNaN(),
-            log(-nan16).isNaN(),
-            log(nan32).isNaN(),
-            log(-nan32).isNaN(),
-            log(nan64).isNaN(),
-            log(-nan64).isNaN()
-        ],
-        description: "入参是nan"
-    )
-    CaseRunner<Bool>().runCasesTrue(
-        [
-            log(Float16(-1)).isNaN(),
-            log(Float32(-1)).isNaN(),
-            log(Float64(-1)).isNaN(),
-            log(-inf16).isNaN(),
-            log(-inf32).isNaN(),
-            log(-inf64).isNaN()
-        ],
-        description: "入参 < 0"
-    )
-
-    return 0
+            // Scenario: public func log(x: float16) : float16
+        @Expect(log(Float16(2.7182818284)), Float16(1), delta: Float16(0.001))
+        @Expect(log(Float16(1)), Float16(0), delta: Float16(0.001))
+        @Expect(log(-(-Float16(1))), Float16(0), delta: Float16(0.001))
+        @Expect(log(inf16), inf16)
+        @Expect(log(Float16(0)), -inf16)
+        @Expect(log(Float16(-0)), -inf16)
+            // Scenario: public func log(x: float32) : float32
+        @Expect(log(Float32(2.7182818284)), Float32(1), delta: Float32(0.001))
+        @Expect(log(Float32(1)), Float32(0), delta: Float32(0.001))
+        @Expect(log(-(-Float32(1))), Float32(0), delta: Float32(0.001))
+        @Expect(log(inf32), inf32)
+        @Expect(log(Float32(0)), -inf32)
+        @Expect(log(Float32(-0)), -inf32)
+            // Scenario: public func log(x: float64) : float64
+        @Expect(log(Float64(2.7182818284)), Float64(1), delta: Float64(0.001))
+        @Expect(log(Float64(1)), Float64(0), delta: Float64(0.001))
+        @Expect(log(-(-Float64(1))), Float64(0), delta: Float64(0.001))
+        @Expect(log(inf64), inf64)
+        @Expect(log(Float64(0)), -inf64)
+        @Expect(log(Float64(-0)), -inf64)
+            // Scenario: 入参是nan
+        @Expect(log(nan16).isNaN(), true)
+        @Expect(log(-nan16).isNaN(), true)
+        @Expect(log(nan32).isNaN(), true)
+        @Expect(log(-nan32).isNaN(), true)
+        @Expect(log(nan64).isNaN(), true)
+        @Expect(log(-nan64).isNaN(), true)
+            // Scenario: 入参 < 0
+        @Expect(log(Float16(-1)).isNaN(), true)
+        @Expect(log(Float32(-1)).isNaN(), true)
+        @Expect(log(Float64(-1)).isNaN(), true)
+        @Expect(log(-inf16).isNaN(), true)
+        @Expect(log(-inf32).isNaN(), true)
+        @Expect(log(-inf64).isNaN(), true)
+    }
 }

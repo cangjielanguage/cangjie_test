@@ -9,13 +9,15 @@
 // LEVEL: 1
 // DEPENDENCE: console.cj
 // DEPENDENCE: echo_environment.sh
-// (not Windows) ASSERT: scan 123
-// (not Windows) ASSERT: scan 一二三456!@#$%^&*()_+/*-+
+// (Windows) EXEC: %compiler %cmp_opt %f -o %output %cmp_utest_opt
+// (Windows) RUN-EXEC-PIPE: %run %run_opt %output %run_utest_opt %run_args 2>&1 | compare %f
+// (Windows) ASSERT: scan 123
+// (Windows) ASSERT: scan 一二三456!@#$%^&*()_+/*-+
 
 import std.posix.*
 import std.process.*
 import std.math.*
-import std.fs.*
+import std.fs.{File, OpenMode}
 import std.io.*
 
 @When[backend == "cjnative"]
@@ -24,12 +26,6 @@ const out_name = "console.exe"
 const command = "./console.exe"
 @When[backend == "cjnative"]
 const arguement = ""
-@When[backend == "cjvm"]
-const out_name = "console.cbc"
-@When[backend == "cjvm"]
-const command = "cj"
-@When[backend == "cjvm"]
-const arguement = "console.cbc"
 
 @Test
 class Test_stdIn {
@@ -47,7 +43,7 @@ class Test_stdIn {
             subProcess.stdIn.write(buffer)
         } catch (e: ProcessException) {
             cnt++
-            @Expect(e.message, "Invaild outputStream.")
+            @Expect(e.message, "Invalid output stream.")
         }
         subProcess.wait()
         @Expect(cnt, 1)
@@ -61,7 +57,7 @@ class Test_stdIn {
             subProcess.stdIn.write(buffer)
         } catch (e: ProcessException) {
             cnt++
-            @Expect(e.message, "Invaild outputStream.")
+            @Expect(e.message, "Invalid output stream.")
         }
         subProcess.wait()
         @Expect(cnt, 1)
@@ -97,7 +93,7 @@ class Test_stdIn {
             subProcess.stdIn.write(buffer)
         } catch (e: ProcessException) {
             cnt++
-            @Expect(e.message, "Invaild outputStream.")
+            @Expect(e.message, "Invalid output stream.")
         }
         subProcess.wait()
         @Expect(cnt, 1)

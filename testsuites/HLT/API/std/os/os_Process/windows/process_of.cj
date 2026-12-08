@@ -7,6 +7,8 @@
  */
 
 // LEVEL: 0
+// (Windows) EXEC: %compiler %cmp_opt %f -o %output %cmp_utest_opt
+// (Windows) RUN-EXEC-PIPE: %run %run_opt %output %run_utest_opt %run_args
 import std.posix.*
 import std.process.*
 import std.math.*
@@ -16,20 +18,10 @@ const process_name = "process_of.exe"
 @When[backend == "cjnative"]
 const command = "process_of.exe"
 @When[backend == "cjnative"]
-var arguments = []
+var arguments = Array<String>()
 @When[backend == "cjnative"]
 var commandLine = ["process_of.out"]
 @When[backend == "cjnative"]
-const workingDirectory = "process_of_cj"
-@When[backend == "cjvm"]
-const process_name = "cj"
-@When[backend == "cjvm"]
-const command = "cj"
-@When[backend == "cjvm"]
-var arguments = ["process_of.cbc"]
-@When[backend == "cjvm"]
-var commandLine = ["cj", "process_of.cbc"]
-@When[backend == "cjvm"]
 const workingDirectory = "process_of_cj"
 
 @Test
@@ -55,7 +47,7 @@ class Test_of {
             Process.of(Int64(Int32.Max))
         } catch (e: ProcessException) {
             cnt++
-            @Expect(e.message, "Process \"2147483647\" not alive, can not get process.")
+            @Expect(e.message, "Process '2147483647' is not alive.")
         }
         @Expect(cnt, 1)
     }
@@ -66,7 +58,7 @@ class Test_of {
             Process.of(-1)
         } catch (e: IllegalArgumentException) {
             cnt++
-            @Expect(e.message, "Invaild pid: \"-1\", can not get process.")
+            @Expect(e.message, "Invalid pid '-1'.")
         }
         @Expect(cnt, 1)
 
@@ -74,7 +66,7 @@ class Test_of {
             Process.of(Int64(Int32.Max) + 1)
         } catch (e: IllegalArgumentException) {
             cnt++
-            @Expect(e.message, "Invaild pid: \"2147483648\", can not get process.")
+            @Expect(e.message, "Invalid pid '2147483648'.")
         }
         @Expect(cnt, 2)
 
@@ -82,7 +74,7 @@ class Test_of {
             Process.of(Int64.Max)
         } catch (e: IllegalArgumentException) {
             cnt++
-            @Expect(e.message, "Invaild pid: \"9223372036854775807\", can not get process.")
+            @Expect(e.message, "Invalid pid '9223372036854775807'.")
         }
         @Expect(cnt, 3)
 
@@ -90,7 +82,7 @@ class Test_of {
             Process.of(Int64.Min)
         } catch (e: IllegalArgumentException) {
             cnt++
-            @Expect(e.message, "Invaild pid: \"-9223372036854775808\", can not get process.")
+            @Expect(e.message, "Invalid pid '-9223372036854775808'.")
         }
         @Expect(cnt, 4)
     }

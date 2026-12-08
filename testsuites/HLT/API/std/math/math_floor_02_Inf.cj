@@ -7,24 +7,23 @@
  */
 
 // LEVEL: 1
-// DEPENDENCE: caserunner.cj
-// EXEC: %compiler %cmp_opt %f caserunner.cj -o %output
-// RUN-EXEC-PIPE: %run %run_opt %output %run_args | compare %f
-// ASSERT: scan-not AssertionError
-// ASSERT: scan-not Exception
+// DEPENDENCE: common.cj
+// EXEC: %compiler %cmp_opt %f common.cj %cmp_utest_opt -o %output
+// RUN-EXEC: %run %run_opt %output %run_utest_opt %run_args
 import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+@Test
+public class Test_math_floor_02_Inf {
+    @TestCase
+    func case01(): Unit {
 
-main() {
-    CaseRunner<Bool>().runCasesTrue(
-        [
-            floor(inf16).isInf(),
-            floor(-inf16).isInf(),
-            floor(inf32).isInf(),
-            floor(-inf32).isInf(),
-            floor(inf64).isInf(),
-            floor(-inf64).isInf()
-        ],
-        description: "入参是inf"
-    )
-    return 0
+            // Scenario: 入参是inf
+        @Expect(floor(inf16).isInf(), true)
+        @Expect(floor(-inf16).isInf(), true)
+        @Expect(floor(inf32).isInf(), true)
+        @Expect(floor(-inf32).isInf(), true)
+        @Expect(floor(inf64).isInf(), true)
+        @Expect(floor(-inf64).isInf(), true)
+    }
 }

@@ -7,21 +7,20 @@
  */
 
 // LEVEL: 0
-// DEPENDENCE: caserunner.cj a
-// EXEC-PIPE: %compiler %cmp_opt caserunner.cj -o %output %f
-// RUN-EXEC-PIPE: %run %run_opt %output %run_args | compare %f
-// ASSERT: scan-not AssertionError
+// DEPENDENCE: a
+// EXEC: %compiler %cmp_opt -o %output %f %cmp_utest_opt
+// RUN-EXEC: %run %run_opt %output %run_utest_opt %run_args
 import std.posix.*
+import std.unittest.*
+import std.unittest.testmacro.*
+@Test
+public class Test_os_isDir_path_mode {
+    @TestCase
+    func case01(): Unit {
 
-main() {
-    CaseRunner<Bool>().runCasesTrue(
-        [isDir("./a")],
-        description: "isDir入参测试"
-    )
-    CaseRunner<Bool>().runCasesTrue(
-        [isDir("./a/213456.txt")],
-        description: "isDir入参测试",
-        checktype: "AssertFalse"
-    )
-    return 0
+            // Scenario: isDir入参测试
+        @Expect(isDir("./a"), true)
+            // Scenario: isDir入参测试
+        @Expect(isDir("./a/213456.txt"), false)
+    }
 }

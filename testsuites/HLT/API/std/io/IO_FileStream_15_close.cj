@@ -7,28 +7,27 @@
  */
 
 // LEVEL: 0
-// DEPENDENCE: caserunner.cj b
-// EXEC: %compiler %cmp_opt %f caserunner.cj -o %output
-// RUN-EXEC-PIPE: %run %run_opt %output %run_args | compare %f
-// ASSERT: scan-not AssertionError
+// DEPENDENCE: b
+// EXEC: %compiler %cmp_opt %f %cmp_utest_opt -o %output
+// RUN-EXEC: %run %run_opt %output %run_utest_opt %run_args
 import std.io.*
 import std.fs.*
+import std.unittest.*
+import std.unittest.testmacro.*
+@Test
+public class Test_IO_FileStream_15_close {
+    @TestCase
+    func case01(): Unit {
 
-main() {
-    var fs = File("./b/b_file_write.txt", ReadWrite)
-    fs.close()
-    var fs1 = File("b_file_bcz.txt", ReadWrite)
-    fs1.close()
-    var fs2 = File("b_file_bcz_01.txt", Write)
-    fs2.close()
-    CaseRunner<Bool>().runCasesTrue(
-        [
-            fs.isClosed(),
-            fs1.isClosed(),
-            fs2.isClosed()
-        ],
-        description: "File调用close()测试"
-    )
-
-    return 0
+        var fs = File("./b/b_file_write.txt", ReadWrite)
+        fs.close()
+        var fs1 = File("b_file_bcz.txt", ReadWrite)
+        fs1.close()
+        var fs2 = File("b_file_bcz_01.txt", Write)
+        fs2.close()
+            // Scenario: File调用close()测试
+        @Expect(fs.isClosed(), true)
+        @Expect(fs1.isClosed(), true)
+        @Expect(fs2.isClosed(), true)
+    }
 }

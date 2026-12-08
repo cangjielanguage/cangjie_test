@@ -10,12 +10,12 @@
 // EXEC: %compiler %cmp_opt %f %cmp_utest_opt -o %output
 // (Windows) DEPENDENCE: ../../zoneinfo.tar.gz
 // (Windows) EXEC: tar -xf zoneinfo.tar.gz
-// (not Windows)RUN-EXEC-PIPE-0: %export TZ=America/Mexico_City	 && %run %run_opt %output %run_args
-// (Windows) RUN-EXEC-PIPE-0: %export "CJ_TZPATH=%cd%/zoneinfo" && %export "TZ=America/Mexico_City" && %run %run_opt %output %run_args
+// (not Windows)RUN-EXEC-PIPE-0: %export TZ=America/Mexico_City	 && %run %run_opt %output %run_utest_opt %run_args
+// (Windows) RUN-EXEC-PIPE-0: %export "CJ_TZPATH=%cd%/zoneinfo" && %export "TZ=America/Mexico_City" && %run %run_opt %output %run_utest_opt %run_args
 
+import std.time.*
 import std.unittest.*
 import std.unittest.testmacro.*
-import std.time.*
 
 // 测试 TZ 和 CJ_TZPATH 环境变量设置正确的情形
 // 类unix系统可以不设置CJ_TZPATH，仅设置TZ

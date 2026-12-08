@@ -7,38 +7,31 @@
  */
 
 // LEVEL: 1
-// DEPENDENCE: caserunner.cj
-// EXEC: %compiler %cmp_opt %f caserunner.cj -o %output
-// RUN-EXEC-PIPE: %run %run_opt %output %run_args | compare %f
-// ASSERT: scan-not AssertionError
-// ASSERT: scan-not Exception
+// DEPENDENCE: common.cj
+// EXEC: %compiler %cmp_opt %f common.cj %cmp_utest_opt -o %output
+// RUN-EXEC: %run %run_opt %output %run_utest_opt %run_args
 
 import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+@Test
+public class Test_math_logBase_n_03 {
+    @TestCase
+    func case01(): Unit {
 
-main() {
-    CaseRunner<Float64>().runCases(
-        [
-            //x是正小数，y取正小数
-            (logBase(Float64(2.718281), Float64(7.389056)), Float64(0.5), Float64(0.001)),
-            //x是正小数，y取正整数
-            (logBase(Float64(2.718281), Float64(4)), Float64(0.721348), Float64(0.001)),
-            //x是正整数，y取正小数
-            (logBase(Float64(4), Float64(2.718281)), Float64(1.386294), Float64(0.001)),
-            //x是正整数，y取正整数
-            (logBase(Float64(2), Float64(2)), Float64(1), Float64(0.001))
-        ],
-        description: "入参是正数"
-    )
-    CaseRunner<Float64>().runCases(
-        [
-            (logBase(inf64, Float64(7.389056)), inf64, Float64(0.15)),
-            (logBase(Float64(2.718281), inf64), Float64(0), Float64(0.15))
-        ],
-        description: "入参存在一个是inf64"
-    )
-    CaseRunner<Bool>().runCasesTrue(
-        [logBase(inf64, inf64).isNaN()],
-        description: "入参两个都是inf"
-    )
-    return 0
+            // Scenario: 入参是正数
+        //x是正小数，y取正小数
+        @Expect(logBase(Float64(2.718281), Float64(7.389056)), Float64(0.5), delta: Float64(0.001))
+        //x是正小数，y取正整数
+        @Expect(logBase(Float64(2.718281), Float64(4)), Float64(0.721348), delta: Float64(0.001))
+        //x是正整数，y取正小数
+        @Expect(logBase(Float64(4), Float64(2.718281)), Float64(1.386294), delta: Float64(0.001))
+        //x是正整数，y取正整数
+        @Expect(logBase(Float64(2), Float64(2)), Float64(1), delta: Float64(0.001))
+            // Scenario: 入参存在一个是inf64
+        @Expect(logBase(inf64, Float64(7.389056)), inf64)
+        @Expect(logBase(Float64(2.718281), inf64), Float64(0), delta: Float64(0.15))
+            // Scenario: 入参两个都是inf
+        @Expect(logBase(inf64, inf64).isNaN(), true)
+    }
 }

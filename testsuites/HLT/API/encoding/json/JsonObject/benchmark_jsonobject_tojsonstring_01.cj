@@ -8,7 +8,7 @@
 
 // LEVEL: 3
 // EXEC: %compiler %import-cangjie-stdx %cmp_opt -o %output %f %cmp_utest_opt
-// RUN-EXEC: %run_stdx %output --bench %run_args
+// RUN-EXEC: %run_stdx %output --bench %run_utest_opt %run_args
 
 import stdx.encoding.json.*
 import std.runtime.*

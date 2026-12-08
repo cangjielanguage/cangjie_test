@@ -7,12 +7,12 @@
  */
 
 // LEVEL: 2
-// EXEC: %compiler %overflow_wrapping %cmp_opt %f -o %output
-// RUN-EXEC: %run %run_opt %output %run_args
+// EXEC: %compiler %overflow_wrapping %cmp_opt %f %cmp_utest_opt -o %output
+// RUN-EXEC: %run %run_opt %output %run_utest_opt %run_args
 
+import std.collection.*
 import std.unittest.*
 import std.unittest.testmacro.*
-import std.collection.*
 
 @Test
 public class TestA {
@@ -24,5 +24,3 @@ public class TestA {
     }
 }
 
-main() {
-}
