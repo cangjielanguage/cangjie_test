@@ -194,3 +194,6 @@ API/std/unittest/xml_package
 
 # https://gitcode.com/Cangjie/cangjie_test/issues/526
 Runtime/cjnative/runtime/GC/cjEnableGC
+
+# stdx.contract is not supported on cross-compilation targets
+API/stdx/contract

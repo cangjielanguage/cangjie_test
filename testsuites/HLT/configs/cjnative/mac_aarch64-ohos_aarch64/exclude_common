@@ -23,3 +23,6 @@ API/std/reflect/cjnative/function_type
 
 # std.concurrent is not built for OHOS
 API/std/concurrent
+
+# stdx.contract is not supported on cross-compilation targets
+API/stdx/contract
