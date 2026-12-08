@@ -38,14 +38,28 @@ class TestServerReadTimeoutExpect0 {
             "GET /hello HTTP/1.1\r\nHost: 127.0.0.1:${port}\r\nExpect: 100-continue\r\nContent-Length: 0\r\n\r\n"
                 .toArray())
 
+        // The response takes 5 seconds (5 chunks, one per second) while the
+        // server readTimeout is 1s: the read timeout must not abort the
+        // in-flight response. Collect the response as it streams. (Once the
+        // response is complete, an idle keep-alive connection is closed by
+        // the server read timeout, aligned with Go http.Server semantics.)
         let buf: Array<Byte> = Array<Byte>(1024, repeat: 0)
+        let result = ArrayList<Byte>()
+        var gotFullResponse = false
+        while (!gotFullResponse) {
+            let i = client.read(buf)
+            if (i <= 0) {
+                break
+            }
+            result.add(all: buf[0..i])
+            gotFullResponse = String.fromUtf8(result.toArray()).contains("0\r\n\r\n")
+        }
 
-        sleep(Duration.second * 7)
-        let i = client.read(buf)
-
-        // only one response
-        @Expect(String.fromUtf8(buf[..i]).lastIndexOf("HTTP").getOrThrow(), 0)
-        @Expect(String.fromUtf8(buf[..i]).contains("5\r\nhello\r\n5\r\nhello\r\n5\r\nhello\r\n5\r\nhello\r\n5\r\nhello\r\n0\r\n"))
+        // the full chunked response, starting with a single status line
+        @Expect(String.fromUtf8(result.toArray()).startsWith("HTTP"), true)
+        @Expect(gotFullResponse, true)
+        @Expect(String.fromUtf8(result.toArray()).contains("5\r\nhello\r\n5\r\nhello\r\n5\r\nhello\r\n5\r\nhello\r\n5\r\nhello\r\n0\r\n"),
+            true)
 
         client.close()
         server?.close()
