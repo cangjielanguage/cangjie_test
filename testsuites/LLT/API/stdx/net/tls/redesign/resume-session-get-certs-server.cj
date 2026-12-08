@@ -40,7 +40,8 @@ class TestGetCertsWhenResumeSession {
                 }
                 @Expect((cert[0] as X509Certificate).getOrThrow().encodeToDer().body.toString() == clientCer[0].encodeToDer().body.toString())
                 // close the connection
-                server.socket.close()
+                // close the TLS connection properly so the peer observes a
+                // close_notify alert (bare FIN now reports truncation, issue 557)
                 server.close()
             }
         }
