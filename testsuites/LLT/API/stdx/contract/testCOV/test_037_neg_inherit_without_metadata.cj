@@ -11,7 +11,7 @@
 // (Bodiless member contracts are accepted, so the old
 // "function without a body" diagnostic is gone.)
 // EXEC-PIPE-1: %compiler %import-cangjie-stdx %cmp_opt %f -o %output 2>&1 | compare %f
-// ASSERT: scan parent contract metadata is unavailable for `CovInhIface`
+// ASSERT: scan cannot resolve contract metadata for `CovInhIface`
 // ASSERT: scan-not core dumped
 import stdx.contract.macros.*
 
