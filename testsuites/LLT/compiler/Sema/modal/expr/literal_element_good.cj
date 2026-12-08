@@ -35,4 +35,11 @@ func varrayOptionCopy(a: Int64 @local!) {
     let y: ?VArray<Int64, $2> @local! = [a, a]
 }
 
+exclave func arrayLiteralMode(a: String @local!) {
+    let plain = [a, (("Hello"))]
+    let fullPlain: Array<String> @local! = plain
+    let interpolated = [a, (("${a}42"))]
+    let fullInterpolated: Array<String> @local! = interpolated
+}
+
 main() {}
