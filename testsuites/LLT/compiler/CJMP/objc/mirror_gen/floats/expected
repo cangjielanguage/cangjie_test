@@ -13,7 +13,7 @@ public struct S {
     public var x2: Float32 = 0.0
     public var x3: Float64 = 0.0
     public var x4: Float64 = 0.0
-    public var x5: UInt64 /*_Complex float*/ = 0
+    public var x5: VArray<UInt32, $2> /*_Complex float*/ = [0, 0]
 }
 
 foreign func f2(x: Float32): Float32
@@ -22,7 +22,7 @@ foreign func f3(x: Float64): Float64
 
 foreign func f4(x: Float64): Float64
 
-// foreign func f5(x: UInt64 /*_Complex float*/): UInt64 /*_Complex float*/
+// foreign func f5(x: VArray<UInt32, $2> /*_Complex float*/): VArray<UInt32, $2> /*_Complex float*/
 
 @ObjC
 public open foreign class M {
@@ -30,10 +30,10 @@ public open foreign class M {
     protected var x2: Float32
     protected var x3: Float64
     protected var x4: Float64
-    // protected var x5: UInt64 /*_Complex float*/
+    // protected var x5: VArray<UInt32, $2> /*_Complex float*/
     @ForeignName["f2:"] public open func f2(x: Float32): Float32
     @ForeignName["f3:"] public open func f3(x: Float64): Float64
     @ForeignName["f4:"] public open func f4(x: Float64): Float64
-    // @ForeignName["f5:"] public open func f5(x: UInt64 /*_Complex float*/): UInt64 /*_Complex float*/
+    // @ForeignName["f5:"] public open func f5(x: VArray<UInt32, $2> /*_Complex float*/): VArray<UInt32, $2> /*_Complex float*/
 }
 */
