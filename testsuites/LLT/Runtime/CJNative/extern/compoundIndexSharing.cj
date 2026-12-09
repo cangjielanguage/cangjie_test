@@ -7,9 +7,9 @@
 // EXEC-0: %compiler %cmp_opt %f -o %output
 // RUN-EXEC: %run %run_opt %output %run_args
 
-// c[i] op= v, c[i]++ and c[i]-- evaluate the index i once, also when it is a dynamic operation, or when it is
-// implicitly converted to Extern<T>. The getter and the setter share the value of i before any conversion, and each
-// converts it where it expects Extern<T>.
+// c[i] op= v, c[i]++ and c[i]-- evaluate the index i once, also when it is a dynamic operation, when it is
+// implicitly converted to Extern<T>, or both. The getter and the setter share the value of i before any conversion,
+// and each converts it where it expects Extern<T>.
 
 var indexCalls = 0
 var conversions = 0
@@ -47,9 +47,42 @@ class RT <: ForeignRuntime<RT> {
     }
 }
 
+// A runtime whose dynamic operations are converted to Extern<RT> when used as an index.
+class Src <: ForeignRuntime<Src> {
+    public static func memberAccess(e: Extern<Src>, field: String): Extern<Src> {
+        reads++
+        Extern<Src>(reads - 1)
+    }
+
+    public static func indexedAccess(e: Extern<Src>, index: Any): Extern<Src> {
+        throw ExternIndexedAccessException()
+    }
+
+    public static func memberUpdate(e: Extern<Src>, field: String, value: Any): Unit {
+        throw ExternMemberAccessException(field)
+    }
+
+    public static func indexedUpdate(e: Extern<Src>, index: Any, value: Any): Unit {
+        throw ExternIndexedAccessException()
+    }
+
+    public static func functionCall(e: Extern<Src>, args: Array<Any>): Extern<Src> {
+        throw ExternFunctionCallException()
+    }
+
+    public static func fromExtern<U>(e: Extern<Src>): U {
+        (Extern<Src>.getPayload(e) as U).getOrThrow()
+    }
+
+    public static func toExtern<U>(value: U): Extern<Src> {
+        Extern<Src>(value)
+    }
+}
+
 func idx(a: Any): Int64 {
     match (a) {
-        case e: Extern<RT> => RT.fromExtern<Int64>(e)
+        case e: Extern<RT> => idx(Extern<RT>.getPayload(e))
+        case e: Extern<Src> => idx(Extern<Src>.getPayload(e))
         case _ => (a as Int64).getOrThrow()
     }
 }
@@ -149,5 +182,18 @@ main() {
     reset()
     a[e.next]++
     check("dynamic ++", reads == 1 && a.values == [12, 20])
+
+    // A dynamic operation that is converted: the getter and the setter share its value before the conversion.
+    let src = Extern<Src>(())
+    let c = Both()
+    reset()
+    c[src.next] += 1
+    check("converted dynamic +=", reads == 1 && conversions == 2 && c.values == [11, 20])
+    reset()
+    c[src.next]++
+    check("converted dynamic ++", reads == 1 && conversions == 2 && c.values == [12, 20])
+    reset()
+    c[src.a.next] -= 1
+    check("converted dynamic chain", reads == 2 && conversions == 2 && c.values == [12, 19])
     0
 }
