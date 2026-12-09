@@ -56,6 +56,9 @@
             <filefilter name="readmeOpenSourcefileNamePolicyFilter" desc="Filters for README.OpenSource file policies">
             </filefilter>
             <filefilter name="binaryFileTypePolicyFilter" desc="Filters for binary file policies">
+            <filteritem type="filename" name="*.deflate" desc="压缩语料fixture, 完成检查后可删除"/>
+            <filteritem type="filename" name="test_example.zip" desc="压缩测试依赖fixture, 完成检查后可删除"/>
+            <filteritem type="filename" name="npm_types_babel__helper-plugin-utils.tgz" desc="npm真实语料fixture, 完成检查后可删除"/>
             </filefilter>
         <filefilter name="binaryFileTypePolicyFilter" desc="Filters for binaryFile" >
             <filteritem type="filename" name="*.pem" desc="HTTP证书文件, 完成检查"/>
@@ -69,6 +72,9 @@
             <filteritem type="filename" name="*.jpg" desc="PNG图片文件, 完成检查"/>
             <filteritem type="filename" name="*.data" desc="cjprof测试需要, 完成检查"/>
             <filteritem type="filename" name="*.cjo" desc="cjcompat测试需要, 完成检查"/>
+            <filteritem type="filename" name="*.deflate" desc="压缩语料fixture, 完成检查后可删除"/>
+            <filteritem type="filename" name="test_example.zip" desc="压缩测试依赖fixture, 完成检查后可删除"/>
+            <filteritem type="filename" name="npm_types_babel__helper-plugin-utils.tgz" desc="npm真实语料fixture, 完成检查后可删除"/>
 		</filefilter>	
         </filefilterlist>
 		<licensematcherlist>
