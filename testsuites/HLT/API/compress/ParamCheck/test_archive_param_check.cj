@@ -9,7 +9,6 @@
 // LEVEL: 1
 // DEPENDENCE: test_example.tar.gz, test_example.tar, test_example, test_example.zip, no_permission, no_permission.tar.gz
 // EXEC: %compiler %import-cangjie-stdx %cmp_opt %f -o %output %cmp_utest_opt
-// EXEC: ls -l
 // RUN-EXEC: %run_stdx %output %run_utest_opt %run_args
 
 import std.fs.*

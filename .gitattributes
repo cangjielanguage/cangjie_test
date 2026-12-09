@@ -1,3 +1,15 @@
 testsuites/HLT/API/compress/GoCorpus/gnu-sparse-many-zeros.tar filter=lfs diff=lfs merge=lfs -text
 testsuites/HLT/API/compress/zlib/gzip_src.bin -text
 testsuites/HLT/API/compress/zlib/gzip_fhcrc.gz -text
+testsuites/HLT/API/compress/ParamCheck/ParamCheck/test_example.zip -text
+testsuites/HLT/API/compress/zlib/enc_df_l0_text.deflate -text
+testsuites/HLT/API/compress/zlib/enc_df_l1_text.deflate -text
+testsuites/HLT/API/compress/zlib/enc_df_l3_text.deflate -text
+testsuites/HLT/API/compress/zlib/enc_df_l6_text.deflate -text
+testsuites/HLT/API/compress/zlib/enc_df_st1_zeros.deflate -text
+testsuites/HLT/API/compress/zlib/enc_df_st2_zeros.deflate -text
+testsuites/HLT/API/compress/zlib/enc_df_st3_zeros.deflate -text
+testsuites/HLT/API/compress/TarInterop/npm_types_babel__helper-plugin-utils.tgz -text
+testsuites/HLT/API/compress/zlib/enc_df_wbm10_mixed.deflate -text
+testsuites/HLT/API/compress/zlib/enc_df_wbm14_mixed.deflate -text
+testsuites/HLT/API/compress/zlib/enc_df_wbm9_mixed.deflate -text
