@@ -5,10 +5,13 @@
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
 // EXEC: %compiler %cmp_opt %f -o %output
-// RUN-EXEC-PIPE: %run env DumpStackDepth=64 %run_opt %output %run_args 2>&1 | compare %f
-// ASSERT: scan runtime heap snapshot coverage pass
+// RUN-EXEC-PIPE: %run env DumpStackDepth=64 %run_opt %output %run_args 2>&1 | compare snapshot.txt
+// (Linux and x86) RUN-EXEC-PIPE: %run env cjHeapSize=5GB DumpStackDepth=1 %run_opt %output %run_args 2>&1 | compare snapshot-wide.txt
+// (Linux) RUN-EXEC-PIPE: %run env MRT_LOG_PATH=./snapshot-signal.log %run_opt %output failures 2>&1 | compare snapshot-signal.txt
 
 import std.fs.*
+import std.env.*
+import std.posix.{SIGUSR1, kill}
 import std.runtime.*
 import std.sync.*
 
@@ -55,11 +58,6 @@ struct SnapshotRecord {
 
 var snapshotGlobalRoot: ?SnapshotNode = SnapshotNode(1)
 
-func enqueueBlockingFinalizer(): Unit {
-    let value = SnapshotBlockingFinalizer()
-    blackBox(value.node.id)
-}
-
 func dumpTo(path: String, compilerCall: Bool): Bool {
     var result = false
     try (file = File(Path(path), ReadWrite)) {
@@ -74,7 +72,54 @@ func dumpTo(path: String, compilerCall: Bool): Bool {
     return result
 }
 
-main(): Int64 {
+func printHeader(path: String): Unit {
+    let size = "CANGJIE PROFILE 1.0.2".size
+    let header = Array<UInt8>(size + 5, repeat: 0)
+    try (file = File(Path(path), Read)) {
+        let read = file.read(header)
+        println("${path}: ${String.fromUtf8(header[0..size])}, " +
+            "ID width: ${header[size + 1..header.size]}, separator: ${header[size]}, bytes: ${read}")
+    }
+    remove(path)
+}
+
+func waitForSnapshotSignal(completed: () -> Bool): Bool {
+    if (kill(Int32(getProcessId()), SIGUSR1) != 0) {
+        return false
+    }
+    for (_ in 0..400) {
+        if (completed()) {
+            return true
+        }
+        sleep(5 * Duration.millisecond)
+    }
+    false
+}
+
+func exerciseSignalOutputFailure(): Unit {
+    let path = Path("item_data.dat")
+    let logPath = Path("snapshot-signal.log")
+    // A directory at the output path prevents the snapshot from being renamed.
+    Directory.create(path)
+    try {
+        if (waitForSnapshotSignal({ =>
+            exists(logPath) &&
+            String.fromUtf8(File.readFrom(logPath)).contains("Fail to rename file when dump heap data finished")
+        })) {
+            println(String.fromUtf8(File.readFrom(logPath)))
+        }
+    } finally {
+        remove(path)
+        removeIfExists(Path("item_data.dat.cache"))
+    }
+}
+
+main(args: Array<String>): Unit {
+    if (args.contains("failures")) {
+        // /dev/full opens successfully and reports ENOSPC when written.
+        dumpTo("/dev/full", false)
+        exerciseSignalOutputFailure()
+    }
     let head = SnapshotNode(2, snapshotGlobalRoot)
     snapshotGlobalRoot = head
     let bools = Array<Bool>(32, repeat: true)
@@ -92,7 +137,7 @@ main(): Int64 {
     let pinned = Array<Int32>(256, repeat: 99)
     let pinnedHandle = unsafe { acquireArrayRawData(pinned) }
 
-    enqueueBlockingFinalizer()
+    blackBox(SnapshotBlockingFinalizer().node.id)
     for (_ in 0..100) {
         gc(heavy: true)
         if (snapshotFinalizerStarted.load() == 1) {
@@ -101,19 +146,20 @@ main(): Int64 {
         sleep(Duration.millisecond)
     }
 
-    if (unsafe { CJ_MCC_DumpCJHeapData(-1) }) {
+    try {
+        let invalid = unsafe { CJ_MCC_DumpCJHeapData(-1) }
+        let compilerDump = dumpTo("./runtime_heap_compiler.dat", true)
+        dumpTo("./runtime_heap_api.dat", false)
+        println("compiler dump: ${compilerDump}, invalid descriptor: ${invalid}")
+    } finally {
         unsafe { releaseArrayRawData(pinnedHandle) }
-        return 1
     }
-    if (!dumpTo("./runtime_heap_compiler.dat", true)) {
-        unsafe { releaseArrayRawData(pinnedHandle) }
-        return 2
+    printHeader("./runtime_heap_compiler.dat")
+    printHeader("./runtime_heap_api.dat")
+    let signalOutput = "item_data.dat"
+    if (waitForSnapshotSignal({ => exists(Path(signalOutput)) })) {
+        printHeader(signalOutput)
     }
-    if (!dumpTo("./runtime_heap_api.dat", false)) {
-        unsafe { releaseArrayRawData(pinnedHandle) }
-        return 3
-    }
-    unsafe { releaseArrayRawData(pinnedHandle) }
 
     blackBox(bools[0])
     blackBox(shorts[0])
@@ -125,8 +171,24 @@ main(): Int64 {
     blackBox(largeObjects[0].id)
     blackBox(largeRecords[0].value)
     blackBox(pinned[0])
-    remove("./runtime_heap_compiler.dat")
-    remove("./runtime_heap_api.dat")
     println("runtime heap snapshot coverage pass")
-    return 0
 }
+
+// SEPARATE-FILE: snapshot.txt
+// ASSERT: scan runtime heap snapshot coverage pass
+// ASSERT: scan-not An exception has occurred
+// ASSERT: scan compiler dump: true, invalid descriptor: false
+// ASSERT: scan-3 CANGJIE PROFILE 1.0.2, ID width: [0, 0, 0, 4], separator: 0, bytes: 26
+
+// SEPARATE-FILE: snapshot-wide.txt
+// ASSERT: scan runtime heap snapshot coverage pass
+// ASSERT: scan-not An exception has occurred
+// ASSERT: scan compiler dump: true, invalid descriptor: false
+// ASSERT: scan-3 CANGJIE PROFILE 1.0.2, ID width: [0, 0, 0, 8], separator: 0, bytes: 26
+
+// SEPARATE-FILE: snapshot-signal.txt
+// ASSERT: scan runtime heap snapshot coverage pass
+// ASSERT: scan-not An exception has occurred
+// ASSERT: scan compiler dump: true, invalid descriptor: false
+// ASSERT: scan-3 CANGJIE PROFILE 1.0.2, ID width: [0, 0, 0, 4], separator: 0, bytes: 26
+// ASSERT: scan Fail to rename file when dump heap data finished

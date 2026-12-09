@@ -5,22 +5,25 @@
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
 // EXEC: %compiler %cmp_opt -g -O2 %f -o %output
-// RUN-EXEC-PIPE: %run %run_opt %output %run_args 2>&1 | compare %f
-// ASSERT: scan-not Thread created by:
-// ASSERT: regex \[frame\] default\.main\(\)\(.*06_get_stack_trace\.cj:24\)\s*\Z
+// RUN-EXEC-PIPE: %run %run_opt %output %run_args 2>&1 | compare default-stack.txt
 
-// Print the elements returned by getStackTrace(), including the final creator frame.
-func worker(): Unit {
-    try {
-        throw IllegalArgumentException("get")
-    } catch (e: Exception) {
-        for (frame in e.getStackTrace()) {
-            println("[frame] ${frame}")
-        }
+func worker<T>(_: T): Unit {
+    for (frame in Exception().getStackTrace()) {
+        println("[frame] ${frame}")
     }
 }
 
 main(): Unit {
-    let f = spawn { worker() }
+    let f = spawn { worker<Int64>(42) }
     f.get()
 }
+
+// (Linux) EXEC: %compiler %cmp_opt -g %stack_trace_format all %f -o %n.all
+// (Linux) RUN-EXEC-PIPE: %run %run_opt %n.all %run_args 2>&1 | compare all-stack.txt
+
+// SEPARATE-FILE: default-stack.txt
+// ASSERT: scan-not Thread created by:
+// ASSERT: regex \[frame\] default\.main\(\)\(.*06_get_stack_trace\.cj:17\)\s*\Z
+
+// SEPARATE-FILE: all-stack.txt
+// ASSERT: regex \[frame\].*worker<T[0-9]*>

@@ -94,6 +94,7 @@ int GetTaskRetWithTimeout(const CJThreadHandle handle, void** ret, int64_t timeo
 void ReleaseHandle(const CJThreadHandle handle);
 
 SemiCJThreadHandle CreateCJThread(const CJTaskFunc func, void* arg, struct CJThreadSpecificData* data, int num);
+int SuspendCJThread(void);
 int ResumeCJThread(SemiCJThreadHandle co);
 int GetCJThreadState(SemiCJThreadHandle co);
 void* GetCJThreadResult(SemiCJThreadHandle co);

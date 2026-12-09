@@ -5,12 +5,15 @@
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
 // EXEC: %compiler %cmp_opt %f -o %output
-// (not Windows) RUN-EXEC: %run env cjEnableGC=1 cjEnableHeapVerify=1 MRT_LOG_HEAP_VERIFY=./heap-pre.log %run_opt %output heap-pre.log pre
-// (not Windows) RUN-EXEC: %run env cjEnableGC=1 cjEnableHeapVerify=2 MRT_LOG_HEAP_VERIFY=./heap-post.log %run_opt %output heap-post.log post
-// (not Windows) RUN-EXEC: %run env cjEnableGC=2 cjHeapSize=128MB cjGCThreshold=2MB cjEnableHeapVerify=3 MRT_LOG_HEAP_VERIFY=./heap-both.log %run_opt %output heap-both.log both
-// (Windows) RUN-EXEC: set "cjEnableGC=1" && set "cjEnableHeapVerify=1" && set "MRT_LOG_HEAP_VERIFY=.\heap-pre.log" && %run %run_opt %output heap-pre.log pre
-// (Windows) RUN-EXEC: set "cjEnableGC=1" && set "cjEnableHeapVerify=2" && set "MRT_LOG_HEAP_VERIFY=.\heap-post.log" && %run %run_opt %output heap-post.log post
-// (Windows) RUN-EXEC: set "cjEnableGC=2" && set "cjHeapSize=128MB" && set "cjGCThreshold=2MB" && set "cjEnableHeapVerify=3" && set "MRT_LOG_HEAP_VERIFY=.\heap-both.log" && %run %run_opt %output heap-both.log both
+// (not Windows) RUN-EXEC-PIPE: %run env cjEnableGC=1 cjEnableHeapVerify=1 MRT_LOG_HEAP_VERIFY=./heap-pre.log %run_opt %output heap-pre.log pre 2>&1 | compare verify-pre.txt
+// (not Windows) RUN-EXEC-PIPE: %run env cjEnableGC=1 cjEnableHeapVerify=2 MRT_LOG_HEAP_VERIFY=./heap-post.log %run_opt %output heap-post.log post 2>&1 | compare verify-post.txt
+// (not Windows) RUN-EXEC-PIPE: %run env cjEnableGC=2 cjHeapSize=128MB cjGCThreshold=2MB cjEnableHeapVerify=3 MRT_LOG_HEAP_VERIFY=./heap-both.log %run_opt %output heap-both.log both 2>&1 | compare verify-both.txt
+// (Linux) RUN-EXEC-PIPE: %run env cjEnableGC=1 cjHeapSize=128MB cjGCThreshold=96MB cjEnableHeapVerify=1 MRT_LOG_HEAP_VERIFY=./heap-cache.log %run_opt %output heap-cache.log cache 2>&1 | compare verify-bitmap.txt
+// (Linux) RUN-EXEC-PIPE: %run env cjEnableGC=1 cjEnableHeapVerify=0 MRT_LOG_HEAP_VERIFY=./heap-disabled.log %run_opt %output heap-disabled.log disabled 2>&1 | compare verify-disabled.txt
+// (Linux) RUN-EXEC-PIPE: %run env cjEnableGC=1 cjBackupGCInterval=1ms MRT_REPORT=./heap-backup.log %run_opt %output heap-backup.log backup 2>&1 | compare backup-gc.txt
+// (Windows) RUN-EXEC-PIPE: set "cjEnableGC=1" && set "cjEnableHeapVerify=1" && set "MRT_LOG_HEAP_VERIFY=.\heap-pre.log" && %run %run_opt %output heap-pre.log pre 2>&1 | compare verify-pre.txt
+// (Windows) RUN-EXEC-PIPE: set "cjEnableGC=1" && set "cjEnableHeapVerify=2" && set "MRT_LOG_HEAP_VERIFY=.\heap-post.log" && %run %run_opt %output heap-post.log post 2>&1 | compare verify-post.txt
+// (Windows) RUN-EXEC-PIPE: set "cjEnableGC=2" && set "cjHeapSize=128MB" && set "cjGCThreshold=2MB" && set "cjEnableHeapVerify=3" && set "MRT_LOG_HEAP_VERIFY=.\heap-both.log" && %run %run_opt %output heap-both.log both 2>&1 | compare verify-both.txt
 
 import std.fs.*
 import std.ref.*
@@ -37,50 +40,55 @@ struct VerifiedEntry {
 
 let globalNode = VerifiedNode(1)
 
-func collectAndWait(): Unit {
+func collectAndWait(trigger!: () -> Unit = { => gc(heavy: true) }): Bool {
     let before = getGCCount()
     for (_ in 0..200) {
-        gc(heavy: true)
+        trigger()
         sleep(5 * Duration.millisecond)
         if (getGCCount() > before) {
-            return
+            return true
         }
     }
-    throw Exception("garbage collection did not complete")
+    false
 }
 
-func collectYoung(): Unit {
-    let before = getGCCount()
-    for (_ in 0..100) {
-        let batch = Array<Array<UInt8>>(128, {_ => Array<UInt8>(8192, repeat: 7)})
-        blackBox(batch)
-        sleep(5 * Duration.millisecond)
-        if (getGCCount() > before) {
-            return
-        }
-    }
-    throw Exception("allocation pressure did not trigger a collection")
+func collectYoung(): Bool {
+    collectAndWait(trigger: { => blackBox(Array<Array<UInt8>>(128, {_ => Array<UInt8>(8192, repeat: 7)})) })
 }
 
-func checkReport(path: String, mode: String): Unit {
-    let log = String.fromUtf8(File.readFrom(path))
-    let pre = log.contains("checkpoint=pre-GC passed complete=true errors=0")
-    let post = log.contains("checkpoint=post-GC passed complete=true errors=0")
-    if (pre != (mode != "post") || post != (mode != "pre") || log.contains(" failed complete=")) {
-        throw Exception("unexpected heap verifier report for ${mode}: ${log}")
+func exerciseBitmapCache(path: Path): Unit {
+    // Keep small allocations live across enough pages to exceed the verifier's bitmap cache.
+    let blockSize = 3584
+    let blocks = Array<Array<UInt8>>(20_000, {i => Array<UInt8>(blockSize, repeat: UInt8(i % 251))})
+    if (!collectAndWait() || !collectAndWait()) {
+        return
     }
-    if (mode == "both" && !log.split("\n").any({line =>
-        line.contains("old-to-young-edges=") && !line.contains("old-to-young-edges=0 ")
-    })) {
-        throw Exception("heap verifier did not scan any old-to-young references")
-    }
+    let intact = (0..blocks.size).iterator().all({i =>
+        blocks[i][0] == UInt8(i % 251) && blocks[i][blockSize - 1] == UInt8(i % 251)
+    })
+    println("verified bitmap blocks: ${intact}")
+    println(String.fromUtf8(File.readFrom(path)))
 }
 
 main(args: Array<String>): Unit {
-    if (args[1] == "both") {
+    let path = Path(args[0])
+    let mode = args[1]
+    if (mode == "cache") {
+        exerciseBitmapCache(path)
+        return
+    }
+    if (mode == "backup") {
+        if (collectAndWait(trigger: { => sleep(20 * Duration.millisecond) })) {
+            println(String.fromUtf8(File.readFrom(path)))
+        }
+        return
+    }
+    if (mode == "both") {
         // Age the global root before adding a reference to a newly allocated node.
         for (_ in 0..5) {
-            collectYoung()
+            if (!collectYoung()) {
+                return
+            }
         }
     }
     let node = VerifiedNode(2)
@@ -90,11 +98,52 @@ main(args: Array<String>): Unit {
     let entries = Array<VerifiedEntry>(32, repeat: VerifiedEntry(node, globalNode))
     let bytes = Array<UInt8>(64 * 1024, repeat: 42)
     let weak = WeakRef<VerifiedNode>(node, CleanupPolicy.EAGER)
-    collectAndWait()
-    if (globalNode.next.getOrThrow().id != 2 || node.next.getOrThrow().id != 1 ||
-        refs[refs.size - 1].id != 2 || entries[31].alias.id != 1 ||
-        bytes[bytes.size - 1] != 42 || weak.value.getOrThrow().id != 2) {
-        throw Exception("collection changed the verified object graph")
+    if (collectAndWait()) {
+        println("verified graph: ${globalNode.next.getOrThrow().id}, ${node.next.getOrThrow().id}, " +
+            "${refs[refs.size - 1].id}, ${entries[31].alias.id}, ${bytes[bytes.size - 1]}, ${weak.value.getOrThrow().id}")
+        if (exists(path)) {
+            println(String.fromUtf8(File.readFrom(path)))
+        }
     }
-    checkReport(args[0], args[1])
 }
+
+// SEPARATE-FILE: verify-pre.txt
+// ASSERT: scan-not An exception has occurred
+// ASSERT: scan-not failed complete=
+// ASSERT: scan checkpoint=pre-GC passed complete=true errors=0
+// ASSERT: scan-not checkpoint=post-GC
+// ASSERT: scan verified graph: 2, 1, 2, 1, 42, 2
+
+// SEPARATE-FILE: verify-post.txt
+// ASSERT: scan-not An exception has occurred
+// ASSERT: scan-not failed complete=
+// ASSERT: scan checkpoint=post-GC passed complete=true errors=0
+// ASSERT: scan-not checkpoint=pre-GC
+// ASSERT: scan verified graph: 2, 1, 2, 1, 42, 2
+
+// SEPARATE-FILE: verify-both.txt
+// ASSERT: scan-not An exception has occurred
+// ASSERT: scan-not failed complete=
+// ASSERT: scan checkpoint=pre-GC passed complete=true errors=0
+// ASSERT: scan checkpoint=post-GC passed complete=true errors=0
+// ASSERT: regex old-to-young-edges=[1-9][0-9]*
+// ASSERT: scan verified graph: 2, 1, 2, 1, 42, 2
+
+// SEPARATE-FILE: verify-bitmap.txt
+// ASSERT: scan-not An exception has occurred
+// ASSERT: scan-not failed complete=
+// ASSERT: scan checkpoint=pre-GC passed complete=true errors=0
+// ASSERT: scan-not checkpoint=post-GC
+// ASSERT: regex (?s)checkpoint=pre-GC passed.*checkpoint=pre-GC passed
+// ASSERT: scan verified bitmap blocks: true
+
+// SEPARATE-FILE: verify-disabled.txt
+// ASSERT: scan-not An exception has occurred
+// ASSERT: scan-not failed complete=
+// ASSERT: scan-not checkpoint=
+// ASSERT: scan verified graph: 2, 1, 2, 1, 42, 2
+
+// SEPARATE-FILE: backup-gc.txt
+// ASSERT: scan-not An exception has occurred
+// ASSERT: scan-not failed complete=
+// ASSERT: scan GCReason: backup
