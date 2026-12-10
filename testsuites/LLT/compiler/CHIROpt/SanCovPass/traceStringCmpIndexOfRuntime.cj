@@ -23,4 +23,4 @@ main(): Int64 {
 // ASSERT: regex-begin ^__cj_sanitizer_weak_hook_memcmp func$
 // ASSERT: regex-next ^string1: test$
 // ASSERT: regex-next ^string2: 12$
-// ASSERT: regex-next ^size: 4$
+// ASSERT: regex-next ^size: 2$

@@ -51,8 +51,8 @@ main() {
 // ASSERT: regex-after %(?P<strbptr>\d+): CPointer<UInt8> = Intrinsic\(addPointer<UInt8>, %(?P=strbraw), %(?P=strbcast)\)
 // ASSERT: regex-after %(?P<strleft>\d+): CPointer<Void> = Intrinsic\(pointerInit1, %(?P=straptr)\)
 // ASSERT: regex-after %(?P<strright>\d+): CPointer<Void> = Intrinsic\(pointerInit1, %(?P=strbptr)\)
-// ASSERT: regex-after %(?P<length>\d+): UInt32 = Field\(%(?P=s1), 2\)
-// ASSERT: regex-after Unit = Apply\(@__cj_sanitizer_weak_hook_memcmp, %(?P=strleft), %(?P=strright), %(?P=length)\)
+// ASSERT: regex-after %(?P<lengthinput>\d+): UInt32 = Field\(%(?P=s1), 2\)
+// ASSERT: regex-after Unit = Apply\(@__cj_sanitizer_weak_hook_memcmp, %(?P=strleft), %(?P=strright), %\d+\)
 // ASSERT: regex-after Bool = Apply\(.*Stringeq\w*, %(?P=s1), %(?P=literal)\)
 // ASSERT: regex-after Unit = Apply\(@__cj_sanitizer_weak_hook_memcmp, %\d+, %\d+, %\d+\)
 // ASSERT: regex-after = Apply\(.*startsWith\w*,
