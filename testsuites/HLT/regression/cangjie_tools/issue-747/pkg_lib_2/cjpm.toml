@@ -1,0 +1,77 @@
+# Copyright (c) Huawei Technologies Co., Ltd. 2025. All rights reserved.
+# This source file is part of the Cangjie project, licensed under Apache-2.0
+# with Runtime Library Exception.
+#
+# See https://cangjie-lang.cn/pages/LICENSE for license information.
+
+[package]
+  cjc-version = "1.2.0"
+  name = "pkg_lib_2"
+  organization = "corp"
+  description = "multi-word description with spaces, commas, and 123 数字"
+  version = "6.0.1"
+  target-dir = "custom_target"
+  script-dir = "artifacts"
+  output-type = "static"
+  compile-option = "-Woff=all"
+  override-compile-option = ""
+  link-option = ""
+
+[package.package-configuration."corp::pkg_lib_2"]
+  combine-all-deps = false
+
+[profile.build]
+
+[profile.build.combined]
+  "corp::pkg_lib_2" = "dynamic"
+
+[dependencies]
+  "corp::pkg_tf_0" = { path = "../pkg_tf_0" }
+  "corp::app_1" = { path = "../app_1" }
+  "corp::pkg_lib_3" = { path = "../pkg_lib_3" }
+  "corp::pkg_lib_1" = { path = "../pkg_lib_1" }
+  "corp::pkg_lib_0" = { path = "../pkg_lib_0" }
+
+[target.x86_64-w64-mingw32.bin-dependencies]
+  path-option = ["../pkg_macro_0/target/release/pkg_macro_0@corp", "../pkg_macro_1/target/release/pkg_macro_1@corp"]
+
+
+[target.x86_64-unknown-linux-gnu.bin-dependencies]
+  path-option = ["../pkg_macro_0/target/release/pkg_macro_0@corp", "../pkg_macro_1/target/release/pkg_macro_1@corp"]
+
+[target.aarch64-unknown-linux-gnu.bin-dependencies]
+  path-option = ["../pkg_macro_0/target/release/pkg_macro_0@corp", "../pkg_macro_1/target/release/pkg_macro_1@corp"]
+[target.arm64-apple-ios-simulator.bin-dependencies]
+  path-option = ["../pkg_macro_0/target/release/pkg_macro_0@corp", "../pkg_macro_1/target/release/pkg_macro_1@corp"]
+[target.x86_64-apple-ios-simulator.bin-dependencies]
+  path-option = ["../pkg_macro_0/target/release/pkg_macro_0@corp", "../pkg_macro_1/target/release/pkg_macro_1@corp"]
+[target.aarch64-linux-android26.bin-dependencies]
+  path-option = ["../pkg_macro_0/target/release/pkg_macro_0@corp", "../pkg_macro_1/target/release/pkg_macro_1@corp"]
+[target.aarch64-linux-android31.bin-dependencies]
+  path-option = ["../pkg_macro_0/target/release/pkg_macro_0@corp", "../pkg_macro_1/target/release/pkg_macro_1@corp"]
+[target.aarch64-linux-android32.bin-dependencies]
+  path-option = ["../pkg_macro_0/target/release/pkg_macro_0@corp", "../pkg_macro_1/target/release/pkg_macro_1@corp"]
+[target.aarch64-linux-android35.bin-dependencies]
+  path-option = ["../pkg_macro_0/target/release/pkg_macro_0@corp", "../pkg_macro_1/target/release/pkg_macro_1@corp"]
+[target.aarch64-linux-android23.bin-dependencies]
+  path-option = ["../pkg_macro_0/target/release/pkg_macro_0@corp", "../pkg_macro_1/target/release/pkg_macro_1@corp"]
+[target.arm-linux-android23.bin-dependencies]
+  path-option = ["../pkg_macro_0/target/release/pkg_macro_0@corp", "../pkg_macro_1/target/release/pkg_macro_1@corp"]
+[target.x86_64-linux-android26.bin-dependencies]
+  path-option = ["../pkg_macro_0/target/release/pkg_macro_0@corp", "../pkg_macro_1/target/release/pkg_macro_1@corp"]
+[target.x86_64-linux-android31.bin-dependencies]
+  path-option = ["../pkg_macro_0/target/release/pkg_macro_0@corp", "../pkg_macro_1/target/release/pkg_macro_1@corp"]
+[target.x86_64-linux-android35.bin-dependencies]
+  path-option = ["../pkg_macro_0/target/release/pkg_macro_0@corp", "../pkg_macro_1/target/release/pkg_macro_1@corp"]
+[target.x86_64-linux-ohos.bin-dependencies]
+  path-option = ["../pkg_macro_0/target/release/pkg_macro_0@corp", "../pkg_macro_1/target/release/pkg_macro_1@corp"]
+[target.aarch64-linux-ohos.bin-dependencies]
+  path-option = ["../pkg_macro_0/target/release/pkg_macro_0@corp", "../pkg_macro_1/target/release/pkg_macro_1@corp"]
+[target.armv7a-huawei-hongmeng-musleabi.bin-dependencies]
+  path-option = ["../pkg_macro_0/target/release/pkg_macro_0@corp", "../pkg_macro_1/target/release/pkg_macro_1@corp"]
+[target.arm64-apple-ios.bin-dependencies]
+  path-option = ["../pkg_macro_0/target/release/pkg_macro_0@corp", "../pkg_macro_1/target/release/pkg_macro_1@corp"]
+[target.aarch64-apple-darwin.bin-dependencies]
+  path-option = ["../pkg_macro_0/target/release/pkg_macro_0@corp", "../pkg_macro_1/target/release/pkg_macro_1@corp"]
+[target.x86_64-apple-darwin.bin-dependencies]
+  path-option = ["../pkg_macro_0/target/release/pkg_macro_0@corp", "../pkg_macro_1/target/release/pkg_macro_1@corp"]

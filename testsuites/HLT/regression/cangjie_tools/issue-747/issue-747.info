@@ -1,0 +1,26 @@
+/*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2025. All rights reserved.
+ * This source file is part of the Cangjie project, licensed under Apache-2.0
+ * with Runtime Library Exception.
+ * 
+ * See https://cangjie-lang.cn/pages/LICENSE for license information.
+ */
+
+// ============================================================
+// fuzzer: cjpm_fuzz
+// seed: 139
+// config: .\configs\tomlfuzz_bindep_combined.json
+// talkless-commit: 67e3051feee2758722cd9441ee5a5b3857f9a87f-dirty
+// reproduce: cd cjpm_fuzz && cjpm run -- --config .\configs\tomlfuzz_bindep_combined.json --cases 50 --seed 100
+// ============================================================
+// LEVEL: 0
+// DEPENDENCE: ../%n
+// (!target_mac) EXEC: cd %n/pkg_macro_0 && %cjpm build %cjpm_opt -V 2>&1 | compare ../check1.txt
+// (!target_mac) EXEC: cd %n/pkg_macro_1 && %cjpm build %cjpm_opt -V 2>&1 | compare ../check2.txt
+// (!target_mac) EXEC: cd %n && %cjpm build %cjpm_opt -V 2>&1 | compare check3.txt
+// (!target_mac) EXEC: cd %n/pkg_lib_0 && %cjpm build %cjpm_opt -V 2>&1 | compare ../check4.txt
+// (!target_mac) EXEC: cd %n/pkg_lib_1 && %cjpm build %cjpm_opt -V 2>&1 | compare ../check5.txt
+// (!target_mac) EXEC: cd %n/pkg_lib_2 && %cjpm build %cjpm_opt -V 2>&1 | compare ../check6.txt
+// (!target_mac) EXEC: cd %n/pkg_lib_3 && %cjpm build %cjpm_opt -V 2>&1 | compare ../check7.txt
+// (!target_mac) EXEC: cd %n/pkg_lib_4 && %cjpm build %cjpm_opt -V 2>&1 | compare ../check8.txt
+// (!target_mac) EXEC: cd %n/pkg_tf_0 && %cjpm build %cjpm_opt -V 2>&1 | compare ../check9.txt
