@@ -6,7 +6,7 @@
 
 // LEVEL: 1
 // TIMEOUT: 30
-// EXEC: %compiler %cmp_opt %disableFuncInlining %disableAPC %f -o %output
+// EXEC: %compiler %local %cmp_opt %disableFuncInlining %disableAPC %f -o %output
 // RUN-EXEC-PIPE: %run %run_opt %output 400000 | compare %f
 // ASSERT: scan deaths: fin=0 loc=0 (expected 0 = never fires)
 
