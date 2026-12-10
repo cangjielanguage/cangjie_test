@@ -13,7 +13,9 @@ public struct S {
     public var x2: Float32 = 0.0
     public var x3: Float64 = 0.0
     public var x4: Float64 = 0.0
-    public var x5: VArray<UInt32, $2> /*_Complex float*/ = [0, 0]
+    public var x5: VArray<Float32, $2> /*_Complex float*/ = [0.0, 0.0]
+    public var x6: VArray<Float64, $2> /*_Complex double*/ = [0.0, 0.0]
+    public var x7: VArray<Float64, $2> /*_Complex long double*/ = [0.0, 0.0]
 }
 
 foreign func f2(x: Float32): Float32
@@ -22,7 +24,11 @@ foreign func f3(x: Float64): Float64
 
 foreign func f4(x: Float64): Float64
 
-// foreign func f5(x: VArray<UInt32, $2> /*_Complex float*/): VArray<UInt32, $2> /*_Complex float*/
+// foreign func f5(x: VArray<Float32, $2> /*_Complex float*/): VArray<Float32, $2> /*_Complex float*/
+
+// foreign func f6(x: VArray<Float64, $2> /*_Complex double*/): VArray<Float64, $2> /*_Complex double*/
+
+// foreign func f7(x: VArray<Float64, $2> /*_Complex long double*/): VArray<Float64, $2> /*_Complex long double*/
 
 @ObjC
 public open foreign class M {
@@ -30,10 +36,14 @@ public open foreign class M {
     protected var x2: Float32
     protected var x3: Float64
     protected var x4: Float64
-    // protected var x5: VArray<UInt32, $2> /*_Complex float*/
+    // protected var x5: VArray<Float32, $2> /*_Complex float*/
+    // protected var x6: VArray<Float64, $2> /*_Complex double*/
+    // protected var x7: VArray<Float64, $2> /*_Complex long double*/
     @ForeignName["f2:"] public open func f2(x: Float32): Float32
     @ForeignName["f3:"] public open func f3(x: Float64): Float64
     @ForeignName["f4:"] public open func f4(x: Float64): Float64
-    // @ForeignName["f5:"] public open func f5(x: VArray<UInt32, $2> /*_Complex float*/): VArray<UInt32, $2> /*_Complex float*/
+    // @ForeignName["f5:"] public open func f5(x: VArray<Float32, $2> /*_Complex float*/): VArray<Float32, $2> /*_Complex float*/
+    // @ForeignName["f6:"] public open func f6(x: VArray<Float64, $2> /*_Complex double*/): VArray<Float64, $2> /*_Complex double*/
+    // @ForeignName["f7:"] public open func f7(x: VArray<Float64, $2> /*_Complex long double*/): VArray<Float64, $2> /*_Complex long double*/
 }
 */

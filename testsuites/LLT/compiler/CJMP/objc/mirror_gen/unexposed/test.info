@@ -22,6 +22,6 @@ public struct M {
     public var h: VArray<Int64, $2> /*_Complex long long*/ = [0, 0]
     public var i: VArray<UInt8, $2> /*_Complex unsigned char*/ = [0, 0]
     public var j: VArray<Int8, $2> /*_Complex signed char*/ = [0, 0]
-    public var k: VArray<UInt32, $2> /*_Complex float*/ = [0, 0]
+    public var k: VArray<Float32, $2> /*_Complex float*/ = [0.0, 0.0]
 }
 */
