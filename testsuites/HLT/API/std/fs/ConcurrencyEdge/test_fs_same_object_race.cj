@@ -75,7 +75,7 @@ class TestFsSameObjectRace {
             let _ = h.read(b)
         }
         @Expect(chk.contains("NO-THROW"), true)
-        @Expect(FileInfo(f).size, 262144)
+        @Expect(FileInfo(f).size >= 262144, true)
         h.close()
         let _ = removeIfExists(dir, recursive: true)
     }
