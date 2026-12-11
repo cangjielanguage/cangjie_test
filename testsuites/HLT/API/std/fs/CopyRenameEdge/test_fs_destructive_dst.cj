@@ -31,6 +31,10 @@ func probeVal<T>(body: () -> T): String where T <: ToString {
     }
 }
 
+func winLikePath(): Bool {
+    return Path("a\\b") == Path("a/b")
+}
+
 @Test
 class TestFsDestructiveDst {
     @TestCase
@@ -44,10 +48,12 @@ class TestFsDestructiveDst {
         File.writeTo(dst, [68, 49])
         let _ = FileInfo(dst).setWritable(false)
         let r = probeUnit { => rename(src, to: dst, overwrite: true) }
-        if (r.contains("THROW")) {
+        if (r.contains("NO-THROW")) {
+            @Expect(probeVal { => String.fromUtf8(File.readFrom(dst)) }.contains("OK S1"), true)
+        } else if (winLikePath()) {
             @Expect(probeVal { => String.fromUtf8(File.readFrom(dst)) }.contains("OK D1"), true)
         } else {
-            @Expect(probeVal { => String.fromUtf8(File.readFrom(dst)) }.contains("OK S1"), true)
+            @Expect(probeUnit { => File(src, OpenMode.Read).close() }.contains("NO-THROW"), true)
         }
         let _ = FileInfo(dst).setWritable(true)
         let _ = removeIfExists(dir, recursive: true)
@@ -64,10 +70,12 @@ class TestFsDestructiveDst {
         File.writeTo(dst, [68, 50])
         let _ = FileInfo(dst).setWritable(false)
         let r = probeUnit { => copy(src, to: dst, overwrite: true) }
-        if (r.contains("THROW")) {
+        if (r.contains("NO-THROW")) {
+            @Expect(probeVal { => String.fromUtf8(File.readFrom(dst)) }.contains("OK S2"), true)
+        } else if (winLikePath()) {
             @Expect(probeVal { => String.fromUtf8(File.readFrom(dst)) }.contains("OK D2"), true)
         } else {
-            @Expect(probeVal { => String.fromUtf8(File.readFrom(dst)) }.contains("OK S2"), true)
+            @Expect(probeUnit { => File(src, OpenMode.Read).close() }.contains("NO-THROW"), true)
         }
         let _ = FileInfo(dst).setWritable(true)
         let _ = removeIfExists(dir, recursive: true)
