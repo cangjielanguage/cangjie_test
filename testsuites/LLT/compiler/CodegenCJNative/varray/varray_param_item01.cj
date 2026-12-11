@@ -10,6 +10,9 @@
 // EXEC-PIPE: %compiler %cmp_opt %enableO2 -o %output %f
 // RUN-EXEC-PIPE: %run %run_opt %output %run_args
 
+// EXEC-PIPE: %compiler %cmp_opt %enableO2 %disableFuncInlining -o %output %f
+// RUN-EXEC-PIPE: %run %run_opt %output %run_args
+
 // `VArray<T, $N>(repeat: x)` is a CHIR `VArrayBuilder(size, item, initFunc)`.
 // The builder is initialized by `item` when `initFunc` is a null constant, and
 // by `initFunc` when `item` is a null constant. CodeGen used to decide by
@@ -20,8 +23,13 @@
 // function pointer from a null address and called an empty closure with an
 // empty TypeInfo, which crashes at run time.
 //
-// -O0 keeps the value a parameter, so it is the direct signal; -O2 also runs
-// here because inlining may or may not turn `item` into a local variable.
+// -O0 keeps the value a parameter, so it is the direct signal. -O2 alone
+// covers only part of it: CHIR inlining removes six of the seven case functions
+// (`fromParam`, `fromSingleParam`, `fromStructParam`, `Holder.fromParam`,
+// `Holder.fromParamStatic`, `fromLambdaParam`) and only `fromWideParam` keeps
+// its parameter - checked with --dump-chir, not assumed. The third run keeps -O2
+// but disables CHIR function inlining, so every case reaches CodeGen with a
+// parameter at the optimization level the issue asks for.
 // Element types covered: Int64 and a struct. Every case is compared against a
 // scalar expectation so a wrong initial value cannot pass silently.
 
