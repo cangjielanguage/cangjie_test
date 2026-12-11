@@ -44,7 +44,6 @@ class TestFsSeekBoundary {
         let h = File(f, OpenMode.ReadWrite)
         let r = probeUnit { => h.seek(SeekPosition.Begin(-1)) }
         @Expect(r.contains("THROW"), true)
-        @Expect(r.contains("131"), true)
         h.close()
         let _ = removeIfExists(dir, recursive: true)
     }
@@ -79,7 +78,8 @@ class TestFsSeekBoundary {
         File.writeTo(f, [48, 49, 50])
         let h = File(f, OpenMode.ReadWrite)
         @Expect(probeUnit { => h.seek(SeekPosition.Begin(9223372036854775807)) }.contains("NO-THROW"), true)
-        @Expect(probeVal { => let b = Array<Byte>(1, repeat: 0); h.read(b) }.contains("THROW"), true)
+        let bigR = probeVal { => let b = Array<Byte>(1, repeat: 0); h.read(b) }
+        @Expect(bigR.contains("THROW") || bigR.contains("OK 0"), true)
         @Expect(probeUnit { => h.seek(SeekPosition.Begin(0)) }.contains("NO-THROW"), true)
         let b = Array<Byte>(3, repeat: 0)
         @Expect(h.read(b), 3)

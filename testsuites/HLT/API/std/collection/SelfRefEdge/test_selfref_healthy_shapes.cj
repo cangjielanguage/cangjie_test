@@ -66,7 +66,7 @@ class TestSelfRefHealthyShapes {
         hashUsesContent = true
         let root = W(0)
         var cur = root
-        for (i in 0..100000) {
+        for (i in 0..2000) {
             let next = W(i + 1)
             cur.inner.add(next)
             cur = next

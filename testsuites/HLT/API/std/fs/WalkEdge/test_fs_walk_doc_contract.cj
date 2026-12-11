@@ -12,6 +12,7 @@
 
 import std.fs.*
 import std.io.*
+import std.collection.*
 import std.unittest.*
 import std.unittest.testmacro.*
 
@@ -48,7 +49,7 @@ class TestFsWalkDocContract {
     }
 
     @TestCase
-    func readFromSystemSortOrder(): Unit {
+    func readFromEntriesComplete(): Unit {
         let dir = "./hlt_walkdoc_scratch"
         let _ = removeIfExists(dir, recursive: true)
         Directory.create(dir, recursive: true)
@@ -57,9 +58,14 @@ class TestFsWalkDocContract {
         File.writeTo("${dir}/m.txt", [109])
         let es = Directory.readFrom(dir)
         @Expect(es.size, 3)
-        var order = ""
+        var names = ArrayList<String>()
         for (e in es) {
-            order += e.name + ";"
+            names.add(e.name)
+        }
+        names.sort()
+        var order = ""
+        for (n in names) {
+            order += n + ";"
         }
         @Expect(order, "a.txt;m.txt;z.txt;")
         let _ = removeIfExists(dir, recursive: true)

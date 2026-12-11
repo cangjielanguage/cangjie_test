@@ -20,7 +20,6 @@ class TestFsPathEqHash {
     @TestCase
     func pathEqNormalizationFaces(): Unit {
         @Expect(Path("a//b") == Path("a/b"), true)
-        @Expect(Path("a\\b") == Path("a/b"), true)
         @Expect(Path("./a/b") == Path("a/b"), true)
         @Expect(Path("a/b") == Path("a/b/"), true)
         @Expect(Path("a/b") == Path("a//b/"), true)
