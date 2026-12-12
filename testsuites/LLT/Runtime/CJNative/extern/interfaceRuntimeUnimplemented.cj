@@ -5,24 +5,15 @@
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
 // EXEC-PIPE-1: %compiler %cmp_opt %f -o %output 2>&1 | compare %f
-// ASSERT: scan static invocation contains unimplemented static function 'memberAccess'
-// ASSERT: scan static invocation contains unimplemented static function 'memberUpdate'
-// ASSERT: scan static invocation contains unimplemented static function 'indexedAccess'
-// ASSERT: scan static invocation contains unimplemented static function 'indexedUpdate'
-// ASSERT: scan static invocation contains unimplemented static function 'functionCall'
-// ASSERT: scan static invocation contains unimplemented static function 'toExtern'
+// ASSERT: scan-1 error: can not instantiate 'Generics-T' by interface or abstract class 'Interface-AbstractRT' for it has unimplemented static member
+// ASSERT: scan-1 interfaceRuntimeUnimplemented.cj:18:40:
+// ASSERT: scan-1 1 error generated
 
-// Negative: an interface satisfies `T <: ForeignRuntime<T>` while leaving the runtime
-// functions abstract, so `Extern<T>` operations desugar to static calls that have no
-// implementation. Member access, indexing, calls, and updates desugar to `memberAccess`,
-// `indexedAccess`, `functionCall`, `memberUpdate` and `indexedUpdate`. Implicit conversion
-// to `Extern` desugars to `toExtern`. Each one must report the ordinary "unimplemented
-// static function" error, exactly as a hand-written `T.memberAccess(e, "field")` does. This is the regression guard for the former crash: the desugaring resolved the
-// runtime function by scanning only the members `T` declares itself, so a runtime type
-// that merely inherits them from `ForeignRuntime<T>` yielded a null declaration and
-// aborted. These errors are reported by the desugaring after type checking, which does
-// not run if type checking reported an error, so the explicit conversion back with
-// `fromExtern` is tested in `interfaceRuntimeUnimplementedFromExtern.cj`.
+// Negative: an interface cannot be used as the type argument of `ForeignRuntime<T>`
+// while leaving its static functions abstract. The generic type completeness check
+// rejects the declaration at `AbstractRT` before the `Extern<T>` operations below
+// are desugared. This case now guards that declaration-time diagnostic. The explicit
+// `fromExtern` form is checked in `interfaceRuntimeUnimplementedFromExtern.cj`.
 
 interface AbstractRT <: ForeignRuntime<AbstractRT> {}
 
