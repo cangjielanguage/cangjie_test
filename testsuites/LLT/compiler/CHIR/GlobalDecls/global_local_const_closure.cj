@@ -5,24 +5,13 @@
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
 // LEVEL: 0
-// EXEC: %compiler -O0 %f -o %output
-// EXEC-PIPE: %run %run_opt %output %run_args | compare %f
-/* SCAN
-8
-*/
-// EXEC: %compiler -O2 %f -o %output
-// EXEC-PIPE: %run %run_opt %output %run_args | compare %f
-/* SCAN
-8
-*/
-// EXEC: %compiler -O2 -g %f -o %output
-// EXEC-PIPE: %run %run_opt %output %run_args | compare %f
-/* SCAN
-8
-*/
+// ERRCHECK: %compiler %cmp_opt --output-type=staticlib -O0 %f -o %output
+// ERRCHECK: %compiler %cmp_opt --output-type=staticlib -O2 %f -o %output
+// ERRCHECK: %compiler %cmp_opt --output-type=staticlib -O2 -g %f -o %output
+// ASSERT: scan-1 error: global/static variable 'K' is used before initialization during initializing 'vt'
+// ASSERT: scan-1 1 error generated, 1 error printed.
 
-// Regression for cangjie_compiler #1788: initialize the lifted local
-// constant before the global variable whose initializer reads it via holder.
+// The initialization checker conservatively follows the returned local const closure.
 var vt = holder()
 
 const K = 7

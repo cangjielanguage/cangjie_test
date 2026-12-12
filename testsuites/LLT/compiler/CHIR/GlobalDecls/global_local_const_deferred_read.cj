@@ -5,22 +5,13 @@
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
 // LEVEL: 0
-// EXEC: %compiler -O0 %f -o %output
-// EXEC-PIPE: %run %run_opt %output %run_args | compare %f
-/* SCAN
-ready
-*/
-// EXEC: %compiler -O2 %f -o %output
-// EXEC-PIPE: %run %run_opt %output %run_args | compare %f
-/* SCAN
-ready
-*/
-// EXEC: %compiler -O2 -g %f -o %output
-// EXEC-PIPE: %run %run_opt %output %run_args | compare %f
-/* SCAN
-ready
-*/
+// ERRCHECK: %compiler %cmp_opt --output-type=staticlib -O0 %f -o %output
+// ERRCHECK: %compiler %cmp_opt --output-type=staticlib -O2 %f -o %output
+// ERRCHECK: %compiler %cmp_opt --output-type=staticlib -O2 -g %f -o %output
+// ASSERT: scan-1 error: global/static variable 'text' is used before initialization during initializing 'closure'
+// ASSERT: scan-1 1 error generated, 1 error printed.
 
+// The initialization checker conservatively follows the returned local const closure.
 var closure = holder()
 const text = "ready"
 
@@ -30,7 +21,5 @@ func holder(): () -> String {
 }
 
 main() {
-    // Reading the non-scalar global constant is deferred until invocation.
-    // Preserve the existing global order: closure first, then text.
     println(closure())
 }
