@@ -7,12 +7,23 @@
 // EXEC-PIPE: %compiler %cmp_opt -o %output %f
 // RUN-EXEC-PIPE: %run %run_opt %output %run_args
 
+// EXEC-PIPE: %compiler %cmp_opt -O1 -o %output %f
+// RUN-EXEC-PIPE: %run %run_opt %output %run_args
+
 // EXEC-PIPE: %compiler %cmp_opt %enableO2 -o %output %f
 // RUN-EXEC-PIPE: %run %run_opt %output %run_args
 
+// EXEC-PIPE: %compiler %cmp_opt -Os -o %output %f
+// RUN-EXEC-PIPE: %run %run_opt %output %run_args
+
+// EXEC-PIPE: %compiler %cmp_opt -Oz -o %output %f
+// RUN-EXEC-PIPE: %run %run_opt %output %run_args
+
 // The regression signal of the zero-length part is that it compiles: the init
-// loop used to store one element into the zero-sized array, which broke llc at
-// -O2 with "CJStackPointerInserter-Check: The Imm exceeds the struct range".
+// loop used to store one element into the zero-sized array, which from -O1 up
+// broke llc with "CJStackPointerInserter-Check: The Imm exceeds the struct
+// range" once the zero-sized array was merged into a neighbouring stack object.
+// Hence the case runs at -O0, -O1, -O2, -Os and -Oz.
 // The size of a VArray<Int64, $0> is a compile-time constant, so it is only
 // printed here; the runtime assertion below is the positive control that the
 // same loop still fills a non-empty VArray.

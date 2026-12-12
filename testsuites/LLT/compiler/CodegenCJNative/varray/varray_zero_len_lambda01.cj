@@ -7,8 +7,23 @@
 // EXEC-PIPE: %compiler %cmp_opt -o %output %f
 // RUN-EXEC-PIPE: %run %run_opt %output %run_args
 
+// EXEC-PIPE: %compiler %cmp_opt -O1 -o %output %f
+// RUN-EXEC-PIPE: %run %run_opt %output %run_args
+
 // EXEC-PIPE: %compiler %cmp_opt %enableO2 -o %output %f
 // RUN-EXEC-PIPE: %run %run_opt %output %run_args
+
+// EXEC-PIPE: %compiler %cmp_opt -Os -o %output %f
+// RUN-EXEC-PIPE: %run %run_opt %output %run_args
+
+// EXEC-PIPE: %compiler %cmp_opt -Oz -o %output %f
+// RUN-EXEC-PIPE: %run %run_opt %output %run_args
+
+// The callback of a zero-length VArray must never run, at any level. The one
+// extra iteration of the init loop used to call it with i == 0 at -O0, -O2, -Os
+// and -Oz; at -O1 the same iteration stored into a merged stack object and broke
+// llc with "CJStackPointerInserter-Check: The Imm exceeds the struct range".
+// Both the callback counters and the sizes are checked below.
 var int64Calls = 0
 var structCalls = 0
 
