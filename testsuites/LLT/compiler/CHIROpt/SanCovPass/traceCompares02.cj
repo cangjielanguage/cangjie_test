@@ -37,6 +37,6 @@ main() {
 // ASSERT: regex-after %(?P<zero>\d+): Int32 = Constant\(0i\)
 // ASSERT: regex-after %(?P<lhs>\d+): UInt32 = NumericCast\(%(?P=result)\)
 // ASSERT: regex-after %(?P<rhs>\d+): UInt32 = NumericCast\(%(?P=zero)\)
-// ASSERT: regex-after Unit = Apply\(@__sanitizer_cov_trace_const_cmp4, %(?P=lhs), %(?P=rhs)\)
+// ASSERT: regex-after Unit = Apply\(@__sanitizer_cov_trace_const_cmp4, %(?P=rhs), %(?P=lhs)\)
 // ASSERT: regex-after %(?P<equal>\d+): Bool = Equal\(%(?P=result), %(?P=zero)\)
 // ASSERT: regex-after Branch\(%(?P=equal), #\d+, #\d+\)
