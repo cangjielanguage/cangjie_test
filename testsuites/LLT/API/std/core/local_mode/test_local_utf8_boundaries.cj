@@ -25,6 +25,13 @@ func expectDecodeError(bytes: Array<UInt8> @local?, index: Int64): Unit {
     check(caught, "invalid UTF-8 or index must be rejected")
 }
 
+func expectPlainDecodeError(bytes: Array<UInt8>, index: Int64): Unit {
+    var caught = false
+    try { let _ = Rune.fromUtf8(bytes, index) }
+    catch (_: IllegalArgumentException) { caught = true }
+    check(caught, "plain path must reject invalid UTF-8 or index")
+}
+
 exclave func checkInvalidBytes(bytes: Array<UInt8> @local!): Unit {
     expectDecodeError(bytes, 0)
 }
@@ -87,11 +94,11 @@ func checkDecodeViewBounds(): Unit {
     expectDecodeError(view, 1)
     check(Rune.fromUtf8(view, 0) == (r'B', 1), "decoding must honor the slice offset")
     let heap = [0x41u8, 0x42u8].slice(1, 1)
-    // The heap guard is `index >= size`, so a negative index is not rejected; it reads the byte
-    // before the slice offset instead. That is the historical result the plain path keeps.
-    let (negativeRune, negativeSize) = Rune.fromUtf8(heap, -1)
-    check(negativeRune == r'A' && negativeSize == 1,
-        "heap decoding keeps the historical negative-index read")
+    // Negative indices must be rejected on the plain path as well. It used to read the byte
+    // before the slice offset, and large negative values overflowed the pointer and crashed.
+    expectPlainDecodeError(heap, -1)
+    expectPlainDecodeError(heap, Int64.Min)
+    expectPlainDecodeError(heap, -7722461665546163220)
 
     // Continuation bytes outside a view cannot complete its final character.
     let multibyte: Array<UInt8> @local! = [0x55, 0xC2, 0xA2, 0x55, 0xE4, 0xBD, 0xA0,

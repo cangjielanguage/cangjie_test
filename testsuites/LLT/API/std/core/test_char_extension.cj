@@ -235,6 +235,25 @@ class RuneExtensionTest {
             caseException07 = e
         }
         anomalyAssert("testInvalidFromUtf8_6byte_0xFD", caseException07, "Invalid Unicode scalar value: invalid leading byte '253' at index '0'.")
+
+        // Negative indices must be rejected instead of reading out of bounds.
+        var caseException08: ?Exception = None
+        try {
+            Rune.fromUtf8([0x41u8, 0x42u8], -1)
+        } catch (e: IllegalArgumentException) {
+            caseException08 = e
+        }
+        anomalyAssert("testInvalidFromUtf8_negative", caseException08,
+            "Invalid UTF-8 byte sequence: index '-1' is out of bounds, size is '2'.")
+
+        var caseException09: ?Exception = None
+        try {
+            Rune.fromUtf8([0x41u8, 0x42u8], Int64.Min)
+        } catch (e: IllegalArgumentException) {
+            caseException09 = e
+        }
+        anomalyAssert("testInvalidFromUtf8_negative_min", caseException09,
+            "Invalid UTF-8 byte sequence: index '-9223372036854775808' is out of bounds, size is '2'.")
     }
 
     /*
@@ -353,6 +372,25 @@ class RuneExtensionTest {
             caseException05,
             "Invalid UTF-8 character: byte '253' is not a valid leading byte."
         )
+
+        // Negative indices must be rejected with IllegalArgumentException.
+        var caseException06: ?Exception = None
+        try {
+            Rune.utf8Size([0x41u8, 0x42u8], -1)
+        } catch (e: IllegalArgumentException) {
+            caseException06 = e
+        }
+        anomalyAssert("testInvalidUtf8Size_negative", caseException06,
+            "Invalid UTF-8 byte sequence: index '-1' is out of bounds, size is '2'.")
+
+        var caseException07: ?Exception = None
+        try {
+            Rune.utf8Size([0x41u8, 0x42u8], Int64.Min)
+        } catch (e: IllegalArgumentException) {
+            caseException07 = e
+        }
+        anomalyAssert("testInvalidUtf8Size_negative_min", caseException07,
+            "Invalid UTF-8 byte sequence: index '-9223372036854775808' is out of bounds, size is '2'.")
     }
 
     /*
