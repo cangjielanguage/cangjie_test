@@ -135,11 +135,6 @@ public var var_1743083411220_2517: Range<UInt32> = ((UInt32(UInt32(229)) & 127).
 public const var_1743083411220_2574: Bool = true
 var var_1743083411220_2589: UInt8 = UInt8(Int8(UInt8(UInt8(171))))
 let var_1743083411220_2624: (Bool, UInt8, Int64, Float64) = (false, UInt8(Int8(UInt8(Int8(56)))), Int64(56), Float64(87.0))
-let var_1743083411220_2641: ?Bool = (match (Enum_1743083411220_69.enumValue_1743083411220_2644(func_1743083411220_493,
-    Int8(-66), func_1743083411220_604)) {
-    case newVar: Bool => Option<Bool>.Some(newVar)
-    case _ => Option<Bool>.None
-})
 public var var_1743083411220_2697: (Range<Int8>, Option<UInt64>) = (((Int8(Int8(-5)) & 127)..(Int8(Int8(-110)) & 127) : (Int64(114) |
         1)), Option<UInt64>.None)
 var var_1743083411220_2714: UInt64 = UInt64(74)
@@ -505,6 +500,14 @@ X]0!k
     }
     public func close(): Unit {}
 }
+
+var var_1743083411220_3381: VArray<Float64, $4> = [Float64(-43.0), Float64(-98.0), Float64(116.0), Float64(-12.0)];
+
+let var_1743083411220_2641: ?Bool = (match (Enum_1743083411220_69.enumValue_1743083411220_2644(func_1743083411220_493,
+    Int8(-66), func_1743083411220_604)) {
+    case newVar: Bool => Option<Bool>.Some(newVar)
+    case _ => Option<Bool>.None
+})
 
 public enum Enum_1743083411220_69 {
     defaultValue
@@ -1220,8 +1223,6 @@ B^Dfb
         }
     };
 
-    static var var_1743083411220_3381: VArray<Float64, $4> = [Float64(-43.0), Float64(-98.0), Float64(116.0),
-        Float64(-12.0)];
     public open override func func_1743083411220_1066(param_1743083411220_1067: Int64): Array<Array<Bool>> { // block id: 3314
         match (match (Enum_1743083411220_69.enumValue_1743083411220_2406(
             ((UInt64(UInt64(85)) & 127)..(UInt64(UInt64(145)) & 127) : (Int64(62) | 1)))) {
