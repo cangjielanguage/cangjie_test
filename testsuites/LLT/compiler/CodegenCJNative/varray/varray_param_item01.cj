@@ -24,12 +24,11 @@
 // empty TypeInfo, which crashes at run time.
 //
 // -O0 keeps the value a parameter, so it is the direct signal. -O2 alone
-// covers only part of it: CHIR inlining removes six of the seven case functions
-// (`fromParam`, `fromSingleParam`, `fromStructParam`, `Holder.fromParam`,
-// `Holder.fromParamStatic`, `fromLambdaParam`) and only `fromWideParam` keeps
-// its parameter - checked with --dump-chir, not assumed. The third run keeps -O2
-// but disables CHIR function inlining, so every case reaches CodeGen with a
-// parameter at the optimization level the issue asks for.
+// covers only part of it: CHIR inlining moves every case but `fromWideParam`
+// into `main`, where the repeat value is the local `d` - checked with
+// --dump-chir, not assumed. The third run keeps -O2 but disables CHIR function
+// inlining, so every case reaches CodeGen with a parameter at the optimization
+// level the issue asks for.
 // Element types covered: Int64 and a struct. Every case is compared against a
 // scalar expectation so a wrong initial value cannot pass silently.
 
@@ -54,8 +53,10 @@ class Holder {
     }
 
     static func fromParamStatic(d: Int64): Int64 {
-        let big = VArray<Int64, $3>(repeat: d + 1)
-        big[1]
+        // `d` is the parameter itself; `d + 1` is a computed local, so one function covers both item shapes.
+        let direct = VArray<Int64, $3>(repeat: d)
+        let computed = VArray<Int64, $3>(repeat: d + 1)
+        direct[1] + computed[1]
     }
 }
 
@@ -91,6 +92,13 @@ func fromLambdaParam(d: Int64): Int64 {
     build(d)
 }
 
+// The initializer path must stay on initFunc: a capturing closure is still a
+// lambda initializer, not an item.
+func fromCapturingLambda(base: Int64): Int64 {
+    let big = VArray<Int64, $4>({ i => base + i })
+    big[0] + big[3]
+}
+
 main(args: Array<String>): Int64 {
     let d = 9 + args.size
     let holder = Holder(3)
@@ -105,8 +113,9 @@ main(args: Array<String>): Int64 {
         ("wide VArray", fromWideParam(d), expectedWide),
         ("struct parameter", fromStructParam(p), expectedStruct),
         ("member function parameter", holder.fromParam(d), d),
-        ("static member function parameter", Holder.fromParamStatic(d), d + 1),
-        ("lambda parameter", fromLambdaParam(d), d)
+        ("static member function parameter", Holder.fromParamStatic(d), 2 * d + 1),
+        ("lambda parameter", fromLambdaParam(d), d),
+        ("capturing lambda initializer", fromCapturingLambda(d), 2 * d + 3)
     ]
     for ((name, actual, expected) in cases) {
         if (actual != expected) {
