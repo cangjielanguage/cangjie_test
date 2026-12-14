@@ -37,6 +37,23 @@ class ArraySkipTest {
         @Expect(base[15], 15)
     }
 
+    // reference-type elements exercise the GC write barrier through the skip(0)
+    // result: on the unfixed build both the wild-reference read and the slot
+    // store land outside the new backing array, so the defect shows up without
+    // depending on which neighbor the out-of-bounds slot happens to hit.
+    @TestCase
+    func testSkipZeroOnSliceWithReferenceTypeElements(): Unit {
+        let base = Array<Array<String>>(6, {i => ["v${i}"]})
+        let skipped = base[4..6].skip(0)
+        @Expect(skipped[0][0], "v4")
+        @Expect(skipped[1][0], "v5")
+        // slot reassignment stores only into the skip(0) result's own storage
+        skipped[0] = ["changed"]
+        @Expect(skipped[0][0], "changed")
+        @Expect(base[4][0], "v4")
+        @Expect(base[5][0], "v5")
+    }
+
     // the result of skip(0) is an independent copy: neither aliasing direction.
     @TestCase
     func testSkipZeroOnSliceIsIndependentCopy(): Unit {
