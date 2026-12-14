@@ -9,7 +9,7 @@
 // gcwrite.generic，不能因为修复 local 场景而把写回屏障一律升级为 maybe-local
 // （heap->heap 无需登记，还会多一次运行期判断）。写回屏障应跟随接收者的静态模态。
 // 断言：
-//   1) 泛型写回仍是普通 gcwrite.generic（2 次调用：Outer 构造 + unbox 写回）；
+//   1) 泛型写回仍是普通 gcwrite.generic（3 次调用：Outer 构造 + 正常和异常出口写回）；
 //   2) 全程不出现 maybe.local.write.generic；
 //   3) 端到端写回后可读到 magic。
 
@@ -18,7 +18,7 @@
 // RUN-EXEC: %run %run_opt %output %run_args
 // EXEC: %llvmDissembler tmps/%n.bc
 // EXEC-PIPE: %cat tmps/%n.ll 2>&1 | compare %f
-// ASSERT: scan-2 call void @llvm.cj.gcwrite.generic
+// ASSERT: scan-3 call void @llvm.cj.gcwrite.generic
 // ASSERT: scan-not call void @llvm.cj.maybe.local.write.generic
 
 class Target {

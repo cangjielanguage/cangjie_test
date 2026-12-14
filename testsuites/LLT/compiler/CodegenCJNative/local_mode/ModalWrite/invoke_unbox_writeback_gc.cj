@@ -12,7 +12,7 @@
 // FATAL: Barrier::WriteGeneric does not support local object）。
 // 断言：
 //   1) 两处 region->heap 的泛型写各产生一次 maybe.local.write.generic：
-//      setTarget 内的字段写（this.t = Some(t)）与 unbox 写回，合计 2 次调用；
+//      setTarget 内的字段写（this.t = Some(t)）与正常、异常出口写回，合计 3 次调用；
 //   2) 不出现普通 gcwrite.generic；
 //   3) 端到端：after=0 且写回后仍可读到 magic。
 
@@ -21,7 +21,7 @@
 // RUN-EXEC: %run %run_opt %output %run_args
 // EXEC: %llvmDissembler tmps/%n.bc
 // EXEC-PIPE: %cat tmps/%n.ll 2>&1 | compare %f
-// ASSERT: scan-2 call void @llvm.cj.maybe.local.write.generic
+// ASSERT: scan-3 call void @llvm.cj.maybe.local.write.generic
 // ASSERT: scan-not call void @llvm.cj.gcwrite.generic
 
 import std.runtime.*
