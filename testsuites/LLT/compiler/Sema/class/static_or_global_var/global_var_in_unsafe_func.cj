@@ -21,3 +21,4 @@ unsafe func readG2(): Int64 {
 main() {}
 
 // ASSERT: scan global/static variable 'g2' is used before initialization during initializing 'g1'
+// ASSERT: scan 1 error generated

@@ -31,3 +31,4 @@ main() {}
 
 // ASSERT: scan global/static variable 'g2' is used before initialization during initializing 'g1'
 // ASSERT: scan-not 'g4'
+// ASSERT: scan 1 error generated

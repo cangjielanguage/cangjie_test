@@ -21,3 +21,4 @@ func readA(): Int64 {
 main() {}
 
 // ASSERT: scan global/static variable 'a' is used before initialization during initializing 'g1'
+// ASSERT: scan 1 error generated
