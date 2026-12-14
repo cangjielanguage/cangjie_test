@@ -12,8 +12,9 @@
 // 悬垂。字面量初始化路径（CallArrayIntrinsicInitWithContent）已模态感知，此处
 // 看护的是同一根因的另外两条聚合路径。
 // 断言：
-//   1) 用户侧字面量元素写产生 maybe.local.write.struct（2 次调用 + 1 条
-//      声明）；下标赋值与 repeat 构造经 stdlib 媒介（其泛型屏障运行期分派），
+//   1) 用户侧字面量元素写产生 maybe.local.write.struct（2 次调用）；
+//      传给泛型形参的 S 值装箱（IRBuilder2::FixFuncArg）另产生 4 次（下标
+//      赋值 3 次 + repeat 构造 1 次），合计 6 次调用 + 1 条声明，
 //   2) 端到端结果正确（GC 翻搅后经 demode 字段读回 7/7/7）。
 
 // LEVEL: 0
@@ -22,7 +23,7 @@
 // RUN-EXEC: %run %run_opt %output %run_args
 // EXEC: %llvmDissembler tmps/%n.bc
 // EXEC-PIPE: %cat tmps/%n.ll 2>&1 | compare %f
-// ASSERT: scan-3 llvm.cj.maybe.local.write.struct
+// ASSERT: scan-7 llvm.cj.maybe.local.write.struct
 
 class Cell {
     var v: Int64
