@@ -35,5 +35,5 @@ func tryBranch(p: C @local!) {
 
 main() {}
 
-// ASSERT: scan-3 "DiagKind": "sema_bad_local_assignment",
+// ASSERT: scan-3 "DiagKind": "sema_bad_local_half_ma",
 // ASSERT: scan "Errors": 3,
