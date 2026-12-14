@@ -11,7 +11,7 @@
 /*
  * Incremental coverage for std.core duration.cj:
  * Min/Max toString, negation and multiply edge cases, Float64 NaN/overflow,
- * abs/divide exceptions, compare and hashCode.
+ * abs/divide exceptions, compare and hashCode, division by large Int64.
  */
 @Test
 class DurationCoverageTest {
@@ -44,6 +44,33 @@ class DurationCoverageTest {
         @Expect(Duration.second / 2, Duration.millisecond * 500)
         @Expect(Duration.second / Duration.millisecond, 1000.0)
         @Expect(Duration.Zero / Duration.second, 0.0)
+    }
+
+    /*
+     * Regression guard for issue 1510: dividing a Duration by an Int64 larger
+     * than 0xFFFF_FFFF used to hang forever in divAndMod. Covers both internal
+     * paths of durDiv (divisor below and above 10^18) and negative divisors.
+     */
+    @TestCase
+    func testDivideByLargeInt64(): Unit {
+        // AUDIT-280 from issue 1510: must terminate and truncate towards zero.
+        let d = Duration.second * 1_000_000_000_000_000_000 + Duration.nanosecond * 999_999_999
+        @Expect(d / 1_000_000_000_000_000_001, Duration.second - Duration.nanosecond)
+        @Expect(d / -1_000_000_000_000_000_001, Duration.nanosecond - Duration.second)
+        // Duration.Max with divisors on both sides of 10^18.
+        @Expect(Duration.Max / 4_294_967_296, Duration.second * 2_147_483_647 +
+            Duration.millisecond * 999 + Duration.microsecond * 999 + Duration.nanosecond * 999)
+        @Expect(Duration.Max / 5_000_000_000, Duration.second * 1_844_674_407 +
+            Duration.nanosecond * 370_955_161)
+        @Expect(Duration.Max / 1_000_000_000_000_000_001, Duration.second * 9 +
+            Duration.nanosecond * 223_372_036)
+        @Expect(Duration.Max / 4_611_686_018_427_387_904, Duration.second * 2 - Duration.nanosecond)
+        // A mid-range dividend across both durDiv paths, plus negative divisor.
+        let m = Duration.second * 1_234_567_890_123_456 + Duration.nanosecond * 789_012_345
+        @Expect(m / 4_294_967_296, Duration.second * 287_445 + Duration.nanosecond * 236_491_844)
+        @Expect(m / 999_999_999_999_999_979, Duration.nanosecond * 1_234_567)
+        @Expect(m / 1_000_000_000_000_000_001, Duration.nanosecond * 1_234_567)
+        @Expect(m / -1_000_000_000_000_000_001, Duration.nanosecond * -1_234_567)
     }
 
     @TestCase
