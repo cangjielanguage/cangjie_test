@@ -6,6 +6,7 @@
 
 // LEVEL: 1
 // DEPENDENCE: ../central_script_dependency
-// EXEC: (cd central_script_dependency && find cache/repository/index -type f -exec sed -i '/^#/d; /^[[:space:]]*$/d' {} + && mkdir -p home && HOME=central_script_dependency/home %cjpm build --target=aarch64-unknown-linux-gnu -V) 2>&1 | compare %f
-// ASSERT: scan target=aarch64-unknown-linux-gnu
-// ASSERT: scan cjpm build
+// EXEC: (cd central_script_dependency && find cache/repository/*/index -type f -exec sed -i.bak '/^#/d; /^[[:space:]]*$/d' {} \; -exec rm {}.bak \; && mkdir -p home && HOME=central_script_dependency/home %cjpm build --target=aarch64-unknown-linux-gnu -V) 2>&1 | compare %f
+// Check target propagation to both compiler invocations even on hosts without cross libraries.
+// ASSERT: regex Compiling build script of `script_root`: .*--cfg target=aarch64-unknown-linux-gnu
+// ASSERT: regex Compiling package `coverage_org::script_root`: .*--target=aarch64-unknown-linux-gnu

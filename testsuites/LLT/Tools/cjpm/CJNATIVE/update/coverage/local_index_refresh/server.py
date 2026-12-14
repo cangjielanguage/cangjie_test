@@ -4,6 +4,7 @@
 
 import json
 import sys
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse
 
@@ -14,7 +15,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         name = urlparse(self.path).path.rsplit("/", 1)[-1]
-        if name == "idx500":
+        if name in ("idx500", "idx5other"):
+            if name == sys.argv[2]:
+                time.sleep(0.5)
             status = 500
             data = json.dumps({"errors": [{"message": "refresh failed"}]}).encode()
         else:

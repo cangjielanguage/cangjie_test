@@ -6,9 +6,15 @@
 
 // LEVEL: 1
 // DEPENDENCE: ../%n
-// EXEC: cd %n && find cache/repository/index -type f -exec sed -i '/^#/d; /^[[:space:]]*$/d' {} +
+// EXEC: cd %n && find cache/repository/*/index -type f -exec sed -i.bak '/^#/d; /^[[:space:]]*$/d' {} \; -exec rm {}.bak \;
 // EXEC: chmod +x %n/run_refresh.sh
-// EXEC: cd %n && ./run_refresh.sh 2>&1 | compare %f
+// Reverse the delayed failure so the check does not depend on directory traversal order.
+// EXEC-PIPE-0: cd %n && ./run_refresh.sh idx5other 2>&1 | compare %f
+// EXEC-PIPE-0: cd %n && ./run_refresh.sh idx500 2>&1 | compare %f
 // ASSERT: scan Warning: cannot update some index files due to following reason:
 // ASSERT: scan index of module 'idx500' load failed with status 500: server error
+// ASSERT: scan index of module 'idx5other' load failed with status 500: server error
 // ASSERT: scan cjpm update success
+// EXEC: grep -Eq '"version"[[:space:]]*:[[:space:]]*"1[.]0[.]0"' %n/cache/repository/home-15ff5e494db95ea1/index/default/re/fr/refreshok
+// The same module cached under http://127.0.0.1:39138/other must not be refreshed.
+// EXEC: grep -Eq '"version"[[:space:]]*:[[:space:]]*"0[.]1[.]0"' %n/cache/repository/home-695e3192fd7704f9/index/default/re/fr/refreshok

@@ -6,6 +6,7 @@
 
 // LEVEL: 1
 // DEPENDENCE: ../%n
-// EXEC: cd %n && find cache/repository/index -type f -exec sed -i '/^#/d; /^[[:space:]]*$/d' {} + && mkdir -p home && HOME=%n/home %cjpm check 2>&1 | compare %f
-// ASSERT: scan Error:
+// EXEC: cd %n && find cache/repository/*/index -type f -exec sed -i.bak '/^#/d; /^[[:space:]]*$/d' {} \; -exec rm {}.bak \; && mkdir -p home && HOME=%n/home %cjpm check 2>&1 | compare %f
+// ASSERT: scan Error: conflictions occurred between dependencies from central repository:
+// ASSERT: scan shared
 // ASSERT: scan Error: cjpm check failed

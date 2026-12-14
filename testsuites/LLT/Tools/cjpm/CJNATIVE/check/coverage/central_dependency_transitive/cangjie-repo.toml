@@ -3,7 +3,8 @@
 # with Runtime Library Exception.
 
 [repository.home]
-registry = "https://127.0.0.1:1"
+# This registry has a negative String.hashCode(). Preserve its high bit in the cache name.
+registry = "https://127.0.0.1:1/registry/central/transitive/fixtures"
 token = ""
 
 [repository.cache]

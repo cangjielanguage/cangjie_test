@@ -10,7 +10,7 @@
 // (Windows)EXEC: cd %n && set "USERPROFILE=userhome" && %cjpm build
 // (not Windows)EXEC: cd %n && HOME=userhome %cjpm build
 // ASSERT: scan cjpm build success
-// EXEC: %ls %n/c3/repository/source/default
+// EXEC: %ls %n/c3/repository/home-56816c49b8d5b4ef/source/default
 // ASSERT: scan test_repo_1-2.0.0
 // EXEC: cd %n && %cjpm clean
 // (Windows)EXEC: cd %n && ren cangjie-repo.toml cangjie-repo.toml.bak && if exist cjpm.lock del cjpm.lock
