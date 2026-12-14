@@ -39,17 +39,10 @@ func checkHeapSelfInsertion(capacity: Int64, at: Int64): Unit {
     list.add(1); list.add(2); list.add(3)
     let oldIterator = list.iterator()
     list.add(all: list, at: at)
-    // A self insertion that has to grow re-reads the source after the backing array was replaced.
-    // When the insertion point is at or before the original elements the re-read sees the grown
-    // array, so those slots come back as zeros; an insertion at the end copies the untouched
-    // prefix and stays faithful.
-    let expected = if (3 + 3 > capacity && at < 3) {
-        if (at == 1) {
-            [1, 1, 0, 0, 2, 3]
-        } else {
-            [0, 0, 0, 1, 2, 3]
-        }
-    } else if (at == 1) {
+    // The heap path now snapshots the source storage before the backing array is
+    // replaced or shifted, so a self insertion stays faithful on both paths and
+    // matches the owned result regardless of growth.
+    let expected = if (at == 1) {
         [1, 1, 2, 3, 2, 3]
     } else {
         [1, 2, 3, 1, 2, 3]
