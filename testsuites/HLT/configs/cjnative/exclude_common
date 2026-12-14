@@ -200,6 +200,35 @@ API/std/net/UnixSocket/test_uds_windows_gap_ported.cj
 API/std/process/PipeEdge/test_subprocess_pipe_contract.cj
 API/std/process/ProcessEdge/test_process_ewo_block.cj
 API/std/time/TimeEdge/test_time_rfc_zone.cj
+API/std/collection/AddAllAtEdge/test_addall_at_truncation.cj
+API/std/collection/AdversarialParityEdge/test_chaos_threshold_lower.cj
+API/std/collection/ArrayListEdge/test_addall_size_trust.cj
+API/std/collection/CmeMatrixEdge/test_removeif_zero_removal_cme.cj
+API/std/collection/CmpContractEdge/test_cmp_contract_issue29_redpin.cj
+API/std/collection/CtorSizeTrustEdge/test_arraylist_ctor_trust.cj
+API/std/collection/CtorSizeTrustEdge/test_ctor_lying_size.cj
+API/std/collection/DequeFamilyEdge/test_arraydeque_direct_reserve.cj
+API/std/collection/DequeFamilyEdge/test_arrayqueue_reserve_wrap.cj
+API/std/core/CFuncEdge/test_cfunc.cj
+API/std/core/CFuncEdge/test_cfunc_ext.cj
+API/std/core/HashFloodEdge/test_hasher_flood_issue30_redpin.cj
+API/std/fs/ConcurrencyEdge/test_fs_removeifexists_contract.cj
+API/std/fs/CopyRenameEdge/test_fs_alias_samefile.cj
+API/std/fs/CopyRenameEdge/test_fs_copy_self_alias.cj
+API/std/fs/CopyRenameEdge/test_fs_junction_dest_rename.cj
+API/std/fs/CopyRenameEdge/test_fs_unicode_fold.cj
+API/std/fs/CoverageEdge/test_fs_doc_contract.cj
+API/std/fs/CoverageEdge/test_fs_isempty_hidden_system.cj
+API/std/fs/FileExtraEdge/test_fs_info_split.cj
+API/std/fs/FileInfoEdge/test_fs_dirsize_doc.cj
+API/std/fs/FileInfoEdge/test_fs_dirsize_int64.cj
+API/std/fs/JunctionEdge/test_fs_canon_loop.cj
+API/std/fs/MsgQualityEdge/test_fs_msg_quality2.cj
+API/std/fs/UnicodeEdge/test_fs_surrogate_name.cj
+API/std/io/OsSeamEdge/test_io_r27_console_redirected_stdin.cj
+API/std/io/OsSeamEdge/test_io_r28_misuse_patterns.cj
+API/std/process/PipeEdge/test_pipe_r27_onedrain_deadlock.cj
+API/std/net/TcpSocket/test_write_abort_process_ported.cj
 
 # https://gitcode.com/Cangjie/cangjie_compiler/issues/1384
 compiler/cjnative/local_mode/spec/B-decls-modal-values/neg-LMSPEC-B-17.cj
