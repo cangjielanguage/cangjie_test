@@ -1,0 +1,20 @@
+/*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2025. All rights reserved.
+ * This source file is part of the Cangjie project, licensed under Apache-2.0
+ * with Runtime Library Exception.
+ *
+ * See https://cangjie-lang.cn/pages/LICENSE for license information.
+ */
+
+// LEVEL: 1
+// DESC: 运行时校准 rsp 切换点：32000 不触发、32001 触发，验证切换点为 32001
+// DEPENDENCE: main.cj run_threshold_proximity.ps1 cleanup_threshold_rsp.bat
+// (host_win & target_win) EXEC: call cleanup_threshold_rsp.bat
+// (host_win & target_win) EXEC-PIPE: powershell -NoProfile -ExecutionPolicy Bypass -File run_threshold_proximity.ps1 -Compiler "%compiler" -Options "%cmp_opt" -Src main.cj -Out tp.exe -Target 32001 -Tolerance 0 2>&1 | compare %f
+// (host_win & target_win) ASSERT: scan TP_LOW_LEN=32000
+// (host_win & target_win) ASSERT: scan TP_SWITCH_EST=32001
+// (host_win & target_win) ASSERT: scan TP_DELTA=0
+// (host_win & target_win) ASSERT: scan TP_OK=1
+// (host_win & target_win) ASSERT: scan-not TP_REASON=
+// (host_win & target_win) RUN-EXEC: %run %run_opt tp.exe %run_args
+// (host_win & target_win) EXEC: call cleanup_threshold_rsp.bat

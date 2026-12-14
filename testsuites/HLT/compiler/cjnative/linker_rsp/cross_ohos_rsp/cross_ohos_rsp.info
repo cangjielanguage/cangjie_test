@@ -1,0 +1,17 @@
+/*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2025. All rights reserved.
+ * This source file is part of the Cangjie project, licensed under Apache-2.0
+ * with Runtime Library Exception.
+ *
+ * See https://cangjie-lang.cn/pages/LICENSE for license information.
+ */
+
+// LEVEL: 1
+// DESC: Windows 宿主交叉编译 OHOS aarch64 时，超长链接命令行按宿主策略降级 rsp
+// DEPENDENCE: main.cj run_long_link.ps1 cleanup_long_rsp.bat
+// (host_win & target_ohos & target_aarch64 & !O2) EXEC: call cleanup_long_rsp.bat
+// (host_win & target_ohos & target_aarch64 & !O2) EXEC-PIPE: powershell -NoProfile -ExecutionPolicy Bypass -File run_long_link.ps1 -Compiler "%compiler" -Options "%cmp_opt" -Src main.cj -Out %output -Mode plain 2>&1 | compare %f
+// (host_win & target_ohos & target_aarch64 & !O2) ASSERT: scan LINK_RC=0
+// (host_win & target_ohos & target_aarch64 & !O2) ASSERT: regex @.*cjc-rsp-.*\.rsp
+// (host_win & target_ohos & target_aarch64 & !O2) ASSERT: scan RSP_NONE
+// (host_win & target_ohos & target_aarch64 & !O2) EXEC: call cleanup_long_rsp.bat
