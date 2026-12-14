@@ -5,13 +5,9 @@
  * 
  * See https://cangjie-lang.cn/pages/LICENSE for license information.
  */
- 
-// DEPENDENCE: ../test.toml test.h
+
+// (Linux) DEPENDENCE: test.toml test.h expected-linux
+// (not Linux) DEPENDENCE: test.toml test.h expected
 // EXEC: ObjCInteropGen test.toml
-// EXEC: %cat test.cj | compare %f
-/* SCAN-IN
-@C
-public struct M {
-    public var x: Float16 = 0.0
-}
-*/
+// (Linux) EXEC: %cat test.cj | compare expected-linux
+// (not Linux) EXEC: %cat test.cj | compare expected

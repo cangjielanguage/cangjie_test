@@ -1,0 +1,27 @@
+/*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2026. All rights reserved.
+ * This source file is part of the Cangjie project, licensed under Apache-2.0
+ * with Runtime Library Exception.
+ * 
+ * See https://cangjie-lang.cn/pages/LICENSE for license information.
+ */
+
+// DEPENDENCE: ../test.toml test.h
+// EXEC: ObjCInteropGen test.toml
+// EXEC: %cat test.cj | compare %f
+/* SCAN-IN
+@C
+public struct M {
+    public var a: VArray<UInt64, $2> /*unsigned __int128*/ = [0, 0]
+    public var b: VArray<UInt64, $2> /*__int128*/ = [0, 0]
+    public var c: VArray<UInt64, $2> /*unsigned _BitInt(128)*/ = [0, 0]
+    public var d: VArray<UInt64, $2> /*_BitInt(128)*/ = [0, 0]
+    public var e: UInt16 /*unsigned _BitInt(16)*/ = 0
+    public var f: Int16 /*_BitInt(16)*/ = 0
+    public var g: VArray<UInt64, $2> /*_Complex unsigned long long*/ = [0, 0]
+    public var h: VArray<Int64, $2> /*_Complex long long*/ = [0, 0]
+    public var i: VArray<UInt8, $2> /*_Complex unsigned char*/ = [0, 0]
+    public var j: VArray<Int8, $2> /*_Complex signed char*/ = [0, 0]
+    public var k: VArray<Float32, $2> /*_Complex float*/ = [0.0, 0.0]
+}
+*/
