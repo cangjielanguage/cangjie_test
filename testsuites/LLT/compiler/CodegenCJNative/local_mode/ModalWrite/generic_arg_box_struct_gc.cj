@@ -4,7 +4,7 @@
 //
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
-// [看护点]: 值类型实参传给泛型形参时的装箱（IRBuilder2::FixFuncArg，回归 issue #1510）。
+// [看护点]: 值类型实参传给泛型形参时的装箱（IRBuilder2::FixFuncArg）。
 // `boxGeneric<PairS>(p)` 把 `PairS @local!` 值传给它 `T @local?` 的形参，CodeGen 按
 // 源值模态把盒子分配在 local 区域（alloca.local.generic）。盒子的 payload 是 PairS 的
 // demode 字段：region 里的 heap 引用槽必须走 maybe.local.write.struct 登记，否则 GC
@@ -17,7 +17,6 @@
 //      的值不足以发现问题——原始 issue 的现象正是"先 FINALIZED、之后仍读到
 //      42"（对象已终结但内存尚未复用）。
 
-// LEVEL: 0
 // EXEC: %mkdir tmps
 // EXEC: %compiler %local %cmp_opt %disableFuncInlining %disableAPC %save_temps_opt=tmps %f -o %output
 // RUN-EXEC: %run %run_opt %output %run_args
@@ -53,7 +52,7 @@ struct PairS {
 }
 
 @Attribute[NoInline]
-func boxGeneric<T>(x: T @local?): Any @local? { x }
+exclave func boxGeneric<T>(x: T @local?): Any @local? { x }
 
 @Attribute[NoInline]
 exclave func build(i: Int64): Any @local? {

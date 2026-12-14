@@ -17,7 +17,6 @@
 //   4) 端到端单独判定存活性：在最后一次合法读取之前若已观察到两个目标对象的
 //      终结事件（finCount != 0）即失败；读取之后的正常终结不算失败。
 
-// LEVEL: 0
 // EXEC: %mkdir tmps
 // EXEC: %compiler %local %cmp_opt %disableFuncInlining %disableAPC %save_temps_opt=tmps %f -o %output
 // RUN-EXEC: %run %run_opt %output %run_args
@@ -48,7 +47,7 @@ class Junk {
 }
 
 @Attribute[NoInline]
-func boxGeneric<T>(x: T @local?): Any @local? { x }
+exclave func boxGeneric<T>(x: T @local?): Any @local? { x }
 
 @Attribute[NoInline]
 exclave func buildTuple(i: Int64): Any @local? {

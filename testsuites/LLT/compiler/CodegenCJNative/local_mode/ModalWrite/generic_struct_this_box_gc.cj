@@ -5,7 +5,7 @@
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
 // [看护点]: -g 下泛型 struct 的构造/mut 方法走 `$withTI` 调试包装器，调用点会把
-// `this` 装箱与回写（Cangjie::CodeGen::ReplaceFunction，issue #1513）。盒子按 `this` 的
+// `this` 装箱与回写（Cangjie::CodeGen::ReplaceFunction）。盒子按 `this` 的
 // 模态分配在 local 区域，payload 的引用槽（如 K=String 的堆引用）必须走
 // maybe.local.write.struct；若退回普通 gcwrite.struct，区域里的 this 对象失去
 // region->heap 边登记。两处聚合写各需一次模态感知屏障：step3 装箱 payload 写、
@@ -16,7 +16,6 @@
 //      敏感性由 maybe_local_write_debug_rewrite.cj（issue #1513）从运行期覆盖，
 //      本用例主看护点是上面两条 IR 断言。
 
-// LEVEL: 0
 // EXEC: %mkdir tmps
 // EXEC: %compiler %local %cmp_opt %enableCompileDebug %disableFuncInlining %disableAPC %save_temps_opt=tmps %f -o %output
 // RUN-EXEC: %run %run_opt %output %run_args
