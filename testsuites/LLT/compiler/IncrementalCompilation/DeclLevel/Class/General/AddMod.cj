@@ -13,12 +13,12 @@
 // ASSERT: scan SG 7default2SGS AddMod.old.cj 37: sig 
 // ASSERT: scan A 7default1AC AddMod.old.cj 2: srcuse 
 // ASSERT: scan F 7default1FC AddMod.old.cj 12: sig srcuse 
-// ASSERT: scan SI 7default2SIS AddMod.old.cj 41: body 
+// ASSERT: scan SI 7default2SIS AddMod.old.cj 41: srcuse body
 // ASSERT: scan SB 7default2SBS AddMod.old.cj 30: sig 
 // ASSERT: scan H 7default1HC AddMod.old.cj 16: sig 
 // ASSERT: scan C 7default1CC AddMod.old.cj 6: sig srcuse 
-// ASSERT: scan SH 7default2SHS AddMod.old.cj 38: body 
-// ASSERT: scan SD 7default2SDS AddMod.old.cj 33: body 
+// ASSERT: scan SH 7default2SHS AddMod.old.cj 38: srcuse body
+// ASSERT: scan SD 7default2SDS AddMod.old.cj 33: srcuse body
 // ASSERT: scan M 7default1MC AddMod.old.cj 20: srcuse 
 // ASSERT: scan E 7default1EC AddMod.old.cj 10: srcuse 
 // ASSERT: scan G 7default1GC AddMod.old.cj 14: sig 

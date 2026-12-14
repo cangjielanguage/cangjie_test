@@ -8,7 +8,7 @@
 // RUN-EXEC: %run %run_opt %output %run_args
 
 // ASSERT: scan begin dump raw modified decls:
-// ASSERT: scan 7default1fFl$$l: body 
+// ASSERT: scan 7default1fFl$$l: srcuse body
 // ASSERT: scan incremental compilation triggered
 // ASSERT: scan begin dump incremental compile result:
 // ASSERT: scan changed decls to recompile: 1

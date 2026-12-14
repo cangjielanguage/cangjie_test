@@ -9,7 +9,7 @@
 
 // ASSERT: scan begin dump raw modified decls:
 // ASSERT: scan changed members 1:
-// ASSERT: scan 7default7Extend!l<:X3get<1T>Fl!1a=$$l: body 
+// ASSERT: scan 7default7Extend!l<:X3get<1T>Fl!1a=$$l: srcuse body
 // ASSERT: scan incremental compilation triggered
 // ASSERT: scan begin dump incremental compile result:
 // ASSERT: scan changed decls to recompile: 1

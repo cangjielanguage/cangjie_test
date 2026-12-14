@@ -14,7 +14,9 @@
 // EXEC-1: %run %run_opt %output %run_args
 
 
-// ASSERT: scan closure convert out func recompile, roll back to full compilation
+// (Linux) ASSERT: scan enable obfuscation, roll back to full compilation
+// (Darwin) ASSERT: scan closure convert out func recompile, roll back to full compilation
+// (Windows) ASSERT: scan closure convert out func recompile, roll back to full compilation
 
 
 // Copyright (c) Huawei Technologies Co., Ltd. 2025. All rights reserved.

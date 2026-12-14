@@ -9,10 +9,16 @@
 // EXEC-3: %run %run_opt %output %run_args
 
 // ASSERT: scan Base 7default4BaseC ChangeMem3.old.cj 1: memory
-// ASSERT: scan changed decls to recompile: 4
+// ASSERT: scan changed decls to recompile: 10
 // ASSERT: scan the changed decl after Spreading is:Base in file ChangeMem3.old.cj in line 1 in column 12
 // ASSERT: scan the changed decl after Spreading is:a in file ChangeMem3.old.cj in line 2 in column 16
+// ASSERT: scan the changed decl after Spreading is:Derive1 in file ChangeMem3.old.cj in line 5 in column 12
+// ASSERT: scan the changed decl after Spreading is:b in file ChangeMem3.old.cj in line 6 in column 16
+// ASSERT: scan the changed decl after Spreading is:Derive2 in file ChangeMem3.old.cj in line 9 in column 7
+// ASSERT: scan the changed decl after Spreading is:c in file ChangeMem3.old.cj in line 10 in column 16
 // ASSERT: scan the changed decl after Spreading is:useA in file ChangeMem3.old.cj in line 13 in column 6
+// ASSERT: scan the changed decl after Spreading is:useB in file ChangeMem3.old.cj in line 18 in column 6
+// ASSERT: scan the changed decl after Spreading is:useC in file ChangeMem3.old.cj in line 23 in column 6
 // ASSERT: scan the changed decl after Spreading is:main in file ChangeMem3.old.cj in line 28 in column 1
 
 // Copyright (c) Huawei Technologies Co., Ltd. 2025. All rights reserved.

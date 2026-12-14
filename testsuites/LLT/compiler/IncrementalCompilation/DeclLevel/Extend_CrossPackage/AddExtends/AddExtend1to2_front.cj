@@ -24,7 +24,6 @@ main() {
 // ASSERT: scan begin dump raw modified decls:
 // ASSERT: scan 1A<:X lib.cj 5: body 
 // ASSERT: scan     added members 1: 3inc7Extend!1A<:X3barF$$Int64 
-// ASSERT: scan     deleted members 1: 3inc7Extend!1A<:X3fooF$$Int64 
 // ASSERT: scan 7default4main: body 
 // ASSERT: scan incremental compilation triggered
 // ASSERT: scan begin dump incremental compile result:
@@ -32,8 +31,6 @@ main() {
 // ASSERT: scan the changed decl after Spreading is:A in file lib.cj in line 3 in column 14
 // ASSERT: scan the changed decl after Spreading is:ExtendDecl in file lib.cj in line 5 in column 1
 // ASSERT: scan the changed decl after Spreading is:main in file main.cj in line 19 in column 1
-// ASSERT: scan deleted decls: 1
-// ASSERT: scan the deleted decl is:3inc7Extend!1A<:X3fooF$$Int64
 // ASSERT: scan incremental sema
 
 

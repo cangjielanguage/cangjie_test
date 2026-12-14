@@ -10,10 +10,11 @@
 // ASSERT: scan begin dump raw modified decls:
 // ASSERT: scan S 7default1SI main.cj 1: 
 // ASSERT: scan changed members 1:
-// ASSERT: scan 7default1SI3getFl!1a$$l: body 
+// ASSERT: scan 7default1SI3getFl!1a$$l: srcuse body
 // ASSERT: scan incremental compilation triggered
 // ASSERT: scan begin dump incremental compile result:
-// ASSERT: scan changed decls to recompile: 1
+// ASSERT: scan changed decls to recompile: 2
+// ASSERT: scan the changed decl after Spreading is:S in file main.cj in line 1 in column 11
 // ASSERT: scan the changed decl after Spreading is:get in file main.cj in line 5 in column 10
 // ASSERT: scan incremental sema
  
