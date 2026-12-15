@@ -8,10 +8,12 @@
 
 // LEVEL: 0
 // DEPENDENCE: test_conf.toml
+// DEPENDENCE: cli_main_input.cj
+// DEPENDENCE: cli_main_indent8_expected.cj
 // EXEC: mkdir test
 // EXEC: mkdir test/sub
-// EXEC: echo "main(){0}" > test/a.cj
-// EXEC: echo "main(){0}" > test/sub/inner.cj
-// EXEC: cp -r test test_origin
+// EXEC: %cp cli_main_input.cj test/a.cj
+// EXEC: %cp cli_main_input.cj test/sub/inner.cj
 // EXEC: %cjfmt -d test -c test_conf.toml
-// EXEC-1: %diff -r test_origin test
+// EXEC: %diff --strip-trailing-cr cli_main_indent8_expected.cj test/a.cj
+// EXEC: %diff --strip-trailing-cr cli_main_indent8_expected.cj test/sub/inner.cj

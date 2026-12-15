@@ -8,6 +8,6 @@
 
 // LEVEL: 0
 // DEPENDENCE: ../%n
+// EXEC: cd %n/uilang && %cp organization_name_import_017.cj original.cj
 // EXEC: cd %n/uilang && %cjfmt -f ./organization_name_import_017.cj -l 9:100
-// (Windows) EXEC: dos2unix %n/formated/organization_name_import_017.cj
-// EXEC: %diff %n/formated/organization_name_import_017.cj %n/uilang/organization_name_import_017.cj
+// EXEC: cd %n/uilang && %python -c "import filecmp; raise SystemExit(not filecmp.cmp('original.cj', 'organization_name_import_017.cj', shallow=False))"

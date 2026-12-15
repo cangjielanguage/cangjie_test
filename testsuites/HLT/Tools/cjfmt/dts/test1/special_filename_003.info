@@ -7,6 +7,9 @@
  */
 
 // LEVEL: 0
-// EXEC: echo "main(){0}" > 中文_path.cj
+// DEPENDENCE: ../../cli/options/cli_main_input.cj
+// DEPENDENCE: ../../cli/options/cli_main_expected.cj
+// EXEC: %cp cli_main_input.cj 中文_path.cj
 // EXEC: %cjfmt -f 中文_path.cj -o 中文_path_new.cj
-// EXEC-1: %diff 中文_path.cj 中文_path_new.cj
+// EXEC: %diff cli_main_input.cj 中文_path.cj
+// EXEC: %diff --strip-trailing-cr cli_main_expected.cj 中文_path_new.cj

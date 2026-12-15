@@ -7,6 +7,9 @@
  */
 
 // LEVEL: 0
-// EXEC: echo "main(){0}" > "aa bb.cj"
+// DEPENDENCE: ../../cli/options/cli_main_input.cj
+// DEPENDENCE: ../../cli/options/cli_main_expected.cj
+// EXEC: %cp cli_main_input.cj "aa bb.cj"
 // EXEC: %cjfmt -f "aa bb.cj" -o aa_bb_new.cj
-// EXEC-1: %diff "aa bb.cj" aa_bb_new.cj
+// EXEC: %diff cli_main_input.cj "aa bb.cj"
+// EXEC: %diff --strip-trailing-cr cli_main_expected.cj aa_bb_new.cj

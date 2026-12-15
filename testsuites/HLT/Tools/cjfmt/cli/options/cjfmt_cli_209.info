@@ -7,13 +7,14 @@
  */
 
 // LEVEL: 0
+// DEPENDENCE: cli_main_input.cj
+// DEPENDENCE: cli_main_expected.cj
 // EXEC: mkdir test
 // EXEC: mkdir test/sub
-// EXEC: echo "main(){0}" > test/top.cj
-// EXEC: echo "main(){0}" > test/sub/inner.cj
-// EXEC: echo "int f() { }" > test/keep.c
-// EXEC: cp -r test test_origin
+// EXEC: %cp cli_main_input.cj test/top.cj
+// EXEC: %cp cli_main_input.cj test/sub/inner.cj
+// EXEC: %cp cli_main_input.cj test/keep.c
 // EXEC: %cjfmt -d test
-// EXEC: %diff test_origin/keep.c test/keep.c
-// EXEC-1: %diff test_origin/top.cj test/top.cj
-// EXEC-1: %diff test_origin/sub/inner.cj test/sub/inner.cj
+// EXEC: %diff cli_main_input.cj test/keep.c
+// EXEC: %diff --strip-trailing-cr cli_main_expected.cj test/top.cj
+// EXEC: %diff --strip-trailing-cr cli_main_expected.cj test/sub/inner.cj
