@@ -7,7 +7,8 @@
  */
 
 // LEVEL: 0
-// ERRCHECK: %compiler %cmp_opt %f -o %output
+// EXEC: %compiler %cmp_opt %f -o %output
+// RUN-EXEC-PIPE: %run %run_opt %output %run_args | compare %f
 
 class A<X, Y> {
     public init(a: X) {
@@ -28,8 +29,11 @@ struct B<X, Y> {
 }
 
 main(): Int64 {
-    var i = A<Int64, Int32>(1)
-    var j = B<Int64, Int32>(1)
+    // After substituting X and Y, the integer literal selects Int64 in either position.
+    let _ = A<Int64, Int32>(1)
+    let _ = B<Int64, Int32>(1)
+    let _ = A<Int32, Int64>(1)
+    let _ = B<Int32, Int64>(1)
     return 0
 }
-// ASSERT: scan sema_ambiguous_constructor_match
+// ASSERT: scan-1 A_firstB_firstA_secondB_second
