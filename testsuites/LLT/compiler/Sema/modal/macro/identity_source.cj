@@ -40,8 +40,10 @@ exclave func echo(s: String @local!): String @local! { s }
 
 @Identity
 func nestedLocal(x: String @local!): Unit {
-    @local? func goo(y: String @local!): Unit { exclave { if (y.size >= 0) {} } }
-    exclave { goo(x) }
+    exclave {
+        @local? func goo(y: String @local!): Unit { exclave { if (y.size >= 0) {} } }
+        goo(x)
+    }
 }
 
 @Identity

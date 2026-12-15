@@ -20,14 +20,16 @@ class Holder {
 }
 
 func check(cell: Cell @local?, holder: Holder @local?): Int64 {
-    @local? func explicit(): Cell @local? { return cell }
-    @local? func implicit(): Cell @local? { cell }
-    @local? func field(): Cell @local? { holder.cell }
+    @local? func explicit(): Cell @local? { exclave { return cell } }
+    @local? func implicit(): Cell @local? { exclave { cell } }
+    @local? func field(): Cell @local? { exclave { holder.cell } }
     @local? func nested(): Cell @local? {
-        @local? func inner(): Cell @local? { return holder.cell }
-        exclave { inner() }
+        exclave {
+            @local? func inner(): Cell @local? { exclave { return holder.cell } }
+            inner()
+        }
     }
-    let lambda: (() -> Cell @local?) @local? = { => cell }
+    let lambda: (() -> Cell @local?) @local? = { => exclave { cell } }
     explicit().value + implicit().value + field().value + nested().value + lambda().value
 }
 

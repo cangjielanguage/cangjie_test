@@ -7,7 +7,7 @@
  */
 
 // LEVEL: 1
-// EXEC: %compiler %cmp_opt %f -o %output %cmp_utest_opt --experimental --enable-local-mode
+// EXEC: %compiler %cmp_opt %f -o %output --mock=off %cmp_utest_opt --experimental --enable-local-mode
 // RUN-EXEC: %run %run_opt %output %run_utest_opt %run_args 
 
 import std.io.*

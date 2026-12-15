@@ -7,7 +7,8 @@
  */
 
 // LEVEL: 1
-// ERRCHECK: %compiler %cmp_opt %f -o %output
+// EXEC: %compiler %f -o %output
+// RUN-EXEC: %run %run_opt %output %run_args
 
 func test(): Option<Int64> {
     Some {} ?? {=>}
@@ -17,4 +18,3 @@ func test(): Option<Int64> {
 main(): Int64 {
     return test() ?? 1
 }
-// ASSERT: scan sema_trailing_lambda_cannot_used_for_non_function

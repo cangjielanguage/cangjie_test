@@ -1,11 +1,7 @@
 // DEPENDENCE: %n.old.cj %n.new.cj
- // EXEC: %compiler %local %incrementalCompile %cmp_opt %n.old.cj -o %output
-// EXEC: %rmfile %n.old.cj
-// EXEC: %cpfile %n.new.cj %n.old.cj
-// EXEC-PIPE-0: %compiler %local %incrementalCompile %cmp_opt %n.old.cj -o %output 2>&1 && cat .cached/*.log | compare %f
-// ASSERT: scan-not rollback
-// ASSERT: scan-not "ExtendDecl in file ExtendModalLocal.old.cj in line 17"
-// RUN-EXEC-10: %run %run_opt %output %run_args
+// EXEC-PIPE-1: %compiler %local %incrementalCompile %cmp_opt %n.old.cj -o %output 2>&1 | compare %f
+// EXEC-PIPE-1: %compiler %local %incrementalCompile %cmp_opt %n.new.cj -o %output 2>&1 | compare %f
+// ASSERT: scan --enable-local-mode and --incremental-compile cannot be used together
 
 // Copyright (c) Huawei Technologies Co., Ltd. 2026. All rights reserved.
 // This source file is part of the Cangjie project, licensed under Apache-2.0
