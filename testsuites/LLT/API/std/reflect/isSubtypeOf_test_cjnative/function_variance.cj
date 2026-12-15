@@ -12,12 +12,21 @@
 // (CJNATIVE) ASSERT: scan class return: true
 // (CJNATIVE) ASSERT: scan value parameter: false
 // (CJNATIVE) ASSERT: scan class parameter: true
+// (CJNATIVE) ASSERT: scan function type variance: true
+// (CJNATIVE) ASSERT: scan reverse function type variance: false
+// (CJNATIVE) ASSERT: scan different function arity: false
+
+import std.reflect.*
 
 interface Marker {}
 
 struct Value <: Marker {}
 
 class Reference <: Marker {}
+
+open class Base {}
+
+class Derived <: Base {}
 
 func returnValue(): Value {
     Value()
@@ -40,5 +49,12 @@ func checkVariance(valueReturn: Any, referenceReturn: Any, markerParameter: Any)
 
 main(): Int64 {
     checkVariance(returnValue, returnReference, takesMarker)
+
+    let source = TypeInfo.of<(Base) -> Derived>()
+    let target = TypeInfo.of<(Derived) -> Base>()
+    let differentArity = TypeInfo.of<(Derived, Derived) -> Base>()
+    println("function type variance: ${source.isSubtypeOf(target)}")
+    println("reverse function type variance: ${target.isSubtypeOf(source)}")
+    println("different function arity: ${source.isSubtypeOf(differentArity)}")
     return 0
 }
