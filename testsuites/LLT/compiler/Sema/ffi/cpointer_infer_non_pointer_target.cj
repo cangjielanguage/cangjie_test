@@ -13,11 +13,11 @@ main(): Int64 {
 }
 
 /* SCAN
-error: 'CPointer' generic type cannot be inferred
+error: mismatched types
   ==> cpointer_infer_non_pointer_target.cj:11:27:
    | 
 11 |     let a: Array<Int64> = CPointer(p)
-   |                           ^ 
+   |                           ^^^^^^^^^^^ expected 'Struct-Array<Int64>', found 'CPointer<Int64>'
    | 
 
 1 error generated, 1 error printed.
