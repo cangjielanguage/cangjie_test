@@ -7,13 +7,10 @@
 // [看护点]: 泛型接口包装函数把返回的 `@local!` 结构体装箱时，CHIR 的 Box 类型必须携带
 // base 的 modal（`Box<HolderLocal @local!>`），而不是裸 `Box<T>`。CHIR 层的
 // `IsLocalRegion()`/`IsMustLocalRegion()` 依赖"模态在 Box 的 base 上"这一表示来判断
-// 装箱区域（issue #1523）；若包装函数生成的 Box 类型丢掉 modal，后续 SetMemoryRegion
+// 装箱区域；若包装函数生成的 Box 类型丢掉 modal，后续 SetMemoryRegion
 // 与 codegen 都会按堆处理，盒子会把 local 引用带到区域外。
-// 断言：
-//   1) 包装函数（SetMemoryRegion 阶段）里 Box 节点及其结果类型都带 `@local!`；
-//   2) Box 的结果被 Store 到返回槽。
+// 断言：包装函数（SetMemoryRegion 阶段）里 Box 节点及其结果类型都带 `@local!`；
 
-// LEVEL: 0
 // DEPENDENCE: ../../pick_defination.py
 // EXEC: %compiler %local %n.cj %dumpCHIRDebug %disableFuncInlining -Woff unused -o %output
 // RUN-EXEC: %run %run_opt %output

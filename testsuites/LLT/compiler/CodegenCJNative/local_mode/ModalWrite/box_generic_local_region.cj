@@ -10,16 +10,19 @@
 // 会永远判定为堆，包装函数把含 local 引用的结构体写进堆对象（堆对象持有 local 引用，区域
 // 弹出后即悬挂），且 payload 写只能用普通聚合屏障。
 // 断言：
-//   1) 装箱 payload 写走 maybe.local.write.struct（1 次调用）；
-//   2) 不出现普通 gcwrite.struct；
-//   3) 端到端读回 77。
+//   1) 盒子分配进 region：llvm.cj.malloc.local.object 共 3 处（LocalObj 与 HolderLocal 两次
+//      调用 + 1 条声明）；若盒子退回堆分配，计数降为 2，该断言失败；
+//   2) 装箱 payload 写走 maybe.local.write.struct（1 次调用）；
+//   3) 不出现普通 gcwrite.struct；
+//   4) 端到端读回 77。
+//   注：不断言全局 scan-not llvm.cj.malloc.object —— Impl() 是普通类，本来就堆分配。
 
-// LEVEL: 0
 // EXEC: %mkdir tmps
 // EXEC: %compiler %local %cmp_opt %disableFuncInlining %disableAPC %save_temps_opt=tmps %f -o %output
 // RUN-EXEC: %run %run_opt %output %run_args
 // EXEC: %llvmDissembler tmps/%n.bc
 // EXEC-PIPE: %cat tmps/%n.ll 2>&1 | compare %f
+// ASSERT: scan-3 llvm.cj.malloc.local.object
 // ASSERT: scan-1 call void @llvm.cj.maybe.local.write.struct
 // ASSERT: scan-not call void @llvm.cj.gcwrite.struct
 
