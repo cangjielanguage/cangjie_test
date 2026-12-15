@@ -271,3 +271,7 @@ regression/local_mode/gc-issue-1391-localq-return-bare-ctor-expr.cj
 
 # https://gitcode.com/Cangjie/cangjie_runtime/issues/1195
 regression/cangjie_runtime/issue-1195.cj
+
+
+Tools/cjprof/testcases/cjprof_record/cjprof_record_launch_01/cjprof_record_launch_01.info
+Tools/cjprof/testcases/cjprof_record/cjprof_record_attach_01/cjprof_record_attach_01.info
