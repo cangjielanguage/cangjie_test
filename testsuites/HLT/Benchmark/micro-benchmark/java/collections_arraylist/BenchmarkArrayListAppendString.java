@@ -26,35 +26,47 @@ import java.util.concurrent.TimeUnit;
 public class BenchmarkArrayListAppendString {
     static ArrayList<String> arrayList;
     static String str_8   = new String(new int [8], 0, 8).replace('\0', 'H');
+    static String str_16   = new String(new int [16], 0, 16).replace('\0', 'H');
     static String str_64   = new String(new int [64], 0, 64).replace('\0', 'H');
     static String str_512   = new String(new int [512], 0, 512).replace('\0', 'H');
     static String str_4096   = new String(new int [4096], 0, 4096).replace('\0', 'H');
 
-    @Setup(Level.Invocation)
+    @Setup(Level.Trial)
     public void setupArray() {
-        arrayList = new ArrayList<String>();
+        arrayList = new ArrayList<String>(16);
     }
 
     @Benchmark
     public ArrayList<String> BenchmarkArrayListAppendString_N8() {
+        arrayList.clear();
         arrayList.add(str_8);
         return arrayList;
     }
 
     @Benchmark
+    public ArrayList<String> BenchmarkArrayListAppendString_N16() {
+        arrayList.clear();
+        arrayList.add(str_16);
+        return arrayList;
+    }
+
+    @Benchmark
     public ArrayList<String> BenchmarkArrayListAppendString_N64() {
+        arrayList.clear();
         arrayList.add(str_64);
         return arrayList;
     }
 
     @Benchmark
     public ArrayList<String> BenchmarkArrayListAppendString_N512() {
+        arrayList.clear();
         arrayList.add(str_512);
         return arrayList;
     }
 
     @Benchmark
     public ArrayList<String> BenchmarkArrayListAppendString_N4096() {
+        arrayList.clear();
         arrayList.add(str_4096);
         return arrayList;
     }

@@ -20,7 +20,7 @@ public class class_05<T> {
         return v1;
     }
 
-    public void foo2(T value) throws Exception {
+    public static <S> void foo2(S value) throws Exception {
         if (false) {
             throw new Exception();
         }

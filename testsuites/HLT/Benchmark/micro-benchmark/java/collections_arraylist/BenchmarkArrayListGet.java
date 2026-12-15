@@ -28,10 +28,10 @@ public class BenchmarkArrayListGet {
     static ArrayList<String> arr_128 = new ArrayList<String>();
     static ArrayList<String> arr_1024 = new ArrayList<String>();
     static ArrayList<String> arr_1048576 = new ArrayList<String>();
-    static ArrayList<Integer> int_16 = new ArrayList<Integer>();
-    static ArrayList<Integer> int_128 = new ArrayList<Integer>();
-    static ArrayList<Integer> int_1024 = new ArrayList<Integer>();
-    static ArrayList<Integer> int_1048576 = new ArrayList<Integer>();
+    static ArrayList<Long> int_16 = new ArrayList<Long>();
+    static ArrayList<Long> int_128 = new ArrayList<Long>();
+    static ArrayList<Long> int_1024 = new ArrayList<Long>();
+    static ArrayList<Long> int_1048576 = new ArrayList<Long>();
 
     @Setup(Level.Trial)
     public void setup() {
@@ -47,16 +47,16 @@ public class BenchmarkArrayListGet {
         for (int i = 0; i < 1048576; i++) {
             arr_1048576.add("cj");
         }
-        for (int i = 0; i < 16; i++) {
+        for (long i = 0; i < 16; i++) {
             int_16.add(i);
         }
-        for (int i = 0; i < 128; i++) {
+        for (long i = 0; i < 128; i++) {
             int_128.add(i);
         }
-        for (int i = 0; i < 1024; i++) {
+        for (long i = 0; i < 1024; i++) {
             int_1024.add(i);
         }
-        for (int i = 0; i < 1048576; i++) {
+        for (long i = 0; i < 1048576; i++) {
             int_1048576.add(i);
         }
     }
@@ -82,23 +82,23 @@ public class BenchmarkArrayListGet {
     }
 
     @Benchmark
-    public String BenchmarkArrayListBrackets_Int64_N16() {
-        return arr_16.get(8);
+    public Long BenchmarkArrayListBrackets_Int64_N16() {
+        return int_16.get(8);
     }
 
     @Benchmark
-    public String BenchmarkArrayListBrackets_Int64_N128() {
-        return arr_128.get(64);
+    public Long BenchmarkArrayListBrackets_Int64_N128() {
+        return int_128.get(64);
     }
 
     @Benchmark
-    public String BenchmarkArrayListBrackets_Int64_N1024() {
-        return arr_1024.get(512);
+    public Long BenchmarkArrayListBrackets_Int64_N1024() {
+        return int_1024.get(512);
     }
 
     @Benchmark
-    public String BenchmarkArrayListBrackets_Int64_N1048576() {
-        return arr_1048576.get(500000);
+    public Long BenchmarkArrayListBrackets_Int64_N1048576() {
+        return int_1048576.get(500000);
     }
 
     public static void main(String[] args) throws RunnerException {

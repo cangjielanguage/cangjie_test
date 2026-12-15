@@ -16,8 +16,6 @@ import org.openjdk.jmh.runner.options.OptionsBuilder;
 
 import java.net.MalformedURLException;
 import java.net.URL;
-import java.net.URLDecoder;
-import java.net.URLEncoder;
 import java.util.concurrent.TimeUnit;
 
 @BenchmarkMode(Mode.AverageTime)
@@ -43,12 +41,9 @@ public class BenchmarkToString {
     URL url_14;
     URL url_15;
     String stringLong = "http://www.cangjie.com";
-    static String string = "";
 
     public URL makeUrl(String str) throws MalformedURLException {
-        String string = URLDecoder.decode("http://www.cangjie.com");
-        URL url = new URL(string);
-        return url;
+        return new URL(str);
     }
 
     @Setup(Level.Trial)
@@ -80,76 +75,76 @@ public class BenchmarkToString {
 
     @Benchmark
     public String BenchmarkToString_N0() {
-        return URLEncoder.encode(url_1.toString());
+        return url_1.toString();
     }
 
     @Benchmark
     public String BenchmarkToString_N1() {
-        return URLEncoder.encode(url_2.toString());
+        return url_2.toString();
     }
 
     @Benchmark
     public String BenchmarkToString_Path_N1() {
-        return URLEncoder.encode(url_3.toString());
+        return url_3.toString();
     }
 
     @Benchmark
     public String BenchmarkToString_Path_N10() {
-        return URLEncoder.encode(url_4.toString());
+        return url_4.toString();
     }
 
     @Benchmark
     public String BenchmarkToString_Protocol_Https() {
-        return URLEncoder.encode(url_5.toString());
+        return url_5.toString();
     }
 
     @Benchmark
     public String BenchmarkToString_Protocol_File() {
-        return URLEncoder.encode(url_6.toString());
+        return url_6.toString();
     }
 
     @Benchmark
     public String BenchmarkToString_Protocol_Ftp() {
-        return URLEncoder.encode(url_7.toString());
+        return url_7.toString();
     }
 
     @Benchmark
     public String BenchmarkToString_Query_N1() {
-        return URLEncoder.encode(url_8.toString());
+        return url_8.toString();
     }
     @Benchmark
     public String BenchmarkToString_Query_N5() {
-        return URLEncoder.encode(url_9.toString());
+        return url_9.toString();
     }
 
     @Benchmark
     public String BenchmarkToString_HostName_N5() {
-        return URLEncoder.encode(url_10.toString());
+        return url_10.toString();
     }
 
     @Benchmark
     public String BenchmarkToString_Chinese_N1() {
-        return URLEncoder.encode(url_11.toString());
+        return url_11.toString();
     }
 
     @Benchmark
     public String BenchmarkToString_Chinese_N2() {
-        return URLEncoder.encode(url_12.toString());
+        return url_12.toString();
     }
 
     @Benchmark
     public String BenchmarkToString_Chinese_N3() {
-        return URLEncoder.encode(url_13.toString());
+        return url_13.toString();
     }
 
     @Benchmark
     public String BenchmarkToString_Character_N1() {
-        return URLEncoder.encode(url_14.toString());
+        return url_14.toString();
     }
 
     @Benchmark
     public String BenchmarkToString_Long() {
-        return URLEncoder.encode(url_15.toString());
+        return url_15.toString();
     }
 
 

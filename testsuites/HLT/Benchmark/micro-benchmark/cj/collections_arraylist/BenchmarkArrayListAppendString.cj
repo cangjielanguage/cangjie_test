@@ -21,20 +21,16 @@ public class Test_ArrayList_Append_String {
     static var str: String = ""
 
     @Strategy[
-        len in [16, 64, 512, 4096]
+        len in [8, 16, 64, 512, 4096]
     ]
-    func dataStrategyString(len: Int64): GenerateEachInputProvider<ArrayList<String>> {
+    func dataStrategyString(len: Int64): ImmutableInputProvider<ArrayList<String>> {
         str = String(Array<Rune>(len, repeat: r'A'))
-        let arrlist = ArrayList<String>()
-
-        GenerateEachInputProvider{ =>
-            arrlist.clear()
-            arrlist
-        }
+        ImmutableInputProvider(ArrayList<String>(16))
     }
 
     @Bench[x in dataStrategyString]
     func BenchmarkArrayListAppendString_N(x: ArrayList<String>): Unit {
+        x.clear()
         x.add(str)
     }
 }

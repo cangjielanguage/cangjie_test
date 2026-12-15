@@ -28,7 +28,7 @@ public class Benchmark_ClassTypeInfo_getFunction {
     Class<?> clazz_03;
     Class<?> clazz_05;
 
-    @Setup(Level.Invocation)
+    @Setup(Level.Trial)
     public void setup() throws ClassNotFoundException {
         clazz_02 = Class.forName("reflect" + "." + "class_02");
         clazz_03 = Class.forName("reflect" + "." + "class_03");

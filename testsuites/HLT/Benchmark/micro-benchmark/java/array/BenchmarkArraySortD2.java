@@ -9,6 +9,7 @@
 package array;
 
 import org.openjdk.jmh.annotations.*;
+import org.openjdk.jmh.infra.BenchmarkParams;
 import org.openjdk.jmh.runner.Runner;
 import org.openjdk.jmh.runner.RunnerException;
 import org.openjdk.jmh.runner.options.Options;
@@ -31,22 +32,23 @@ public class BenchmarkArraySortD2 {
     static int[][] arr256 = new int[num256][num256];
     static int[][] arr2048 = new int[num2048][num2048];
 
+    static void fillRandom(int[][] arr) {
+        for (int j = 0; j < arr.length; j++) {
+            for (int i = 0; i < arr[j].length; i++) {
+                arr[j][i] = (int) (Math.random() * 2147483647);
+            }
+        }
+    }
+
     @Setup(Level.Invocation)
-    public void setup() {
-        for (int j = 0; j < arr32.length; j++) {
-            for (int i = 0; i < arr32.length; i++) {
-                arr32[j][i] = (int) (Math.random() * 2147483647);
-            }
-        }
-        for (int j = 0; j < arr256.length; j++) {
-            for (int i = 0; i < arr256.length; i++) {
-                arr256[j][i] = (int) (Math.random() * 2147483647);
-            }
-        }
-        for (int j = 0; j < arr2048.length; j++) {
-            for (int i = 0; i < arr2048.length; i++) {
-                arr2048[j][i] = (int) (Math.random() * 2147483647);
-            }
+    public void setup(BenchmarkParams params) {
+        String benchmark = params.getBenchmark();
+        if (benchmark.endsWith("_N32")) {
+            fillRandom(arr32);
+        } else if (benchmark.endsWith("_N256")) {
+            fillRandom(arr256);
+        } else if (benchmark.endsWith("_N2048")) {
+            fillRandom(arr2048);
         }
     }
 

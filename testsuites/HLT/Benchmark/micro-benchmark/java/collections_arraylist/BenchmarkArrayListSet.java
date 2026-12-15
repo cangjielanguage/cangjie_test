@@ -28,10 +28,12 @@ public class BenchmarkArrayListSet {
     static ArrayList<String> arr_128 = new ArrayList<String>();
     static ArrayList<String> arr_1024 = new ArrayList<String>();
     static ArrayList<String> arr_1048576 = new ArrayList<String>();
-    static ArrayList<Integer> int_16 = new ArrayList<Integer>();
-    static ArrayList<Integer> int_128 = new ArrayList<Integer>();
-    static ArrayList<Integer> int_1024 = new ArrayList<Integer>();
-    static ArrayList<Integer> int_1048576 = new ArrayList<Integer>();
+    static ArrayList<Long> int_16 = new ArrayList<Long>();
+    static ArrayList<Long> int_128 = new ArrayList<Long>();
+    static ArrayList<Long> int_1024 = new ArrayList<Long>();
+    static ArrayList<Long> int_1048576 = new ArrayList<Long>();
+
+    static int index1048576 = 1048576 / 2;
 
     @Setup(Level.Trial)
     public void setup() {
@@ -47,16 +49,16 @@ public class BenchmarkArrayListSet {
         for (int i = 0; i < 1048576; i++) {
             arr_1048576.add("cj");
         }
-        for (int i = 0; i < 16; i++) {
+        for (long i = 0; i < 16; i++) {
             int_16.add(i);
         }
-        for (int i = 0; i < 128; i++) {
+        for (long i = 0; i < 128; i++) {
             int_128.add(i);
         }
-        for (int i = 0; i < 1024; i++) {
+        for (long i = 0; i < 1024; i++) {
             int_1024.add(i);
         }
-        for (int i = 0; i < 1048576; i++) {
+        for (long i = 0; i < 1048576; i++) {
             int_1048576.add(i);
         }
     }
@@ -78,27 +80,27 @@ public class BenchmarkArrayListSet {
 
     @Benchmark
     public void BenchmarkArrayListSet_N1048576() {
-        arr_1048576.set(500000, "a");
+        arr_1048576.set(index1048576, "a");
     }
 
     @Benchmark
     public void BenchmarkArrayListSet_Int64_N16() {
-        int_16.set(8, 123);
+        int_16.set(8, 123L);
     }
 
     @Benchmark
     public void BenchmarkArrayListSet_Int64_N128() {
-        int_128.set(64, 123);
+        int_128.set(64, 123L);
     }
 
     @Benchmark
     public void BenchmarkArrayListSet_Int64_N1024() {
-        int_1024.set(512, 123);
+        int_1024.set(512, 123L);
     }
 
     @Benchmark
     public void BenchmarkArrayListSet_Int64_N1048576() {
-        int_1048576.set(500000, 123);
+        int_1048576.set(index1048576, 123L);
     }
 
     public static void main(String[] args) throws RunnerException {

@@ -72,7 +72,7 @@ public class BenchmarkArrayListInitFromHashSet {
 
     @Benchmark
     public ArrayList<Integer> BenchmarkArrayListInitFromHashSet_N65536() {
-        return new ArrayList<Integer>(hashSet_8192);
+        return new ArrayList<Integer>(hashSet_65536);
     }
     
 

@@ -16,7 +16,6 @@ import org.openjdk.jmh.runner.options.Options;
 import org.openjdk.jmh.runner.options.OptionsBuilder;
 
 import java.lang.reflect.Field;
-import java.lang.reflect.InvocationTargetException;
 import java.util.concurrent.TimeUnit;
 
 @BenchmarkMode(Mode.AverageTime)
@@ -28,62 +27,58 @@ import java.util.concurrent.TimeUnit;
 public class Benchmark_ClassTypeInfo_getset {
     Field field_v1_02;
     Field field_v2_02 ;
-    Object object_02;
     Field field_v1_05;
     Field field_v2_05;
-    Object object_05;
 
-    @Setup(Level.Invocation)
-    public void setup() throws ClassNotFoundException, NoSuchFieldException, InstantiationException, IllegalAccessException, NoSuchMethodException, InvocationTargetException {
+    @Setup(Level.Trial)
+    public void setup() throws ClassNotFoundException, NoSuchFieldException {
         Class<?> clazz_02 = Class.forName("reflect" + "." + "class_02");
         field_v1_02 = clazz_02.getDeclaredField("v1");
         field_v2_02 = clazz_02.getDeclaredField("v2");
-        object_02 = clazz_02.newInstance();
 
         Class<?> clazz_05 = Class.forName("reflect" + "." + "class_05");
         field_v1_05 = clazz_05.getDeclaredField("v1");
         field_v2_05 = clazz_05.getDeclaredField("v2");
-        object_05 = clazz_05.getDeclaredConstructor(Object.class).newInstance(10L);
     }
 
     @Benchmark
     public void Benchmark_ClassTypeInfo_getset_commontype_Instance_getValue(Blackhole blackhole) throws IllegalAccessException {
-        blackhole.consume(field_v1_02.get(object_02));
+        blackhole.consume(field_v1_02.get(new class_02()));
     }
 
     @Benchmark
     public void Benchmark_ClassTypeInfo_getset_generic_commontype_Instance_getValue(Blackhole blackhole) throws IllegalAccessException {
-        blackhole.consume(field_v1_05.get(object_05));
+        blackhole.consume(field_v1_05.get(new class_05<Long>(10L)));
     }
 
     @Benchmark
     public void Benchmark_ClassTypeInfo_getset_commontype_Instance_setValue(Blackhole blackhole) throws IllegalAccessException {
-        field_v1_02.set(object_02, 10L);
+        field_v1_02.set(new class_02(), 10L);
     }
 
     @Benchmark
     public void Benchmark_ClassTypeInfo_getset_generic_commontype_Instance_setValue(Blackhole blackhole) throws IllegalAccessException {
-        field_v1_05.set(object_05, 10L);
+        field_v1_05.set(new class_05<Long>(10L), 10L);
     }
 
     @Benchmark
     public void Benchmark_ClassTypeInfo_getset_commontype_Static_getValue(Blackhole blackhole) throws IllegalAccessException {
-        blackhole.consume(field_v2_02.get(object_02));
+        blackhole.consume(field_v2_02.get(null));
     }
 
     @Benchmark
     public void Benchmark_ClassTypeInfo_getset_generic_commontype_Static_getValue(Blackhole blackhole) throws IllegalAccessException {
-        blackhole.consume(field_v2_05.get(object_05));
+        blackhole.consume(field_v2_05.get(null));
     }
 
     @Benchmark
     public void Benchmark_ClassTypeInfo_getset_commontype_Static_setValue(Blackhole blackhole) throws IllegalAccessException {
-        field_v2_02.set(object_02, "test");
+        field_v2_02.set(null, "10");
     }
 
     @Benchmark
     public void Benchmark_ClassTypeInfo_getset_generic_commontype_Static_setValue(Blackhole blackhole) throws IllegalAccessException {
-        field_v2_05.set(object_05, 10L);
+        field_v2_05.set(null, 10L);
     }
 
     public static void main(String[] args) throws RunnerException {

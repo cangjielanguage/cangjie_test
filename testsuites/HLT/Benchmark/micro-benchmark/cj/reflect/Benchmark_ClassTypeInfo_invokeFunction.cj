@@ -45,7 +45,7 @@ public class Test_ClassTypeInfo_InvokeFunction {
 
     @Bench[info in strategyBuilder_Instance("class_05<Int64>")]
     func Benchmark_ClassTypeInfo_invokeFunction_generic_commontype_Instance_apply(info: InstanceFunctionInfo): Unit {
-        blackBox(info.apply(class_05<Int64>(-1), []))
+        blackBox(info.apply(class_05<Int64>(10), []))
     }
 
     func strategyBuilder_Static(className: String) {

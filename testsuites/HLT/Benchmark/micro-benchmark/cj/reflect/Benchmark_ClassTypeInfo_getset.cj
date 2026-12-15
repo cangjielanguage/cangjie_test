@@ -35,7 +35,7 @@ public class Test_ClassTypeInfo_Get_Set {
 
     @Bench[info in strategyBuilder_Instance("class_05<Int64>")]
     func Benchmark_ClassTypeInfo_getset_generic_commontype_Instance_getValue(info: InstanceVariableInfo): Unit {
-        blackBox(info.getValue(class_05<Int64>(-1)))
+        blackBox(info.getValue(class_05<Int64>(10)))
     }
 
     @Bench[info in strategyBuilder_Instance("class_02")]
@@ -45,7 +45,7 @@ public class Test_ClassTypeInfo_Get_Set {
 
     @Bench[info in strategyBuilder_Instance("class_05<Int64>")]
     func Benchmark_ClassTypeInfo_getset_generic_commontype_Instance_setValue(info: InstanceVariableInfo): Unit {
-        blackBox(info.setValue(class_05<Int64>(-1), 10))
+        blackBox(info.setValue(class_05<Int64>(10), 10))
     }
 
     func strategyBuilder_Static(className: String) {

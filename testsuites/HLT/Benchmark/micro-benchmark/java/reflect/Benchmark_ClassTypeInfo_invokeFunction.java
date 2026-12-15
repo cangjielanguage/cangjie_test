@@ -33,7 +33,7 @@ public class Benchmark_ClassTypeInfo_invokeFunction {
     Method MethodFoo2_class03;
     Method MethodFoo2_class05_Generic;
 
-    @Setup(Level.Invocation)
+    @Setup(Level.Trial)
     public void setup() throws ClassNotFoundException, NoSuchMethodException {
         MethodFoo1_class02 = Class.forName("reflect" + "." + "class_02").getMethod("foo1");
         MethodFoo1_class03 = Class.forName("reflect" + "." + "class_03").getMethod("foo1");
@@ -64,20 +64,17 @@ public class Benchmark_ClassTypeInfo_invokeFunction {
 
     @Benchmark
     public void Benchmark_ClassTypeInfo_invokeFunction_commontype_Static_apply(Blackhole blackhole) throws Throwable {
-        class_02 instance = new class_02();
-        blackhole.consume(MethodFoo2_class02.invoke(instance));
+        blackhole.consume(MethodFoo2_class02.invoke(null));
     }
 
     @Benchmark
     public void Benchmark_ClassTypeInfo_invokeFunction_inherittype_Static_apply(Blackhole blackhole) throws Throwable {
-        class_03 instance = new class_03();
-        blackhole.consume(MethodFoo2_class03.invoke(instance));
+        blackhole.consume(MethodFoo2_class03.invoke(null));
     }
 
     @Benchmark
     public void Benchmark_ClassTypeInfo_invokeFunction_generic_commontype_Static_apply(Blackhole blackhole) throws Throwable {
-        class_05 instance = new class_05<Long>(10L);
-        blackhole.consume(MethodFoo2_class05_Generic.invoke(instance, 10L));
+        blackhole.consume(MethodFoo2_class05_Generic.invoke(null, 10L));
     }
 
     public static void main(String[] args) throws RunnerException {

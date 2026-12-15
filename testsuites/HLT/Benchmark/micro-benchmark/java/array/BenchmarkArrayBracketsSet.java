@@ -34,9 +34,14 @@ public class BenchmarkArrayBracketsSet {
     static long[][] arr_D2_2048 = new long[2048][2048];
 
     static long[][][] arr_D3_32 = new long[32][32][32];
-    static long[][][] arr_D3_128 = new long[128][128][128];
+    static long[][][] arr_D3_256 = new long[256][256][256];
 
-    static long element = 0;
+    static int index32 = 32 / 2;
+    static int index256 = 256 / 2;
+    static int index2048 = 2048 / 2;
+    static int index1048576 = 1048576 / 2;
+
+    static long element = 123;
 
     @Setup(Level.Trial)
     public void setup() {
@@ -59,7 +64,7 @@ public class BenchmarkArrayBracketsSet {
                 Arrays.fill(Array_D3, 0);
             }
         }
-        for (long[][] Array_D2 : arr_D3_128) {
+        for (long[][] Array_D2 : arr_D3_256) {
             for (long[] Array_D3 : Array_D2) {
                 Arrays.fill(Array_D3, 0);
             }
@@ -68,48 +73,48 @@ public class BenchmarkArrayBracketsSet {
 
     @Benchmark
     public void BenchmarkArrayBracketsSetD1_N32() {
-        arr_32[16] = element;
+        arr_32[index32] = element;
     }
 
     @Benchmark
     public void BenchmarkArrayBracketsSetD1_N256() {
-        arr_256[128] = element;
+        arr_256[index256] = element;
     }
 
     @Benchmark
     public void BenchmarkArrayBracketsSetD1_N2048() {
-        arr_2048[1024] = element;
+        arr_2048[index2048] = element;
     }
 
     @Benchmark
     public void BenchmarkArrayBracketsSetD1_N1048576() {
-        arr_1048576[524288] = element;
+        arr_1048576[index1048576] = element;
     }
 
 
     @Benchmark
     public void BenchmarkArrayBracketsSetD2_N32() {
-        arr_D2_32[16][16] = element;
+        arr_D2_32[index32][index32] = element;
     }
 
     @Benchmark
     public void BenchmarkArrayBracketsSetD2_N256() {
-        arr_D2_256[128][128] = element;
+        arr_D2_256[index256][index256] = element;
     }
 
     @Benchmark
     public void BenchmarkArrayBracketsSetD2_N2048() {
-        arr_D2_2048[1024][1024] = element;
+        arr_D2_2048[index2048][index2048] = element;
     }
 
     @Benchmark
     public void BenchmarkArrayBracketsSetD3_N32() {
-        arr_D3_32[16][16][16] = element;
+        arr_D3_32[index32][index32][index32] = element;
     }
 
     @Benchmark
     public void BenchmarkArrayBracketsSetD3_N256() {
-        arr_D3_128[64][64][64] = element;
+        arr_D3_256[index256][index256][index256] = element;
     }
 
     public static void main(String[] args) throws RunnerException {
