@@ -4,6 +4,12 @@
 //
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
+// Regression for try-with-resources on a generic type parameter bounded by 'Resource'.
+// The try expression resolves 'close' to the non-unsafe abstract function of 'Resource'; an unsafe
+// implementation is rejected by the rule that an unsafe function cannot override/implement a
+// non-unsafe one, so the only diagnostic is reported at the declaration. Direct unsafe invocation
+// on a concrete type is covered by try_with_resource_unsafe_close.cj.
+
 // ERRCHECK: %compiler %cmp_opt %f -o %output
 
 class U <: Resource {
@@ -27,10 +33,10 @@ main() {
 }
 
 /* SCAN
-error: unsafe function 'close' cannot override or implement non-unsafe function 'close'
-  ==> try_with_resource_generic_unsafe_close.cj:13:5:
+error: unsafe or native function 'close' cannot override or implement non-unsafe function 'close'
+  ==> try_with_resource_generic_unsafe_close.cj:19:5:
    | 
-13 |     public unsafe func close(): Unit {
+19 |     public unsafe func close(): Unit {
    |     ^ 
    | 
 
