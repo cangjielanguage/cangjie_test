@@ -6,6 +6,8 @@
 
 // EXEC: %compiler %cmp_opt %n.cj -o %output
 // EXEC-PIPE: %run %run_opt %output 2>&1 | compare %f
+// EXEC: %compiler %cmp_opt %enableO2 %n.cj -o %n.o2
+// EXEC-PIPE: %run %run_opt %n.o2 2>&1 | compare %f
 // ASSERT: scan true\nfalse\nfalse\ntrue\nfalse\ntrue\nfalse\n
 
 interface I {}
