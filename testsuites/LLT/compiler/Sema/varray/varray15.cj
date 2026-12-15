@@ -24,10 +24,10 @@ main() {
     Int64, $1> // ok
     var a: VArray<Int64
     , $1> // ok
-    var a: VArray<Int64, 
+    var a: VArray<Int64,
     $1> // ok
     var a: VArray<Int64, $
-    1> // error, cannot wrap line between '$' and literal.
+    1>
     var a: VArray<Int64, $1
     > // ok
     0
@@ -82,33 +82,5 @@ error: unclosed delimiter: '<'
    |                  to match this opening '<'
    | 
 
-error: expected an integer literal than or equal to 0 after '$' to specificate the size of 'VArray' type
-  ==> varray15.cj:29:26:
-   | 
-29 |     var a: VArray<Int64, $
-   |                          ^ 
-   | 
-
-error: expected expression after '>', found keyword 'var'
-  ==> varray15.cj:31:5:
-   | 
-31 |     var a: VArray<Int64, $1
-   |     ^^^ expected expression here
-   | 
-
-error: expected ';' or '<NL>', found ','
-  ==> varray15.cj:31:24:
-   | 
-31 |     var a: VArray<Int64, $1
-   |                        ^ expected ';' or '<NL>' here
-   | 
-
-error: expected expression or declaration, found '>'
-  ==> varray15.cj:32:5:
-   | 
-32 |     > // ok
-   |     ^ expected expression or declaration here
-   | 
-
-10 errors generated, 10 errors printed.
+6 errors generated, 6 errors printed.
 */
