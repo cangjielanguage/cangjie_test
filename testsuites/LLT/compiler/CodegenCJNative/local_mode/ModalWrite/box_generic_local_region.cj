@@ -4,7 +4,7 @@
 //
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
-// [看护点]: 接口方法包装函数返回 @local! 结构体时的装箱区域（issue #1523）。
+// [看护点]: 接口方法包装函数返回 @local! 结构体时的装箱区域。
 // 为泛型返回值创建 `Box<T>` 时，BoxType 自身不携带 modal，模态在其 base 类型上（与 RefType
 // 相同）。装箱区域必须按 base 的模态决定：若按 BoxType 自己判断，`Box<HolderLocal @local!>`
 // 会永远判定为堆，包装函数把含 local 引用的结构体写进堆对象（堆对象持有 local 引用，区域
