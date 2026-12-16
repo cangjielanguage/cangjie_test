@@ -10,7 +10,7 @@ open class Base {
     var bx: Int64 = 1
 }
 
-class C <: Base {
+open class C <: Base {
     var y: Int64 = 2
     public init() {
         let f = { => bx }
