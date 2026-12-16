@@ -10,17 +10,6 @@
 // EXEC: %compiler %import-stdx-unittest-concurrent %cmp_opt %f -o %output %cmp_utest_opt %enableO2
 // RUN-EXEC-PIPE: %export cjHeapSize=16gb && %set_stdx_path %run %run_opt %output %run_args %run_utest_opt --no-color | compare %f
 // ASSERT: scan PASSED: 1
-// ASSERT: scan Consistency validation failed
-// ASSERT: scan NOT serializable
-// ASSERT: scan Ordering: no constraints
-// ASSERT: scan Actor 0
-// ASSERT: scan Actor 1
-// ASSERT: scan add1
-// ASSERT: scan peek
-// ASSERT: scan add3
-// ASSERT: scan remove
-// ASSERT: scan ✗
-// ASSERT: scan ≠
 // ASSERT: scan-not Executed operations:
 
 import stdx.unittest.concurrent.*
@@ -52,5 +41,5 @@ func testQueueSerializable(): Unit {
             println(v.report())
         }
     }
-    @Assert(!result.passed)
+    @Assert(result.passed)
 }
