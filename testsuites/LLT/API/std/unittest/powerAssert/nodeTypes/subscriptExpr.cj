@@ -56,4 +56,20 @@ class SubscriptExprTest {
                     |______________________|
                          [not computed]
      */
+
+     @TestCase
+     func openStartRange() {
+         let arr = [1, 2, 3]
+         @PowerAssert(
+             arr[..0].size == 0
+         )
+     }
+
+     @TestCase
+     func openEndRange() {
+         let arr = [1, 2, 3]
+         @PowerAssert(
+             arr[0..].size == 3
+         )
+     }
 }

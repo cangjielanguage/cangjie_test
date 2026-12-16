@@ -235,4 +235,28 @@ public class TestMatch {
                     |________________________________________________________________|
                                               [not computed]
      */
+     
+     /**
+      * Checks suitable case in match-case.
+      */
+     @TestCase
+     func qualifiedEnumPattern(): Unit {
+         let e = E.A
+         let zero = 0
+         @PowerAssert(
+             match (e) {
+                 case E.A => zero
+                 case E.B(i) => i
+                 case E.C(Some(E.B(i1)), i2) => i1 + i2
+                 case E.C(_, i) => i
+             }, zero
+         )
+     }
+
+     @TestCase
+     func matchWithoutSelector(): Unit {
+         @PowerAssert(
+             match { case true => true; case _ => false }
+         )
+     }
 }
