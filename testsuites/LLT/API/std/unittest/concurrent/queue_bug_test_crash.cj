@@ -8,10 +8,8 @@
 
 // LEVEL: 0
 // EXEC: %compiler %import-stdx-unittest-concurrent %cmp_opt %f -o %output %cmp_utest_opt %enableO2
-// RUN-EXEC-PIPE-1: %export cjHeapSize=16gb && %set_stdx_path %run %run_opt %output %run_args %run_utest_opt --no-color --death-aware | compare %f
-// ASSERT: scan REASON: Crashed
-// ASSERT: scan ERROR: 1
-
+// RUN-EXEC-PIPE: %export cjHeapSize=16gb && %set_stdx_path %run %run_opt %output %run_args %run_utest_opt --no-color | compare %f
+// ASSERT: scan PASSED: 1
 
 import stdx.unittest.concurrent.*
 import std.collection.concurrent.ConcurrentLinkedQueue
@@ -24,13 +22,11 @@ struct Data <: Equatable<Data> {
     }
 }
 
-// todo: when the bug is fixed, we need to copy the bugged version of the queue here as a test that we can detect such bugs.
 @Test
 func testQueueSerializable(): Unit {
-    // The queue race usually crashes the process before the run completes
-    // (use-after-free through the concurrently removed Box) — the framework
-    // reports the crashed case (--death-aware). If it ever completes without
-    // crashing, the consistency failure below still fails the scenario.
+    // The queue race used to crash the process (use-after-free through the
+    // concurrently removed Box) or break serializability; the fixed queue must
+    // complete the run serializably.
     let result = scenario("queue_serializable_bug")
         .consistencyModel(Serializability)
         .withState { => ConcurrentLinkedQueue<Data>() }
@@ -54,5 +50,5 @@ func testQueueSerializable(): Unit {
             println(v.report())
         }
     }
-    @Assert(!result.passed)
+    @Assert(result.passed)
 }
