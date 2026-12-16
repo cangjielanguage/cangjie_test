@@ -7,10 +7,12 @@
  */
 
 // LEVEL: 0
+// DEPENDENCE: cli_main_input.cj
+// DEPENDENCE: cli_main_expected.cj
 // EXEC: mkdir src
 // EXEC: mkdir src/sub
-// EXEC: echo "main(){0}" > src/sub/inner.cj
+// EXEC: %cp cli_main_input.cj src/sub/inner.cj
 // EXEC: cp -r src src_origin
 // EXEC: %cjfmt -d src -o dst
 // EXEC: %diff -r src src_origin
-// EXEC-1: %diff -r src_origin dst/src
+// EXEC: %diff --strip-trailing-cr cli_main_expected.cj dst/src/sub/inner.cj
