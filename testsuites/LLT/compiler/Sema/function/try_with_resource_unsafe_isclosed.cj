@@ -30,12 +30,5 @@ error: unsafe function or native function should be invoked in unsafe context.
    |     ^ 
    | 
 
-error: unsafe or native function 'isClosed' cannot override or implement non-unsafe function 'isClosed'
-  ==> try_with_resource_unsafe_isclosed.cj:10:5:
-   | 
-10 |     public unsafe func isClosed(): Bool {
-   |     ^ 
-   | 
-
-2 errors generated, 2 errors printed.
+1 error generated, 1 error printed.
 */

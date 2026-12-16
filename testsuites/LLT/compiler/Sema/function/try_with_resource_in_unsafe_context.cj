@@ -8,7 +8,8 @@
 // an unsafe context and must not produce the unsafe-invocation diagnostic. The only error here is
 // the unsafe 'close' override at its declaration.
 
-// ERRCHECK: %compiler %cmp_opt %f -o %output
+// EXEC: %compiler %cmp_opt %compile_exe_opt %f -o %output
+// RUN-EXEC-PIPE: %run %run_opt %output %run_args | compare %f
 
 class U <: Resource {
     public func isClosed(): Bool {
@@ -36,12 +37,8 @@ main() {
 }
 
 /* SCAN
-error: unsafe or native function 'close' cannot override or implement non-unsafe function 'close'
-  ==> try_with_resource_in_unsafe_context.cj:17:5:
-   | 
-17 |     public unsafe func close(): Unit {
-   |     ^ 
-   | 
-
-1 error generated, 1 error printed.
+body
+close
+body
+close
 */

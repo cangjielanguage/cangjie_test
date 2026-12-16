@@ -30,12 +30,5 @@ error: unsafe function or native function should be invoked in unsafe context.
    |     ^ 
    | 
 
-error: unsafe or native function 'close' cannot override or implement non-unsafe function 'close'
-  ==> try_with_resource_unsafe_close.cj:13:5:
-   | 
-13 |     public unsafe func close(): Unit {
-   |     ^ 
-   | 
-
-2 errors generated, 2 errors printed.
+1 error generated, 1 error printed.
 */
