@@ -6,6 +6,7 @@
 
 // RUN-EXEC-PIPE-1: %compiler %cmp_opt %f -o %output 2>&1 | compare %f
 // ASSERT: scan-3 ambiguous match for function call 'amb'
+// ASSERT: scan-1 ambiguous match for function call 'ambLambda'
 
 public class DummyRT <: ForeignRuntime<DummyRT> {
     public static func memberAccess(e: Extern<DummyRT>, field: String): Extern<DummyRT> {
@@ -47,10 +48,15 @@ func amb(_: Extern<DummyRT>): Int64 {
     2
 }
 
+// A lambda that can be typed independently also matches the Extern parameter.
+func ambLambda(_: () -> Any): Unit {}
+func ambLambda(_: Extern<DummyRT>): Unit {}
+
 main() {
     let flag = true
     amb(42)
     amb(if (flag) { 1 } else { 2 })
     amb(match (flag) { case true => 1 case false => 2 })
+    ambLambda({ => 1 })
     0
 }
