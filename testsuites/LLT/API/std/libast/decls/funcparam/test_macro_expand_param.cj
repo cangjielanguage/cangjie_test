@@ -25,7 +25,7 @@ a
  
  
 // ASSERT: scan func foo < T >(@!Anno1["1"]
-// ASSERT: scan @Attribute[12]
+// ASSERT: scan @Attribute["12"]
 // ASSERT: scan a: Int64) {
 // ASSERT: scan     a
  
@@ -43,4 +43,4 @@ a
 // ASSERT: scan -identifier: Attribute
 // ASSERT: scan -attributes: 0,       12: Token {
 // ASSERT: scan value: "12"
-// ASSERT: scan kind: IDENTIFIER
+// ASSERT: scan kind: STRING_LITERAL
