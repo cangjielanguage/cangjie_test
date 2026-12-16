@@ -542,4 +542,81 @@ class PathWindowsTest {
         let path = Path("a/../c:/b").normalize()
         @Expect(path.toString(), #".\c:\b"#)
     }
+
+    // issue 1658: https://gitcode.com/Cangjie/cangjie_runtime/issues/1658
+    @TestCase
+    func testNormalizeIssue1658(): Unit {
+        // claim 1: the "\??\" check must not be bypassed by the "whole path is
+        // root" early return (e.g. "//??/C:" used to yield "\\??\C:" silently).
+        var countError = 0
+        try {
+            println(Path(#"//??/C:"#).normalize())
+        } catch (e: IllegalArgumentException) {
+            @Expect(e.message, #"Invalid path '\\??\C:': cannot contain '\??\'."#)
+            countError++
+        }
+        // claim 2: ".." must not escape the share component of a UNC root even
+        // when the root contains redundant separators ("\\server\\share\..");
+        // the redundant separator inside the root is kept by design, so
+        // Path("\\server\\share\\x") and Path("\\server\share\\x") normalize to
+        // different strings (and compare unequal via ==/hashCode). If a later
+        // PR introduces folding of the in-root redundant separators, this
+        // expectation must be updated together with it.
+        var path = Path(#"\\server\\share\..\other"#)
+        @Expect(path.normalize().toString(), #"\\server\\share\other"#)
+        // claim 3: consecutive leading separators collapse into one root slash;
+        // a longer pure-'/' leading run collapses as well.
+        path = Path(#"///a/b"#)
+        @Expect(path.normalize().toString(), #"\a\b"#)
+        path = Path(#"////server"#)
+        @Expect(path.normalize().toString(), #"\server"#)
+        // claim 4 (verified non-defect): ".." right after a verbatim prefix is
+        // the volume-name slot and stays verbatim (same as Go filepath.Clean).
+        path = Path(#"\\?\..\secret"#)
+        @Expect(path.normalize().toString(), #"\\?\..\secret"#)
+        // ".." after a verbatim volume component is still resolved.
+        path = Path(#"\\?\C:\safe\..\secret"#)
+        @Expect(path.normalize().toString(), #"\\?\C:\secret"#)
+        @Expect(countError, 1)
+    }
+
+    // issue 1573: join must reject "??" bracketed by separators regardless of
+    // slash style, and must not carry a dirty base out through the empty-path branch.
+    @TestCase
+    func testSpecialPrefixBypass(): Unit {
+        var countError = 0
+        // the forward-slash form bypassed the backslash-only check (issue 1573)
+        try {
+            println(Path("/").join(#"??/C:/Windows"#))
+        } catch (e: IllegalArgumentException) {
+            @Expect(e.message, #"Invalid path '/??/C:/Windows': cannot contain '\??\'."#)
+            countError++
+        }
+        // the empty-path branch used to drop the check on the base itself (issue 1573)
+        try {
+            println(Path(#"\\??\C:"#).join(""))
+        } catch (e: IllegalArgumentException) {
+            @Expect(e.message, #"Invalid path '\\??\C:': cannot contain '\??\'."#)
+            countError++
+        }
+        @Expect(countError, 2)
+    }
+
+    // issue 1573: a relative path must never normalize into a drive-letter form
+    // ("ab:cd/../C:/x" used to become "C:\x", Go CVE-2022-41722 family), and
+    // "/:foo" must not be misjudged as a drive root by getRootLen.
+    @TestCase
+    func testPathContainsVolumeNameMultiColon(): Unit {
+        var path = Path(#"ab:cd/../C:/Windows/System32"#).normalize()
+        @Expect(path.toString(), #".\C:\Windows\System32"#)
+        // the backslash form of the same escalation shape
+        path = Path(#"ab:cd\..\C:\x"#).normalize()
+        @Expect(path.toString(), #".\C:\x"#)
+        path = Path(#"xy:z/../C:/q"#).normalize()
+        @Expect(path.toString(), #".\C:\q"#)
+        // ":foo" without a leading ASCII letter is not a drive root, so ".."
+        // after it is clamped by the root slash instead of being kept.
+        path = Path(#"/:foo/../C:/x"#).normalize()
+        @Expect(path.toString(), #"\C:\x"#)
+    }
 }

@@ -19,7 +19,7 @@ class Test_Parent {
         (".", Path("")),
         ("/a/b/c", Path("/a/b")),
         ("/a/b/c/", Path("/a/b")),
-        ("//a///b..b.b////c////", Path("//a///b..b.b")),
+        ("//a///b..b.b////c////", Path("//a///b..b.b/")),
         ("//a//.b//.c.c//d.e", Path("//a//.b//.c.c")),
         ("./a/b/c", Path("./a/b")),
         ("./a/.b/c/", Path("./a/.b")),
