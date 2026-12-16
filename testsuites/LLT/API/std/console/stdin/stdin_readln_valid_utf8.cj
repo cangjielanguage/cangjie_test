@@ -8,7 +8,7 @@
 // LEVEL: 0
 // EXEC: %compiler %cmp_opt %stdx-package -o %output %f
 // (Unix) RUN-EXEC-PIPE-0: echo "中文" | %run %run_opt %output %run_args 2>&1 | compare %f
-// (Windows) RUN-EXEC-PIPE-0: echo 中文 | %run %run_opt %output %run_args 2>&1 | compare %f
+// (Windows) RUN-EXEC-PIPE-0: python -c "import sys; sys.stdout.buffer.write(b'\xe4\xb8\xad\xe6\x96\x87\n')" | %run %run_opt %output %run_args 2>&1 | compare %f
 // ASSERT: scan size=6
 // ASSERT: scan text preserved: true
 
