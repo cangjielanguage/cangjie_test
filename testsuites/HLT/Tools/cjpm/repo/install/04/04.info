@@ -8,5 +8,5 @@
 // DEPENDENCE: ../%n
 // (native_compilation)EXEC: cd %n && %repo_sed "s/token=CANGJIE_REPO_TOKEN/token=\"%cangjie-repo-token\"/" cangjie-repo.toml
 // (native_compilation)EXEC-0: cd %n && %cjpm install --path ./ --root ./ -g
-// (native_compilation)EXEC: %ls %n/4/repository/source/org
+// (native_compilation)EXEC: %ls %n/4/repository/home-56816c49b8d5b4ef/source/org
 // (native_compilation)ASSERT: scan add_demo

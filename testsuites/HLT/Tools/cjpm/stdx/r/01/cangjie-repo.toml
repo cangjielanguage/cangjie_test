@@ -6,7 +6,7 @@
 [global]
   strict-tls = false
 [repository.cache]
-  path = "st"
+  path = "${CJPM_TEST_CACHE}"
   
 
 [repository.home]

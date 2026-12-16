@@ -6,6 +6,6 @@
 
 // LEVEL: 1
 // DEPENDENCE: ../%n
-// EXEC: cd %n && find cache/repository/index -type f -exec sed -i '/^#/d; /^[[:space:]]*$/d' {} + && mkdir -p home && HOME=%n/home %cjpm check 2>&1 | compare %f
+// EXEC: cd %n && find cache/repository/*/index -type f -exec sed -i.bak '/^#/d; /^[[:space:]]*$/d' {} \; -exec rm {}.bak \; && mkdir -p home && HOME=%n/home %cjpm check 2>&1 | compare %f
 // ASSERT: scan The valid serial compilation order is:
 // ASSERT: scan leaf -> root -> top

@@ -3,7 +3,8 @@
 # with Runtime Library Exception.
 
 [repository.home]
-registry = "https://127.0.0.1:1"
+# The preloaded cache uses the same registry URL without the trailing slash.
+registry = "https://127.0.0.1:1/"
 token = ""
 
 [repository.cache]
