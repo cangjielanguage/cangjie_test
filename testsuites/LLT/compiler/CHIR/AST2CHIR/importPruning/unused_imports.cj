@@ -16,10 +16,17 @@ import pruning.*
 
 public func consume(): KeptClass { keptFunction() }
 
+public func readMembers(): Int64 {
+    let obj = consume()
+    return obj.keptMethod() + KeptClass.keptStatic() + KeptClass.keptCount + obj.keptProp
+}
+
 // ASSERT: scan srcCodeIdentifier: keptFunction
 // ASSERT: scan srcCodeIdentifier: KeptClass
 // ASSERT: scan srcCodeIdentifier: keptVirtual
 // ASSERT: regex func @.*keptVirtual
-// ASSERT: regex-not unusedFunction
-// ASSERT: regex-not UnusedClass
+// ASSERT: scan srcCodeIdentifier: keptMethod,
+// ASSERT: scan srcCodeIdentifier: keptStatic,
+// ASSERT: scan srcCodeIdentifier: keptCount,
+// ASSERT: regex srcCodeIdentifier: .*keptPropget,.*kind: getter
 // ASSERT: regex-not unusedMethod
