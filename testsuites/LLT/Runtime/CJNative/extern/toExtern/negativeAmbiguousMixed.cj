@@ -7,6 +7,8 @@
 // RUN-EXEC-PIPE-1: %compiler %cmp_opt %f -o %output 2>&1 | compare %f
 // ASSERT: scan-3 ambiguous match for function call 'amb'
 // ASSERT: scan-1 ambiguous match for function call 'ambLambda'
+// ASSERT: scan-1 ambiguous match for function call 'ambNamedLambda'
+// ASSERT: scan-1 ambiguous match for function call 'foo'
 
 public class DummyRT <: ForeignRuntime<DummyRT> {
     public static func memberAccess(e: Extern<DummyRT>, field: String): Extern<DummyRT> {
@@ -52,11 +54,23 @@ func amb(_: Extern<DummyRT>): Int64 {
 func ambLambda(_: () -> Any): Unit {}
 func ambLambda(_: Extern<DummyRT>): Unit {}
 
+func ambNamedLambda(f!: () -> Any): Unit {}
+func ambNamedLambda(f!: Extern<DummyRT>): Unit {}
+
+// The full overload set from issue #1988.
+func foo(_: Any): Unit {}
+func foo(_: Int64): Unit {}
+func foo(_: (String, Bool)): Unit {}
+func foo(_: () -> Any): Unit {}
+func foo(_: Extern<DummyRT>): Unit {}
+
 main() {
     let flag = true
     amb(42)
     amb(if (flag) { 1 } else { 2 })
     amb(match (flag) { case true => 1 case false => 2 })
     ambLambda({ => 1 })
+    ambNamedLambda(f: { => 1 })
+    foo({ => 1 })
     0
 }
