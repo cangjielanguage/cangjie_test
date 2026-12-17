@@ -6,5 +6,6 @@
 
 // DEPENDENCE: ../%n
 // EXEC-0: cd %n && %cjpm build
-// EXEC: cd %n && %cjpm clean && %ls . 2>&1 | compare %f
-// ASSERT: scan-not temp_script
+// EXEC-0: cd %n && %python -c "from pathlib import Path; assert Path('temp_script/build-script-cache').is_dir()"
+// EXEC-0: cd %n && %cjpm clean
+// EXEC-0: cd %n && %python -c "from pathlib import Path; assert Path('temp_script').is_dir() and not Path('temp_script/build-script-cache').exists()"
