@@ -25,3 +25,4 @@
 //ASSERT: scan src_file9=aaa.cj.html
 //ASSERT: scan src_main.cj.html
 // EXEC-PIPE: %python compare_html.py -b %n/refrence -d %n/html_output
+// EXEC-PIPE: %python -c "from pathlib import Path; assert b'file5&amp;cc.cj' in Path('%n/html_output/src_file5=cc.cj.html').read_bytes()"
