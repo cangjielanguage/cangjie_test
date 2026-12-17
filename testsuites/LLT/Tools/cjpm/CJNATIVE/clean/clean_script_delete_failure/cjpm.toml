@@ -9,4 +9,4 @@
   name = "clean_script_delete_failure"
   version = "1.0.0"
   output-type = "executable"
-  script-dir = "/proc/self"
+  script-dir = "out"

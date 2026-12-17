@@ -7,7 +7,6 @@
 // LEVEL: 1
 // DEPENDENCE: ../%n
 // EXEC-0: cd %n/p3 && %cjpm build && cd .. && %cjpm build
-// EXEC: cd %n && %cjpm clean 
-// EXEC: cd %n && cd tempaa 2>&1 | compare %f
-// ASSERT: scan-not tempbbb
-// ASSERT: scan-not build-script-cache
+// EXEC-0: cd %n && %python -c "from pathlib import Path; assert Path('tempaa', 'tempbbb', 'build-script-cache').is_dir()"
+// EXEC-0: cd %n && %cjpm clean
+// EXEC-0: cd %n && %python -c "from pathlib import Path; d = Path('tempaa', 'tempbbb'); assert d.is_dir() and not (d / 'build-script-cache').exists()"

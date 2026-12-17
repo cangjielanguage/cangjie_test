@@ -5,6 +5,4 @@
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
 // DEPENDENCE: ../%n
-// EXEC: cd %n && %cjpm clean 2>&1 | compare %f
-// ASSERT: scan Error: failed to delete the '/proc/
-// ASSERT: scan Error: cjpm clean failed
+// EXEC-0: %python %n/verify.py %cjpm
