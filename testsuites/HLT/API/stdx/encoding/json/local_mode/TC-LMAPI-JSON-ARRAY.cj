@@ -7,7 +7,7 @@
  */
 
 // LEVEL: 0
-// EXEC: %compiler %import-cangjie-stdx %cmp_opt -o %output %f %cmp_utest_opt --experimental --enable-local-mode
+// EXEC: %compiler %import-cangjie-stdx %cmp_opt -o %output %f --mock=off %cmp_utest_opt --experimental --enable-local-mode
 // RUN-EXEC: %run_stdx %run_opt %output %run_utest_opt %run_args
 
 import std.collection.*

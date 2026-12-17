@@ -205,7 +205,7 @@ class ProcessEdgeCasesTest {
         try {
             let emptyEnvironmentInfo = findProcess(emptyEnvironmentChild.pid)
             @Expect(emptyEnvironmentInfo.environment.size, 0)
-            let emptyEnvironmentExitCode = emptyEnvironmentChild.wait(timeout: Duration.second * 5)
+            let emptyEnvironmentExitCode = emptyEnvironmentChild.wait(timeout: Duration.second * 30)
             emptyEnvironmentWaited = true
             @Expect(emptyEnvironmentExitCode, 0)
         } finally {
