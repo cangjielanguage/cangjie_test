@@ -49,27 +49,11 @@ warning: unused function:'test'
    | 
    # note: this warning can be suppressed by setting the compiler option `-Woff unused`
 
-warning: unused variable:'a'
-  ==> testDCENothing3.cj:18:11:
-   | 
-18 | func test(a: Int64, b: Nothing, c: Int64) {
-   |           ^ unused variable
-   | 
-   # note: this warning can be suppressed by setting the compiler option `-Woff unused`
-
 warning: unreachable function 
   ==> testDCENothing3.cj:18:21:
    | 
 18 | func test(a: Int64, b: Nothing, c: Int64) {
    |                     ^ function with parameter of nothing type will never be executed
-   | 
-   # note: this warning can be suppressed by setting the compiler option `-Woff unused`
-
-warning: unused variable:'c'
-  ==> testDCENothing3.cj:18:33:
-   | 
-18 | func test(a: Int64, b: Nothing, c: Int64) {
-   |                                 ^ unused variable
    | 
    # note: this warning can be suppressed by setting the compiler option `-Woff unused`
 
@@ -143,5 +127,5 @@ warning: unreachable expression
    | 
    # note: this warning can be suppressed by setting the compiler option `-Woff unused`
 
-11 warnings generated, 11 warnings printed.
+9 warnings generated, 9 warnings printed.
 */

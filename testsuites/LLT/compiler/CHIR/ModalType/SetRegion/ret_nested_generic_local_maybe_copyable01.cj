@@ -9,8 +9,8 @@
 // EXEC: %compiler %local %n.cj %dumpCHIRDebug -Woff unused -o %output
 // RUN-EXEC: %run %run_opt %output
 // EXEC: %python pick_defination.py ret_nested_generic_local_maybe_copyable01_CHIR/[0-9]*_Canonicalization.chirtxt "Func @_CN7default6callerHv" | compare %f
-// ASSERT: scan-1 StartRegion()
-// ASSERT: scan-1 EndRegion()
+// ASSERT: regex-1 (?m)^  %\d+: Unit = StartRegion\(\)
+// ASSERT: regex-1 (?m)^  %\d+: Unit = EndRegion\(\)
 
 // Nested generic returns `T @local?`. The call instantiates `T` to Copyable `Int64`.
 func caller() {
@@ -26,3 +26,5 @@ func caller() {
 main() {
     caller()
 }
+
+// Match caller-level instructions only; the nested generic function has its own region.

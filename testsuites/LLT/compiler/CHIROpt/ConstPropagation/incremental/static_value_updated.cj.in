@@ -1,0 +1,2 @@
+package p
+public struct S { public static let V: Int64 = 99 }
