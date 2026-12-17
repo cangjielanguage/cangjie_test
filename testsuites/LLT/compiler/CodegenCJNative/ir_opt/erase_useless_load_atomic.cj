@@ -8,6 +8,8 @@
 // https://gitcode.com/Cangjie/cangjie_compiler/issues/1731
 
 // EXEC-PIPE: %compiler %cmp_opt %enableO2 --dump-ir --dump-to-screen %f 2>&1 | compare %f
+// EXEC-PIPE: %compiler %cmp_opt -Os --dump-ir --dump-to-screen %f 2>&1 | compare %f
+// EXEC-PIPE: %compiler %cmp_opt -Oz --dump-ir --dump-to-screen %f 2>&1 | compare %f
 // EXEC: %compiler %cmp_opt %enableO2 %f -o %output
 // EXEC: %run %run_opt %output %run_args
 
