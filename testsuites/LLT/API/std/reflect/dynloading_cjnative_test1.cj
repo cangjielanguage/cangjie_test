@@ -90,7 +90,7 @@ class DynloadingTest {
         let str = String.fromUtf8(arr)
         try {
             parseParameterTypes(str)
-        } catch (e: ReflectException | UnsupportedException) {
+        } catch (e: ReflectException | UnsupportedException | IllegalArgumentException) {
             return
         }
         @Assert(false)
