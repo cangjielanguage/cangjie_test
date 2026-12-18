@@ -5,8 +5,8 @@
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
 // LEVEL: 1
-// DEPENDENCE: x04_struct_block_comment_dropped.h
-// EXEC: %hle_c --module-name="my_module" -i x04_struct_block_comment_dropped.h -o . --clang-args=""
-// EXEC-PIPE: %cat x04_struct_block_comment_dropped.cj | compare %f
+// DEPENDENCE: x04_struct_block_comment_preserved.h
+// EXEC: %hle_c --module-name="my_module" -i x04_struct_block_comment_preserved.h -o . --clang-args=""
+// EXEC-PIPE: %cat x04_struct_block_comment_preserved.cj | compare %f
 // ASSERT: scan public struct X4Struct {
-// ASSERT: scan-not X4: normal block comment
+// ASSERT: scan // X4: normal block comment before struct declaration, payload /* opener

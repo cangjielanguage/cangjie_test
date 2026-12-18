@@ -8,4 +8,6 @@
 // DEPENDENCE: v13_char_array_payload.h
 // EXEC: %hle_c --module-name="my_module" -i v13_char_array_payload.h -o . --clang-args=""
 // EXEC-PIPE: %cat v13_char_array_payload.cj | compare %f
-// ASSERT: scan /* char V13CharArray [ 8 ] = "ab*\/cd" */
+// ASSERT: scan package my_module
+// ASSERT: scan-not V13CharArray
+// ASSERT: scan-not ab*/cd

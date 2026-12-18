@@ -9,4 +9,4 @@
 // EXEC: %hle_c --module-name="my_module" -i d05_anon_field_line_doc.h -o . --clang-args=""
 // EXEC-PIPE: %cat d05_anon_field_line_doc.cj | compare %f
 // ASSERT: scan // D5: anonymous struct field preceding doxygen line, payload */
-// ASSERT: scan public let d5: Int32
+// ASSERT: scan public var d5: Int32

@@ -8,5 +8,5 @@
 // DEPENDENCE: v03_doc_with_value.h
 // EXEC: %hle_c --module-name="my_module" -i v03_doc_with_value.h -o . --clang-args=""
 // EXEC-PIPE: %cat v03_doc_with_value.cj | compare %f
-// ASSERT: scan // V3: double variable preceding doxygen block, payload /* opener
-// ASSERT: scan /* double V3DocDouble = 1.5 */
+// ASSERT: scan package my_module
+// ASSERT: scan-not V3DocDouble

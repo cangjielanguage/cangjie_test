@@ -4,5 +4,6 @@
 //
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
+// Non-const global variables are not generated as bindings.
 /** V3: double variable preceding doxygen block, payload /* opener */
 double V3DocDouble = 1.5;

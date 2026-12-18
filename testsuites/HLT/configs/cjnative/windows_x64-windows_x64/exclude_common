@@ -180,3 +180,6 @@ API/stdx/contract/testS_supplemental/TC-S-02_extend_inherit_param_rename.cj
 
 # https://gitcode.com/Cangjie/cangjie_stdx/issues/555
 API/stdx/contract/testS_supplemental/TC-S-03_variable_init_dot_spelling_bypass.cj
+
+# https://gitcode.com/Cangjie/cangjie_tools/issues/744
+Tools/hle/c/complex

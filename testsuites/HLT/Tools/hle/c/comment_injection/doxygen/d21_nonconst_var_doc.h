@@ -4,5 +4,6 @@
 //
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
+// Non-const global variables are not generated as bindings.
 /** D21: non-const variable preceding doxygen block, payload /* */
 int d21_var = 7;

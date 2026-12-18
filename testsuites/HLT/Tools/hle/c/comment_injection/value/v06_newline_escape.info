@@ -8,6 +8,6 @@
 // DEPENDENCE: v06_newline_escape.h
 // EXEC: %hle_c --module-name="my_module" -i v06_newline_escape.h -o . --clang-args=""
 // EXEC-PIPE: %cat v06_newline_escape.cj | compare %f
-// ASSERT: scan // String value: line1\\nline2 *\/ tail
+// ASSERT: scan // String value: line1\\nline2 */ tail
 // ASSERT: scan public const V6MultilineStr: VArray<UInt8, $20>
 // ASSERT: scan 101, 49, 10, 108

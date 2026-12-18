@@ -8,5 +8,6 @@
 // DEPENDENCE: d21_nonconst_var_doc.h
 // EXEC: %hle_c --module-name="my_module" -i d21_nonconst_var_doc.h -o . --clang-args=""
 // EXEC-PIPE: %cat d21_nonconst_var_doc.cj | compare %f
-// ASSERT: scan // D21: non-const variable preceding doxygen block, payload /*
-// ASSERT: scan /* int d21_var = 7 */
+// ASSERT: scan package my_module
+// ASSERT: scan-not d21_var
+// ASSERT: scan-not D21:

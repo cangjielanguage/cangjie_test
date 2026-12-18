@@ -9,5 +9,5 @@
 // EXEC: %hle_c --module-name="my_module" -i x22_field_no_mis_attach.h -o . --clang-args=""
 // EXEC-PIPE: %cat x22_field_no_mis_attach.cj | compare %f
 // ASSERT: scan-1 // X22: field A doxygen line comment, payload */
-// ASSERT: scan public let x22a: Int32
-// ASSERT: scan public let x22b: Int32
+// ASSERT: scan public var x22a: Int32
+// ASSERT: scan public var x22b: Int32

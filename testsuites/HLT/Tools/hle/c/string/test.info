@@ -9,7 +9,8 @@
 // EXEC: %hle_c --module-name="my_module" -i a.h -o . --clang-args=""
 // EXEC-PIPE: %cat a.cj | compare %f
 // ASSERT: scan foreign func test(a: CString): Unit
-// ASSERT: scan /*FIXME: Non-constant global variable details need to be verified and rewritten by user.*/
+// ASSERT: scan-not public const str
+// ASSERT: scan-not Hello World
 // ASSERT: scan foreign func testfunc1(): CString
 // ASSERT: scan foreign func testfunc2(a: CString, b: CString): CString
 // ASSERT: scan foreign func testfunc3(a: CString, b: CString, c: CString, d: CString, e: CString): Int32

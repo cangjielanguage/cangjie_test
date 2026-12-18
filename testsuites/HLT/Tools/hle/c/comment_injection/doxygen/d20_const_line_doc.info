@@ -9,4 +9,4 @@
 // EXEC: %hle_c --module-name="my_module" -i d20_const_line_doc.h -o . --clang-args=""
 // EXEC-PIPE: %cat d20_const_line_doc.cj | compare %f
 // ASSERT: scan // D20: const variable preceding doxygen line, payload */
-// ASSERT: scan public const d20_const: Float64 = 2.0
+// ASSERT: scan public const d20_const: Float64 = 0x1.0000000000000p1

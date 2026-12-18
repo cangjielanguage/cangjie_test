@@ -5,8 +5,8 @@
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
 // LEVEL: 1
-// DEPENDENCE: x06_function_normal_dropped.h
-// EXEC: %hle_c --module-name="my_module" -i x06_function_normal_dropped.h -o . --clang-args=""
-// EXEC-PIPE: %cat x06_function_normal_dropped.cj | compare %f
+// DEPENDENCE: x06_function_normal_preserved.h
+// EXEC: %hle_c --module-name="my_module" -i x06_function_normal_preserved.h -o . --clang-args=""
+// EXEC-PIPE: %cat x06_function_normal_preserved.cj | compare %f
 // ASSERT: scan foreign func x6_func(a: Int32): Int32
-// ASSERT: scan-not X6: normal line comment before function
+// ASSERT: scan // X6: normal line comment before function, payload */

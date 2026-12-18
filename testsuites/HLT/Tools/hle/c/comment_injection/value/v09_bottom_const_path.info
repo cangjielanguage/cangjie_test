@@ -8,4 +8,6 @@
 // DEPENDENCE: v09_bottom_const_path.h
 // EXEC: %hle_c --module-name="my_module" -i v09_bottom_const_path.h -o . --clang-args=""
 // EXEC-PIPE: %cat v09_bottom_const_path.cj | compare %f
-// ASSERT: scan /* const char * V9BottomConstStr = "*\/ bottom_const_payload /\*" */
+// ASSERT: scan package my_module
+// ASSERT: scan-not V9BottomConstStr
+// ASSERT: scan-not bottom_const_payload

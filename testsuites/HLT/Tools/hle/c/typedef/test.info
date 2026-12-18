@@ -9,6 +9,7 @@
 // EXEC: %hle_c --module-name="my_module" -i a.h -o . --clang-args=""
 // EXEC-PIPE: %cat a.cj | compare %f
 // ASSERT: scan public type MyByte = UInt8
-// ASSERT: scan /*FIXME: Non-constant global variable details need to be verified and rewritten by user.*/
+// ASSERT: scan-not public const byte1
+// ASSERT: scan-not public const byte2
 // ASSERT: scan public type byte = UInt8
 // ASSERT: scan public type callback = CFunc<(arg1: Int32) -> Unit>

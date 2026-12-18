@@ -8,5 +8,5 @@
 // DEPENDENCE: v08_static_varstring.h
 // EXEC: %hle_c --module-name="my_module" -i v08_static_varstring.h -o . --clang-args=""
 // EXEC-PIPE: %cat v08_static_varstring.cj | compare %f
-// ASSERT: scan // String value: *\/ static_payload /\*
+// ASSERT: scan // String value: */ static_payload /*
 // ASSERT: scan public const V8StaticStr: VArray<UInt8, $21>

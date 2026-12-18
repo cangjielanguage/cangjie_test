@@ -9,4 +9,4 @@
 // EXEC: %hle_c --module-name="my_module" -i d08_nested_field_line_doc.h -o . --clang-args=""
 // EXEC-PIPE: %cat d08_nested_field_line_doc.cj | compare %f
 // ASSERT: scan // D8: nested struct field preceding doxygen line, payload */
-// ASSERT: scan public let d8: Int32
+// ASSERT: scan public var d8: Int32

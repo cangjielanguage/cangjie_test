@@ -9,6 +9,7 @@
 // EXEC: %hle_c --module-name="my_module" -i a.h -o . --clang-args=""
 // EXEC-PIPE: %cat a.cj | compare %f
 // ASSERT: scan public const num: Int32 = 42
-// ASSERT: scan /*FIXME: Non-constant global variable details need to be verified and rewritten by user.*/
+// ASSERT: scan-not FIXME
+// ASSERT: scan-not public const ptr
 // ASSERT: scan public type callback_func = CFunc<(arg1: Int32, arg2: Int32) -> Int32>
 // ASSERT: scan foreign func testPointer(a: Int32): CPointer<Unit>

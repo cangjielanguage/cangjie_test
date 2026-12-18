@@ -10,4 +10,4 @@
 // EXEC-PIPE: %cat d03_field_multiline_doc.cj | compare %f
 // ASSERT: scan // D3: field preceding multi-line doxygen block
 // ASSERT: scan // payload /* opener and *\/ pseudo closer
-// ASSERT: scan public let d3: Float64
+// ASSERT: scan public var d3: Float64

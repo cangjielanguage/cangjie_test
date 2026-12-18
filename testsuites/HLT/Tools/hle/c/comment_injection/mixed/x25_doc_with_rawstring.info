@@ -8,6 +8,7 @@
 // DEPENDENCE: x25_doc_with_rawstring.h
 // EXEC: %hle_c --module-name="my_module" -i x25_doc_with_rawstring.h -o . --clang-args=""
 // EXEC-PIPE: %cat x25_doc_with_rawstring.cj | compare %f
-// ASSERT: scan // X25: doxygen block before non-const string var, payload /* opener
-// ASSERT: scan "*\/ x25_value_payload /\*"
-// ASSERT: scan-not "*/ x25_value_payload
+// ASSERT: scan package my_module
+// ASSERT: scan-not X25DoxyStr
+// ASSERT: scan-not x25_value_payload
+// ASSERT: scan-not X25:

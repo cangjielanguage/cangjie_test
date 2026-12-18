@@ -4,6 +4,7 @@
 //
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
+// Non-const global variables are not generated as bindings.
 // V4: pointer initialized with address-of expression
 int V4Base = 10;
 int *V4Ptr = &V4Base;

@@ -8,4 +8,5 @@
 // DEPENDENCE: v02_plain_int_baseline.h
 // EXEC: %hle_c --module-name="my_module" -i v02_plain_int_baseline.h -o . --clang-args=""
 // EXEC-PIPE: %cat v02_plain_int_baseline.cj | compare %f
-// ASSERT: scan /* int V2PlainInt = 42 */
+// ASSERT: scan package my_module
+// ASSERT: scan-not V2PlainInt

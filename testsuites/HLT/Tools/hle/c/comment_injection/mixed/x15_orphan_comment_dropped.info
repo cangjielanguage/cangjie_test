@@ -8,5 +8,6 @@
 // DEPENDENCE: x15_orphan_comment_dropped.h
 // EXEC: %hle_c --module-name="my_module" -i x15_orphan_comment_dropped.h -o . --clang-args=""
 // EXEC-PIPE: %cat x15_orphan_comment_dropped.cj | compare %f
-// ASSERT: scan /* int x15_var = 15 */
-// ASSERT: scan-not X15: orphan comment
+// ASSERT: scan package my_module
+// ASSERT: scan-not x15_var
+// ASSERT: scan-not X15:

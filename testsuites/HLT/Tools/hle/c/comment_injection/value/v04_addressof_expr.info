@@ -8,5 +8,6 @@
 // DEPENDENCE: v04_addressof_expr.h
 // EXEC: %hle_c --module-name="my_module" -i v04_addressof_expr.h -o . --clang-args=""
 // EXEC-PIPE: %cat v04_addressof_expr.cj | compare %f
-// ASSERT: scan /* int V4Base = 10 */
-// ASSERT: scan /* int * V4Ptr = & V4Base */
+// ASSERT: scan package my_module
+// ASSERT: scan-not V4Base
+// ASSERT: scan-not V4Ptr

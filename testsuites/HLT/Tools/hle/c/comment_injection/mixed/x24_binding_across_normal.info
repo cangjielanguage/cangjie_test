@@ -10,4 +10,4 @@
 // EXEC-PIPE: %cat x24_binding_across_normal.cj | compare %f
 // ASSERT: scan // X24: doxygen block binding across normal comment, payload /*
 // ASSERT: scan foreign func x24_func(a: Int32): Int32
-// ASSERT: scan-not X24: normal line comment between doxygen and declaration
+// ASSERT: scan // // X24: normal line comment between doxygen and declaration, payload

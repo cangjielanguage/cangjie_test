@@ -5,5 +5,6 @@
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
 // X15: orphan comment between declarations with */ payload and /* payload
+// Non-const global variables are not generated as bindings.
 
 int x15_var = 15;

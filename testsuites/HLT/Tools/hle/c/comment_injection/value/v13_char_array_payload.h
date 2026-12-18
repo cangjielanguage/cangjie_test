@@ -4,5 +4,6 @@
 //
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
+// Non-const global variables are not generated as bindings.
 // V13: char array with string payload */
 char V13CharArray[8] = "ab*/cd";

@@ -4,4 +4,5 @@
 //
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
+// Non-const global variables are not generated as bindings.
 int x20_var = 20; // X20: same line trailing normal comment, payload */
