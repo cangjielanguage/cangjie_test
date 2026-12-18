@@ -12,7 +12,7 @@
 // ASSERT: scan Summary: TOTAL: 2
 // ASSERT: scan PASSED: 1
 // ASSERT: scan FAILED: 1
-// ASSERT: scan-not BenchmarkStoppedError
+// ASSERT: scan-not Any failure in benchmark stops it.
 // ASSERT: scan-not An exception has occurred
 
 import std.unittest.*
@@ -23,7 +23,8 @@ import std.unittest.testmacro.*
 class FooTest {
     // The timeout fires while this benchmark is still warming up. runBenchmarks() has to
     // return and report the benchmark as failed; the timeout result must not be delivered
-    // as a BenchmarkStoppedError thrown on the killer thread.
+    // as a BenchmarkStoppedError thrown on the killer thread (printed as
+    // "Exception: Any failure in benchmark stops it.").
     @Bench
     @Timeout[Duration.millisecond * 500]
     func slowBench(): Unit {
