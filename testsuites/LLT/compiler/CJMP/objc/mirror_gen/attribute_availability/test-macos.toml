@@ -17,4 +17,4 @@ paths = ["test.h"]
 
 [sources-mixins.default]
 sources = [".*"]
-arguments-append = ["--target=$host_arch-apple-macos17.5"]
+arguments-append = ["--target=$host_arch-apple-macos16"]
