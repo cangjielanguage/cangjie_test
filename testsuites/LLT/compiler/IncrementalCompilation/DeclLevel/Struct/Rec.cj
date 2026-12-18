@@ -16,7 +16,10 @@ main() {
     u1()
 }
 
-// ASSERT: scan changed decls to recompile: 3
+// ASSERT: scan changed decls to recompile: 6
+// ASSERT: scan the changed decl after Spreading is:A in file Rec.old.cj in line 3 in column 15
+// ASSERT: scan the changed decl after Spreading is:init in file Rec.old.cj in line 4 in column 12
+// ASSERT: scan the changed decl after Spreading is:b in file Rec.old.cj in line 4 in column 18
 // ASSERT: scan the changed decl after Spreading is:B in file Rec.old.cj in line 7 in column 15
 // ASSERT: scan the changed decl after Spreading is:init in file Rec.old.cj in line 8 in column 12
 // ASSERT: scan the changed decl after Spreading is:b in file Rec.old.cj in line 8 in column 18

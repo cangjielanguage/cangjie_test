@@ -6,8 +6,10 @@
 // EXEC-PIPE-0: %compiler %incrementalCompile %cmp_opt %n.old.cj -o %output 2>&1 && cat .cached/*.log | compare %f
 // ASSERT: scan-not rollback
 // ASSERT: scan incremental compilation triggered
-// ASSERT: scan changed decls to recompile: 2
+// ASSERT: scan changed decls to recompile: 4
 // ASSERT: scan the changed decl after Spreading is:A in file Struct_AddAtc_Full.old.cj in line 2 in column 8
+// ASSERT: scan the changed decl after Spreading is:foo in file Struct_AddAtc_Full.old.cj in line 4 in column 10
+// ASSERT: scan the changed decl after Spreading is:callFoo in file Struct_AddAtc_Full.old.cj in line 7 in column 6
 // ASSERT: scan the changed decl after Spreading is:main in file Struct_AddAtc_Full.old.cj in line 14 in column 1
 // EXEC-1: %run %run_opt %output %run_args
 

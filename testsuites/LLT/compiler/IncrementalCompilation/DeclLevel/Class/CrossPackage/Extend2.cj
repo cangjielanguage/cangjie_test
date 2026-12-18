@@ -21,7 +21,7 @@ public func jar() {
 }
 
 // ASSERT: scan changed decls to recompile: 2
-// ASSERT: scan the changed decl after Spreading is:String in file string.cj in line 
+// ASSERT: scan the changed decl after Spreading is:String in file string.cj in line
 // ASSERT: scan the changed decl after Spreading is:main in file Extend2.cj in line 13 in column 1
 // ASSERT: scan deleted decls: 4
 // ASSERT: scan the deleted decl is:6String<:1IX

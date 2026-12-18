@@ -7,9 +7,10 @@
 // (Linux)EXEC: cat .cached/*.log | compare %n.cj
 // EXEC-PIPE: %run %run_opt %output %run_args | compare %n.new.cj
 
-// ASSERT: scan changed decls to recompile: 9
+// ASSERT: scan changed decls to recompile: 10
 // ASSERT: scan the changed decl after Spreading is:A in file BoxStruct.old.cj in line 1 in column 8
 // ASSERT: scan the changed decl after Spreading is:B in file BoxStruct.old.cj in line 4 in column 7
+// ASSERT: scan the changed decl after Spreading is:I3 in file BoxStruct.old.cj in line 12 in column 11
 // ASSERT: scan the changed decl after Spreading is:u1 in file BoxStruct.old.cj in line 14 in column 6
 // ASSERT: scan the changed decl after Spreading is:u2 in file BoxStruct.old.cj in line 21 in column 6
 // ASSERT: scan the changed decl after Spreading is:u3 in file BoxStruct.old.cj in line 27 in column 6

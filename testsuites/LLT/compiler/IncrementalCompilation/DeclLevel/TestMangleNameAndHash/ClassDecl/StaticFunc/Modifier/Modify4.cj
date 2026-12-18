@@ -10,7 +10,7 @@
 // ASSERT: scan begin dump raw modified decls:
 // ASSERT: scan S 7default1SC main.cj 1:
 // ASSERT: scan changed members 1:
-// ASSERT: scan 7default1SC3get<1T>Fl!1a=$$l: sig body 
+// ASSERT: scan 7default1SC3get<1T>Fl!1a=$$l: sig srcuse body
 // ASSERT: scan incremental compilation triggered
 // ASSERT: scan begin dump incremental compile result:
 // ASSERT: scan changed decls to recompile: 2
