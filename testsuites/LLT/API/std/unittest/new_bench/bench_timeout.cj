@@ -7,8 +7,11 @@
  */
 // EXEC: %compiler %cmp_opt -o %n.%suffix %f
 // EXEC-PIPE-0: %run %run_opt %output --no-color 2>&1 | compare %f
+// ASSERT: scan [ FAILED ] CASE: slowBench
 // ASSERT: scan Execution time exceeded specified timeout.
+// ASSERT: scan Summary: TOTAL: 2
 // ASSERT: scan PASSED: 1
+// ASSERT: scan FAILED: 1
 // ASSERT: scan-not BenchmarkStoppedError
 // ASSERT: scan-not An exception has occurred
 
@@ -22,9 +25,9 @@ class FooTest {
     // return and report the benchmark as failed; the timeout result must not be delivered
     // as a BenchmarkStoppedError thrown on the killer thread.
     @Bench
-    @Timeout[Duration.millisecond * 100]
+    @Timeout[Duration.millisecond * 500]
     func slowBench(): Unit {
-        sleep(Duration.millisecond * 200)
+        sleep(Duration.second)
     }
 
     @Bench
