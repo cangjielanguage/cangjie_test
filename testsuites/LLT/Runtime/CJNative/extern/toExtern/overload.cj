@@ -53,6 +53,18 @@ func bothAny(e: Extern<DummyRT>): Int64 {
     100 + DummyRT.fromExtern<Int64>(e)
 }
 
+func apply(f!: (Int64) -> Int64): Int64 { f(1) }
+func apply(f!: Extern<DummyRT>): Int64 { DummyRT.fromExtern<() -> Int64>(f)() }
+
+func applyPositional(f: (Int64) -> Int64): Int64 { f(1) }
+func applyPositional(f: Extern<DummyRT>): Int64 { DummyRT.fromExtern<() -> Int64>(f)() }
+
+func selectsExtern<T>(_: T): Bool { false }
+func selectsExtern(_: Extern<DummyRT>): Bool { true }
+
+func bySecondArg(_: Any, n: Int64): Int64 { n }
+func bySecondArg(_: Extern<DummyRT>, _: String): Int64 { 0 }
+
 // Conversions play no part in overload ranking: Extern<DummyRT> is more specific than Any, so it is called even when
 // its argument needs a conversion, including an if or a match, which is converted as a whole.
 main() {
@@ -73,6 +85,18 @@ main() {
     }
     if (bothAny(existing) != 107) {
         throw Exception("Extern argument did not select the Extern overload over Any")
+    }
+    if (apply(f: { => 42 }) != 42 || apply(f: { x => x }) != 1) {
+        throw Exception("Wrong overload for named lambda argument")
+    }
+    if (applyPositional({ => 42 }) != 42) {
+        throw Exception("Expected the Extern overload to invoke the positional lambda")
+    }
+    if (!selectsExtern({ => 1 })) {
+        throw Exception("Generic overload selected over Extern for a lambda argument")
+    }
+    if (bySecondArg({ => 1 }, 42) != 42) {
+        throw Exception("The second argument rules out the Extern overload")
     }
     0
 }
