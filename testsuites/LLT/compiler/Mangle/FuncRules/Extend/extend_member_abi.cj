@@ -6,11 +6,11 @@
 
 // LEVEL: 0
 // SEPARATE-FILE: main.cj
-// EXEC: %compiler %cmp_opt first/a.cj second/a.cj --output-type=dylib -O2 -o libabi_demo.%dylib_suffix
+// EXEC: %compiler %cmp_opt first/a.cj second/b.cj --output-type=dylib -O2 -o libabi_demo.%dylib_suffix
 // (Linux) EXEC: nm -D libabi_demo.%dylib_suffix | compare %f
-// Same-name files share extend indexes. The later file keeps index zero.
-// (Linux) ASSERT: scan _CN8abi_demoXlUa$K0_11helperFirstHv
-// (Linux) ASSERT: scan _CN8abi_demoXlUa$K_12helperSecondHv
+// Distinct file names keep separate extend indexes. Each file starts at index zero.
+// (Linux) ASSERT: scan _CN8abi_demoXlUa$K_11helperFirstHv
+// (Linux) ASSERT: scan _CN8abi_demoXlUb$K_12helperSecondHv
 // EXEC: %compiler %cmp_opt main.cj -O2 -L . -labi_demo -o %output
 // RUN-EXEC: %run %run_opt %output %run_args
 
@@ -32,7 +32,7 @@ extend Int64 <: IFirst {
     public func first(): Int64 { helperFirst() }
 }
 
-// SEPARATE-FILE: second/a.cj
+// SEPARATE-FILE: second/b.cj
 package abi_demo
 public interface ISecond { func second(): Int64 }
 extend Int64 <: ISecond {
