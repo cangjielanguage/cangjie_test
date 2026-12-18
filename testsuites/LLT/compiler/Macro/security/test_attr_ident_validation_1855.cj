@@ -9,15 +9,18 @@
 // EXEC: %run %run_opt %output > %n.%realOut 2>&1
 // EXEC: %diff %n.expect.out %n.%realOut
 
-// Round-trip guard for issue 1855 (runtime fix in PR 2221): annotation
+// Round-trip guard for GitCode issue #1944 (internal tracker 1855), paired
+// with cangjie_runtime PR #2221: annotation
 // attribute text travels through flatbuffers without token-kind information
 // and is re-materialized by createAnnotation (parse_node.cj) as IDENTIFIER
-// or, for unsafe payloads, as an escaped STRING_LITERAL. parseDecl goes
+// or, when it re-lexes as exactly one string literal, as a verbatim
+// STRING_LITERAL / SINGLE_QUOTED_STRING_LITERAL, or — only for payloads that
+// no quote form accepts — as an escaped STRING_LITERAL. parseDecl goes
 // through the compiler parser and AST flatbuffer, so parsing a declaration
 // with built-in @Attribute covers the observable render -> re-parse contract:
-// valid identifier attributes stay identifiers, string attributes are emitted
-// as safely escaped string literals, and hostile quotes in a string
-// attribute must not inject a new declaration into the rendered source.
+// valid identifier attributes stay identifiers, string attributes keep their
+// de-quoted value, and hostile quotes in a string attribute must not inject
+// a new declaration into the rendered source.
 
 import std.ast.*
 
@@ -95,6 +98,41 @@ main(): Int64 {
         return 1
     }
     if (checkSingleClass(rendered4, "hostile attribute") != 0) {
+        return 1
+    }
+
+    // Case 5: single-quoted attribute containing a double quote keeps its
+    // value verbatim, so hasAttr still matches the original attribute text
+    // and the rendering re-lexes as one single-quoted literal.
+    let decl5 = parseDecl(cangjieLex("@Attribute['a\"b']\nclass C {}"))
+    let rendered5 = decl5.toTokens().toString()
+    if (!rendered5.contains("@Attribute['a\"b']")) {
+        println("ROUND-TRIP-BROKEN: single-quoted attribute restructured")
+        println(rendered5)
+        return 1
+    }
+    if (!decl5.hasAttr("a\"b")) {
+        println("ROUND-TRIP-BROKEN: single-quoted attribute value changed")
+        println(rendered5)
+        return 1
+    }
+    if (checkSingleClass(rendered5, "single-quoted attribute") != 0) {
+        return 1
+    }
+
+    // Case 6: an attribute mixing an escaped double quote with a raw single
+    // quote is exactly the de-quoted content of one double-quoted literal, so
+    // its value stays verbatim and the rendering re-lexes as one literal
+    // without injecting declarations.
+    let rendered6 = parseDecl(
+        cangjieLex("@Attribute[\"a\\\"'b\"]\nclass C {}")
+    ).toTokens().toString()
+    if (!rendered6.contains("@Attribute[\"a\\\"'b\"]")) {
+        println("ROUND-TRIP-BROKEN: mixed-quote attribute restructured")
+        println(rendered6)
+        return 1
+    }
+    if (checkSingleClass(rendered6, "mixed-quote attribute") != 0) {
         return 1
     }
 
