@@ -22,9 +22,13 @@ extend<T, U> Box<(T) -> U> <: I where U <: J<T> {
     }
 }
 
+func foo(x: Any): Bool {
+    return x is M1
+}
+
 main() {
     let b = Box<(Int64) -> M1>()
     let packed = b.pack(M1())
     println(packed.size)
-    println(packed[0] is M1)
+    println(foo(packed[0]))
 }
