@@ -46,4 +46,18 @@ class Test {
         // standard dotted decimal literal is still accepted
         @Assert(IPAddress.resolve("127.0.0.1").size == 1)
     }
+
+    // Issue #1050: the requested family must also apply to literal addresses.
+    @TestCase
+    func testFamilyFiltersLiterals(): Unit {
+        @Assert(IPAddress.resolve(AddressFamily.INET6, "127.0.0.1").size == 0)
+        @Assert(IPAddress.resolve(AddressFamily.INET, "::1").size == 0)
+        @Assert(IPAddress.resolve(AddressFamily.INET, "127.0.0.1").size == 1)
+        @Assert(IPAddress.resolve(AddressFamily.INET6, "::1").size == 1)
+        @Assert(IPAddress.resolve(AddressFamily.UNSPEC, "127.0.0.1").size == 1)
+        @Assert(IPAddress.resolve(AddressFamily.UNSPEC, "::1").size == 1)
+        // An IPv4-mapped literal is an IPv6 address, not an IPv4 one.
+        @Assert(IPAddress.resolve(AddressFamily.INET6, "::ffff:127.0.0.1").size == 1)
+        @Assert(IPAddress.resolve(AddressFamily.INET, "::ffff:127.0.0.1").size == 0)
+    }
 }
