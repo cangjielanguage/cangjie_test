@@ -4,13 +4,13 @@
 //
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
-// EXEC: %cjc %compile_exe_opt %debugCHIROpt %n.cj %cmp_opt -o %output 2>&1 | compare %f
-// ASSERT: scan error: an exception was thrown while evaluating constant
-// ASSERT: scan-not core dumped
-// ASSERT: scan-not stack trace
+// EXEC: %cjc %compile_exe_opt %debugCHIROpt -O0 %n.cj %cmp_opt -o %output
+// RUN-EXEC: %run %output
+// EXEC: %cjc %compile_exe_opt %debugCHIROpt -O2 %n.cj %cmp_opt -o %output
+// RUN-EXEC: %run %output
 
-// Modulo by zero inside `try` in constant evaluation is still reported (Int64).
+// Modulo by zero inside `try` in constant evaluation is caught (Int64).
 
 const func m(a: Int64, b: Int64): Int64 { try { a % b } catch (e: Exception) { 1 } }
 const X = m(1, 0)
-main() { println(X) }
+main(): Int64 { if (X == 1) { 0 } else { 1 } }

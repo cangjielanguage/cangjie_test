@@ -12,15 +12,8 @@
 // ASSERT: scan-not core dumped
 // ASSERT: scan-not stack trace
 
-const func try_float_rune(value: Float64, seed: Int64): Rune {
-    try {
-        seed + 1
-        return r'\0'
-    } catch (_: Exception) {
-        return r'\u{FFFD}'
-    }
-}
+const func cast_float_rune(value: Float64): Rune { r'\0' }
 
-// Interpreter arithmetic exceptions make constant evaluation fail, as with the existing overflow LLTs.
-const INVALID_RUNE = try_float_rune(55296.0, 1)
+// An invalid scalar without a handler must still fail constant evaluation.
+const INVALID_RUNE = cast_float_rune(55296.0)
 main() { let _ = INVALID_RUNE }
