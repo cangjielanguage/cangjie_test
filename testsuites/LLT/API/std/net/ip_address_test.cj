@@ -184,4 +184,53 @@ class TestIPAddr {
     func case_readBigEndian_02() {
         var e = @AssertThrows[IllegalArgumentException](IPv4Address.readBigEndian([0u8, 0u8, 0u8]))
     }
+
+    // Issue #1050: a zone-id only selects an interface and must not change the address class.
+    @TestCase
+    func case_zoneIdClassPredicates_01(): Unit {
+        let loopback = (IPAddress.parse("::1%1") as IPv6Address).getOrThrow()
+        @Expect(loopback.isLoopback())
+        @Expect(!loopback.isGlobalUnicast())
+        let unspecified = (IPAddress.parse("::%1") as IPv6Address).getOrThrow()
+        @Expect(unspecified.isUnspecified())
+        @Expect(!unspecified.isGlobalUnicast())
+        @Expect(IPv6Address.localhost.isLoopback())
+        @Expect(IPv6Address.unspecified.isUnspecified())
+        @Expect(IPv6Address.localhost.scope(1).isLoopback())
+    }
+
+    // Issue #1657 (SEC-246): the 0.0.0.0/8 "this network" reserved block (RFC 791) is not global unicast.
+    @TestCase
+    func case_ipv4ThisNetworkReserved_01(): Unit {
+        // 0.0.0.0/8 reserved block must not be classified as global unicast.
+        @Expect(!IPv4Address(0, 0, 0, 1).isGlobalUnicast())
+        @Expect(!IPv4Address(0, 0, 0, 255).isGlobalUnicast())
+        @Expect(!IPv4Address(0, 123, 45, 67).isGlobalUnicast())
+        @Expect(!IPv4Address(0, 255, 255, 255).isGlobalUnicast())
+        // 0.0.0.0 is still unspecified and not global unicast (unchanged result).
+        @Expect(IPv4Address.unspecified.isUnspecified())
+        @Expect(!IPv4Address.unspecified.isGlobalUnicast())
+        // The ::1 -> toIPv4() -> 0.0.0.1 SSRF/ACL bypass chain is now blocked at the predicate.
+        let converted = IPv6Address.localhost.toIPv4().getOrThrow()
+        @Expect(converted == IPv4Address(0, 0, 0, 1))
+        @Expect(!converted.isGlobalUnicast())
+        // Control: addresses outside 0.0.0.0/8 keep their previous classification.
+        @Expect(IPv4Address(1, 0, 0, 1).isGlobalUnicast())
+        @Expect(IPv4Address(8, 8, 8, 8).isGlobalUnicast())
+        @Expect(!IPv4Address(10, 0, 0, 1).isGlobalUnicast())
+        @Expect(!IPv4Address(127, 0, 0, 1).isGlobalUnicast())
+        @Expect(!IPv4Address(169, 254, 1, 1).isGlobalUnicast())
+        @Expect(!IPv4Address(192, 168, 1, 2).isGlobalUnicast())
+        @Expect(!IPv4Address(224, 0, 0, 1).isGlobalUnicast())
+        @Expect(!IPv4Address(255, 255, 255, 255).isGlobalUnicast())
+    }
+
+    // Issue #1657: IPv4-mapped addresses keep IPv6-bit classification (unchanged by this fix).
+    @TestCase
+    func case_ipv4MappedUnchanged_01(): Unit {
+        @Expect((IPAddress.parse("::ffff:127.0.0.1") as IPv6Address).getOrThrow().isGlobalUnicast())
+        @Expect((IPAddress.parse("::ffff:10.0.0.1") as IPv6Address).getOrThrow().isGlobalUnicast())
+        @Expect((IPAddress.parse("::ffff:8.8.8.8") as IPv6Address).getOrThrow().isGlobalUnicast())
+        @Expect(!(IPAddress.parse("::ffff:127.0.0.1") as IPv6Address).getOrThrow().isLoopback())
+    }
 }
