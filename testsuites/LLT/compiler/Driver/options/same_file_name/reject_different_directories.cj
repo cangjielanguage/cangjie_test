@@ -6,7 +6,7 @@
 
 // LEVEL: 0
 // ERRCHECK: %compiler %cmp_opt left/a.cj right/a.cj --output-type=dylib -o libdemo.%dylib_suffix
-// ASSERT: scan source files 'left/a.cj' and 'right/a.cj' have the same file name in different directories
+// ASSERT: scan source files 'left/a.cj' and 'right/a.cj' have the same file name in different directories. Rename one of the files.
 
 // SEPARATE-FILE: left/a.cj
 package demo
