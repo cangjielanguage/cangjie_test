@@ -11,7 +11,6 @@
 // loop runs to its bound and prints "not seen".
 // https://gitcode.com/Cangjie/cangjie_compiler/issues/1731
 
-// TIMEOUT: 30
 // EXEC: %compiler %cmp_opt %enableO2 %f -o %output
 // EXEC-PIPE: %run %run_opt %output %run_args 2>&1 | compare %f
 
