@@ -10,7 +10,7 @@
 // EXEC: %compiler %cmp_opt %enableO2 %enableDevirtualization %dumpCHIRDebug -Woff all %n.cj
 // EXEC: %python pick_defination.py default_CHIR/[0-9]*_Devirtualization.chirtxt "Func @_CN7default6<main>Hv" | compare %f
 // RUN-EXEC-PIPE-0: %run main
-// ASSERT: scan Apply(@_CIN7defaultXRNY_4PairIG_G0_E3fooHv$lRNat6StringE
+// ASSERT: regex Apply\([^\n]*->@_CIN7defaultXRNY_4PairIG_G0_E3fooHv\$lRNat6StringE
 // ASSERT: scan Apply(Struct-_CN7default5OtherE->@_CN7defaultXRNY_5OtherE3bazHv
 // ASSERT: scan-not Apply(Struct-_CN7default5OtherE->@_CN7defaultXRNY_5OtherE3fooHv
 // ASSERT: scan-not InvokeStatic(Struct-_CN7default4PairIG_G0_E<Int64,Struct-_CNat6StringE>->@_CN7default1A3fooHv

@@ -9,7 +9,7 @@
 // EXEC: %compiler %cmp_opt %enableDevirtualization %dumpCHIRDebug -Woff all %n.cj
 // EXEC: %python pick_defination.py default_CHIR/[0-9]*_Devirtualization.chirtxt "Func @_CN7default6<main>Hv" | compare %f
 // RUN-EXEC-PIPE-0: %run main
-// ASSERT: scan Apply(@_CIN7defaultXRNat5ArrayIG_E9getMySizeHv$l
+// ASSERT: regex Apply\([^\n]*->@_CIN7defaultXRNat5ArrayIG_E9getMySizeHv\$l
 // ASSERT: scan-not Invoke(Class-_CN7default6mySizeE&->@_CN7default6mySize9getMySizeHv
 
 import std.collection.ArrayList
