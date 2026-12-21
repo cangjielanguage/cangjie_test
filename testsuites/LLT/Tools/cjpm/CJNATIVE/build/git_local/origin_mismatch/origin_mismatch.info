@@ -1,0 +1,13 @@
+// Copyright (c) Huawei Technologies Co., Ltd. 2026. All rights reserved.
+// This source file is part of the Cangjie project, licensed under Apache-2.0
+// with Runtime Library Exception.
+//
+// See https://cangjie-lang.cn/pages/LICENSE for license information.
+
+// LEVEL: 1
+// DEPENDENCE: ../multiple_module_git_01
+// EXEC: cd multiple_module_git_01/pro2 && git init -q && git add . && %git_commit
+// EXEC: cd multiple_module_git_01 && CJPM_CONFIG="$PWD/cache" %cjpm build
+// EXEC: cd multiple_module_git_01/cache/git/pro2/* && touch old-checkout && git remote set-url origin other
+// EXEC: cd multiple_module_git_01 && CJPM_CONFIG="$PWD/cache" %cjpm build
+// EXEC: cd multiple_module_git_01/cache/git/pro2/* && test ! -e old-checkout && test "$(git remote get-url origin)" = pro2
