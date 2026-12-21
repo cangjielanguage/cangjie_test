@@ -12,12 +12,17 @@ class C {
     func foo(this @local!) {}
 }
 
-func bar() {}
+type Num = Int64
+
+func bar(): Int64 { 1 }
 
 main() {
-    let a = bar()@local!
+    let f = bar
+    (bar()@local!).missing()
+    (f()@local!).missing()
+    (Num(1)@local!).missing()
     let b = C()@local!.foo()@local!
 }
 
-// ASSERT: scan-2 "DiagKind": "sema_mode_on_non_constructor_call",
-// ASSERT: scan "Errors": 2,
+// ASSERT: scan-4 "DiagKind": "sema_mode_on_non_constructor_call",
+// ASSERT: scan "Errors": 4,
