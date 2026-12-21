@@ -25,6 +25,10 @@ compiler/FFI/ffi_python
 
 API/std/unittest/progress_tests/progress_detailed_parallel.cj
 
+# CJRSSCE may replace a live struct argument with an invalid copy across basic blocks.
+# https://gitcode.com/Cangjie/llvm-project/issues/343
+compiler/CHIROpt/Devirtualization/static/same_parent_instance_static_ref.cj
+
 # The following cases are for testing the incremental compilation, and they are not expected to pass in the CI environment, so they are temporarily excluded. They will be fixed and re-enabled later.
 compiler/IncrementalCompilation/DeclLevel/CHIROptimization/ConstPropagationAndFuncInline2.cj
 compiler/IncrementalCompilation/DeclLevel/CHIROptimization/End2End/InterfaceDefault/inter_1.cj

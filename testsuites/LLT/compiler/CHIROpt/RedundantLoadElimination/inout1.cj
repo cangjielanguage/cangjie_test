@@ -9,12 +9,12 @@
 // EXEC: %compiler %cmp_opt %enableO2 %dumpCHIRDebug -Woff all %n.cj -L . -l foo
 // EXEC: %python pick_defination.py default_CHIR/[0-9]*_RedundantLoadElimination.chirtxt "Func @_CN7default6<main>Hv" | compare %f
 // RUN-EXEC-PIPE-0: %pwd_to_ld_path %run main
-// ASSERT: regex-begin %(?P<v>\d+): Int32 = Load\(%\d+\) // loc: "inout1.cj"-24-13
-// ASSERT: regex-after NumericCast\(%(?P=v)\) // loc: "inout1.cj"-25
-// ASSERT: regex-after NumericCast\(%(?P=v)\) // loc: "inout1.cj"-26
+// ASSERT: regex-begin = Load\(%\d+\) // loc: "inout1.cj"-24-13
+// ASSERT: regex-after = Load\(%\d+\) // loc: "inout1.cj"-25-13
+// ASSERT: regex-after = Load\(%\d+\) // loc: "inout1.cj"-26-13
 // ASSERT: regex = Load\(%\d+\) // loc: "inout1.cj"-28-13
-// ASSERT: regex-not = Load\(%\d+\) // loc: "inout1.cj"-25
-// ASSERT: regex-not = Load\(%\d+\) // loc: "inout1.cj"-26
+// The C function can retain the escaped pointer. Later calls may mutate a,
+// so subsequent reads must not reuse earlier loads without an alias proof.
 
 foreign func PlusOne(ptr: CPointer<Int32>): Unit
 

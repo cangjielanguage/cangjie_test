@@ -5,16 +5,17 @@
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
 // LEVEL: 0
-// Positive: after instantiating Holder<S>::run, CastToConcrete(&S -> I&) becomes
-// Load + Box (two exprs). Old code only moved Box, leaving Load after the terminator.
+// Generic mut receiver calls explicitly write back to the original field on
+// both exits. Specialization may then box the receiver without losing storage.
 // DEPENDENCE: ../pick_defination.py
 // EXEC: %compiler %cmp_opt %enableDevirtualization %dumpCHIRDebug -Woff all %n.cj
-// EXEC: %python pick_defination.py default_CHIR/[0-9]*_Devirtualization.chirtxt "Func @_CIN7default6HolderIG_E3runHv\$RN7default1SE" | compare %f
+// EXEC: %python pick_defination.py default_CHIR/[0-9]*_Devirtualization.chirtxt "Func @_CN7default6HolderIG_E3runHv" | compare %f
 // RUN-EXEC-PIPE-0: %run main
 // ASSERT: scan GetElementRef(
-// ASSERT: scan Load(
-// ASSERT: scan Box(
-// ASSERT: scan-not Invoke(Generic-
+// ASSERT: scan TryInvoke(Generic-
+// ASSERT: scan StoreElementRef(
+// ASSERT: scan RaiseException(
+// ASSERT: scan-not Box(
 
 interface I {
     mut func bump(): Int64
