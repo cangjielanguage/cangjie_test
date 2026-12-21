@@ -4,5 +4,6 @@
 //
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
+// Non-const global variables are not generated as bindings.
 /** X25: doxygen block before non-const string var, payload /* opener */
 char *X25DoxyStr = "*/ x25_value_payload /*";

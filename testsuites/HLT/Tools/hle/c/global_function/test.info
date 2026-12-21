@@ -13,7 +13,7 @@
 // ASSERT: scan foreign func legacy_func(): Int32
 // ASSERT: scan foreign func cfoo1(a: CPointer<Int32>): Unit
 // ASSERT: scan foreign func cfoo2(a: VArray<Int32, $3>): Unit
-// ASSERT: scan foreign func main_(argc: Int32, argv: CPointer<CString>): Int32
+// ASSERT: scan foreign func `main`(argc: Int32, argv: VArray<CString, $0>): Int32
 // ASSERT: scan public type callback = CFunc<(arg1: Int32) -> Unit>
 // ASSERT: scan foreign func set_callback(cb: callback): Unit
 // ASSERT: scan foreign func add2(a: Int32, b: Int32, func_: CFunc<(arg1: Int32, arg2: Int32) -> Int32>): Int32

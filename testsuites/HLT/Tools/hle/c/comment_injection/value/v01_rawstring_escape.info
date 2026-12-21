@@ -8,5 +8,6 @@
 // DEPENDENCE: v01_rawstring_escape.h
 // EXEC: %hle_c --module-name="my_module" -i v01_rawstring_escape.h -o . --clang-args=""
 // EXEC-PIPE: %cat v01_rawstring_escape.cj | compare %f
-// ASSERT: scan /* char * V1EvilStr = "*\/ INJECTED_VALUE_CODE /\*" */
-// ASSERT: scan-not "*/ INJECTED_VALUE_CODE
+// ASSERT: scan package my_module
+// ASSERT: scan-not V1EvilStr
+// ASSERT: scan-not INJECTED_VALUE_CODE

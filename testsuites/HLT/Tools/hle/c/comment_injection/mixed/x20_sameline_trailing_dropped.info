@@ -8,5 +8,6 @@
 // DEPENDENCE: x20_sameline_trailing_dropped.h
 // EXEC: %hle_c --module-name="my_module" -i x20_sameline_trailing_dropped.h -o . --clang-args=""
 // EXEC-PIPE: %cat x20_sameline_trailing_dropped.cj | compare %f
-// ASSERT: scan /* int x20_var = 20 */
-// ASSERT: scan-not X20: same line trailing normal comment
+// ASSERT: scan package my_module
+// ASSERT: scan-not x20_var
+// ASSERT: scan-not X20:

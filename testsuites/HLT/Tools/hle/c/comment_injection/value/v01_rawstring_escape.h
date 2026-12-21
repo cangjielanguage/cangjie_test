@@ -4,5 +4,6 @@
 //
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
-// V1: non-const global string pointer, raw token path, payload */ and /*
+// Non-const global variables are not generated as bindings.
+// V1: non-const global string pointer with payload */ and /*
 char *V1EvilStr = "*/ INJECTED_VALUE_CODE /*";

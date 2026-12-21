@@ -4,5 +4,6 @@
 //
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
+// Non-const global variables are not generated as bindings.
 // V12: array with initializer list
 int V12Array[3] = {1, 2, 3};

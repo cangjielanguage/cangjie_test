@@ -8,8 +8,10 @@
 // DEPENDENCE: a.h
 // EXEC: %hle_c --module-name="my_module" -i a.h -o . --clang-args=""
 // EXEC-PIPE: %cat a.cj | compare %f
-// ASSERT: scan public struct X 
-// ASSERT: scan this._cjbind_opaque_blob = unsafe { zeroValue<UInt64>() }
+// ASSERT: scan public struct X {
+// ASSERT: scan var _storage: UInt64 = unsafe { zeroValue<UInt64>() }
+// ASSERT: scan public mut prop a: Int32
+// ASSERT: scan public mut prop ptr: CPointer<Unit>
 // ASSERT: scan public init(length: Int32, cproto: Int32)
 // ASSERT: scan public init(name: CString, base: Int32)
 // ASSERT: scan public init(tab: CPointer<JSCFunctionListEntry>, len: Int32)

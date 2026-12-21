@@ -4,5 +4,5 @@
 //
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
-// V15: const char array, expected to be dropped
-const char V15ConstCharArray[] = "arr */ x";
+// V10: string macro with payload */ and /*
+#define V10EvilMacro "*/macro_payload/*"

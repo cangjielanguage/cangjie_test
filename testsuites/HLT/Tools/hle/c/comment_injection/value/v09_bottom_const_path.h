@@ -4,5 +4,6 @@
 //
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
-// V9: bottom-const top-non-const string, raw token path boundary
+// Non-const global variables are not generated as bindings.
+// V9: bottom-const top-non-const string with payload */ and /*
 const char *V9BottomConstStr = "*/ bottom_const_payload /*";

@@ -8,5 +8,6 @@
 // DEPENDENCE: x19_doxygen_after_normal_binds.h
 // EXEC: %hle_c --module-name="my_module" -i x19_doxygen_after_normal_binds.h -o . --clang-args=""
 // EXEC-PIPE: %cat x19_doxygen_after_normal_binds.cj | compare %f
-// ASSERT: scan // X19: doxygen block after normal comment, payload /* opener
+// ASSERT: scan // X19: normal block comment immediately before doxygen, payload /* */
+// ASSERT: scan // /** X19: doxygen block after normal comment, payload /* opener
 // ASSERT: scan foreign func x19_func(a: Int32): Int32

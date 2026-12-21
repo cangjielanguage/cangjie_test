@@ -8,6 +8,6 @@
 // DEPENDENCE: x21_enum_mis_attach.h
 // EXEC: %hle_c --module-name="my_module" -i x21_enum_mis_attach.h -o . --clang-args=""
 // EXEC-PIPE: %cat x21_enum_mis_attach.cj | compare %f
-// ASSERT: scan-2 // X21: member A doxygen line comment, payload */
+// ASSERT: scan-1 // X21: member A doxygen line comment, payload */
 // ASSERT: scan public const XMisEnum_X21_A: XMisEnum = 0
 // ASSERT: scan public const XMisEnum_X21_B: XMisEnum = 1

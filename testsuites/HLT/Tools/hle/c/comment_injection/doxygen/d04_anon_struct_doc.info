@@ -10,5 +10,5 @@
 // EXEC-PIPE: %cat d04_anon_struct_doc.cj | compare %f
 // ASSERT: scan // D4: anonymous struct preceding doxygen block, payload /*
 // ASSERT: scan // D4: anon struct member preceding doxygen block, payload /*
-// ASSERT: scan public struct _cjbind_ty_1 {
+// ASSERT: scan public struct D4Outer__cjbind_ty_1 {
 // ASSERT: scan public struct D4Outer {

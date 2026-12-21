@@ -8,5 +8,8 @@
 // DEPENDENCE: a.h
 // EXEC: %hle_c --module-name="my_module" -i a.h -o . --clang-args=""
 // EXEC-PIPE: %cat a.cj | compare %f
-// ASSERT: scan public let data: CPointer<UInt8>
-// ASSERT: scan public init(length: Int32, data: CPointer<UInt8>)
+// ASSERT: scan public struct FlexibleString {
+// ASSERT: scan public let data: VArray<UInt8, $0>
+// ASSERT: scan public init(length: Int32)
+// ASSERT: scan FlexibleString_data_ptr(value: CPointer<FlexibleString>): CPointer<UInt8>
+// ASSERT: scan FlexibleString_data_view(value: CPointer<FlexibleString>, count!: Int64): __CjbindArrayView<UInt8>

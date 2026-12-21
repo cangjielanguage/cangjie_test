@@ -8,5 +8,6 @@
 // DEPENDENCE: x18_include_comments_dropped.h dep.h
 // EXEC: %hle_c --module-name="my_module" -i x18_include_comments_dropped.h -o . --clang-args=""
 // EXEC-PIPE: %cat x18_include_comments_dropped.cj | compare %f
-// ASSERT: scan /* int dep_value = 99 */
+// ASSERT: scan package my_module
+// ASSERT: scan-not dep_value
 // ASSERT: scan-not X18: normal line comment before include

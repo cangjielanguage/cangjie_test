@@ -9,4 +9,4 @@
 // EXEC: %hle_c --module-name="my_module" -i d02_field_line_doc.h -o . --clang-args=""
 // EXEC-PIPE: %cat d02_field_line_doc.cj | compare %f
 // ASSERT: scan // D2: field preceding doxygen line comment, payload */ closer
-// ASSERT: scan public let d2: Int32
+// ASSERT: scan public var d2: Int32

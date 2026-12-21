@@ -8,4 +8,6 @@
 // DEPENDENCE: a.h
 // EXEC: %hle_c --module-name="my_module" -i a.h -o . --clang-args=""
 // EXEC-PIPE: %cat a.cj | compare %f
-// ASSERT: scan /*FIXME: Non-constant global variable details need to be verified and rewritten by user.*/
+// ASSERT: scan package my_module
+// ASSERT: scan-not FIXME
+// ASSERT: scan-not c_float

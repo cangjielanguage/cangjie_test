@@ -9,4 +9,5 @@
 // EXEC: %hle_c --module-name="my_module" -i x14_typedef_doxygen_binds.h -o . --clang-args=""
 // EXEC-PIPE: %cat x14_typedef_doxygen_binds.cj | compare %f
 // ASSERT: scan // X14: doxygen block before typedef, payload /* opener
-// ASSERT: scan public type X14DoxygenTypedef = Int64
+// (Windows) ASSERT: scan public type X14DoxygenTypedef = Int32
+// (not Windows) ASSERT: scan public type X14DoxygenTypedef = Int64

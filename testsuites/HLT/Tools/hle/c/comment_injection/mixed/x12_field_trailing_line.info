@@ -8,5 +8,5 @@
 // DEPENDENCE: x12_field_trailing_line.h
 // EXEC: %hle_c --module-name="my_module" -i x12_field_trailing_line.h -o . --clang-args=""
 // EXEC-PIPE: %cat x12_field_trailing_line.cj | compare %f
-// ASSERT: scan //!< X12: trailing doxygen line after field, payload */
-// ASSERT: scan public let x11b: Int32
+// ASSERT: scan // X12: trailing doxygen line after field, payload */
+// ASSERT: scan public var x11b: Int32
