@@ -4,7 +4,7 @@
 //
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
-// EXEC:%frontendCompiler %typecheck %cmp_opt %f 2>&1 | compare %f
+// EXEC:%frontendCompiler %typecheck %cmp_opt %f 2>&1 | sed "s/ *$//" | compare %f
 
 interface I1 {
     mut static prop a: Int64 {
@@ -26,17 +26,33 @@ main() {}
 /* SCAN
 error: cannot override implemented interface property 'a' with abstract property
   ==> interface_conflict_inheritance_05.cj:20:5:
-   | 
+   |
 20 |     mut static prop a: Int64
-   |     ^ 
-   | 
+   |     ^
+   |
+note: cannot override non-abstract member in interface 'I1'
+  ==> interface_conflict_inheritance_05.cj:10:5:
+   |
+10 |       mut static prop a: Int64 {
+   |  _____^
+11 | |         get() {
+   | | ...
+15 | |     }
+   | |_____^
+   |
 
 error: cannot override implemented interface function 'f' with abstract function
   ==> interface_conflict_inheritance_05.cj:21:5:
-   | 
+   |
 21 |     static func f(): Unit
-   |     ^ 
-   | 
+   |     ^
+   |
+note: cannot override non-abstract member in interface 'I1'
+  ==> interface_conflict_inheritance_05.cj:16:5:
+   |
+16 |     static func f(): Unit {}
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^
+   |
 
 2 errors generated, 2 errors printed.
 */
