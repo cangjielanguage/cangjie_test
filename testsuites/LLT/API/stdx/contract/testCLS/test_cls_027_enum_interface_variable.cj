@@ -5,14 +5,9 @@
  *
  * See https://cangjie-lang.cn/pages/LICENSE for license information.
  */
-// CT-CLS-027 (negative, EXEC-PIPE-1): an enum cannot implement an interface
-// that declares a class-level auxiliary variable — the expansion generates an
-// abstract storage property the enum cannot implement
-// (`implementation of function or property is needed in 'ClsColor'`).
-// Known limitation, audit 16.7; pinned here per EXEC-PIPE-1.
-// EXEC-PIPE-1: %compiler %import-cangjie-stdx %cmp_opt %f -o %output 2>&1 | compare %f
-// ASSERT: scan implementation of function or property is needed in 'ClsColor'
-// ASSERT: scan-not core dumped
+// CT-CLS-027: the auxiliary variable expands to a mutable property, which an enum cannot inherit.
+// EXEC-PIPE-1: %compiler %import-cangjie-stdx %cmp_opt %diag_json %f -o %output 2>&1 | compare %f
+
 import stdx.contract.macros.*
 
 @Contract[
@@ -34,3 +29,6 @@ enum ClsColor <: ClsVarI {
 main() {
     println("unreachable")
 }
+
+// ASSERT: scan-1 sema_interface_is_not_extendable
+// ASSERT: scan "Errors": 1

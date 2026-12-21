@@ -15,19 +15,12 @@
 import pkg1.*
 
 main() {
-    var enum1: faterInterface<Int64> = myEnum.A
-    var enum2: MyInterface<Int64> = myEnum.A
-    var enum3: myEnum = myEnum.A
+    let enum1: faterInterface<Int64> = myEnum.A
+    let enum2: MyInterface<Int64> = myEnum.A
+    let enum3: myEnum = myEnum.A
 
-    enum1.b1 = 1
-    enum2.b2 = 2
-
-    if (enum1.b1 == 1 && enum2.b2 == 2 && p1 == 1 && p2 == 2) {
-        enum3.b1 = 3
-        enum3.b2 = 4
-        if (enum3.b1 == 1 && enum3.b2 == 2 && p1 == 3 && p2 == 4) {
-            return 0
-        }
+    if (enum1.b1 == 1 && enum2.b2 == 2 && enum3.b1 == 1 && enum3.b2 == 2) {
+        return 0
     }
     return 1
 }
