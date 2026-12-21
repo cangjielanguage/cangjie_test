@@ -4,47 +4,21 @@
 //
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
-// A discarded atomic load must keep its ordering role. The writer publishes
-// `data` and then stores to the atomic; the reader discards the atomic load and
-// then reads `data` in a bounded loop. Without the atomic load the plain read
-// is hoisted out of the loop and the published value is never observed, so the
-// loop runs to its bound and prints "not seen".
+// An unused atomic load must not be erased by EraseUselessLoad.
 // https://gitcode.com/Cangjie/cangjie_compiler/issues/1731
 
+// EXEC-PIPE: %compiler %cmp_opt %enableO2 --dump-ir --dump-to-screen %f 2>&1 | compare %f
+// EXEC-PIPE: %compiler %cmp_opt -Os --dump-ir --dump-to-screen %f 2>&1 | compare %f
+// EXEC-PIPE: %compiler %cmp_opt -Oz --dump-ir --dump-to-screen %f 2>&1 | compare %f
 // EXEC: %compiler %cmp_opt %enableO2 %f -o %output
-// EXEC-PIPE: %run %run_opt %output %run_args 2>&1 | compare %f
+// EXEC: %run %run_opt %output %run_args
 
-// ASSERT: scan saw 42
+// ASSERT: regex %\d+ = load atomic i64, i64 addrspace\(1\)\* %\d+ seq_cst
 
 import std.sync.*
 
-class Box {
-    var data: Int64 = 0
-    let a: AtomicInt64 = AtomicInt64(0)
-    let started: AtomicInt64 = AtomicInt64(0)
-}
-
-let box = Box()
-
 main() {
-    let writer = spawn {
-        while (box.started.load() == 0) {}
-        box.data = 42
-        box.a.store(1)
-    }
-    box.started.store(1)
-    var v: Int64 = 0
-    for (_ in 0..50_000_000) {
-        box.a.load()
-        v = box.data
-        if (v != 0) {
-            break
-        }
-    }
-    writer.get()
-    println(if (v != 0) {
-        "saw ${v}"
-    } else {
-        "not seen"
-    })
+    let a = AtomicInt64(1)
+    a.load()
+    println("done")
 }
