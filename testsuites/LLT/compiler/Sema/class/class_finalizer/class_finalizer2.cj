@@ -42,5 +42,26 @@ error: 'this' cannot be used as an expression in the finalizer
    |         ^ 
    | 
 
-2 errors generated, 2 errors printed.
+error: 'x' cannot be captured in the finalizer
+  ==> class_finalizer2.cj:13:21:
+   | 
+13 |         let a = {=> this.x}
+   |                     ^ 
+   | 
+
+error: 'x' cannot be captured in the finalizer
+  ==> class_finalizer2.cj:14:13:
+   | 
+14 |         {=> x}
+   |             ^ 
+   | 
+
+error: 'x' cannot be captured in the finalizer
+  ==> class_finalizer2.cj:17:13:
+   | 
+17 |             x
+   |             ^ 
+   | 
+
+5 errors generated, 5 errors printed.
 */
