@@ -1,0 +1,14 @@
+// Copyright (c) Huawei Technologies Co., Ltd. 2026. All rights reserved.
+// This source file is part of the Cangjie project, licensed under Apache-2.0
+// with Runtime Library Exception.
+//
+// See https://cangjie-lang.cn/pages/LICENSE for license information.
+
+// LEVEL: 0
+// Regression test for issue #1016: characters in a .d.ts file name must not
+// break out of AutoGenType*In<fileName> and inject top-level declarations,
+// even when --module-name is set to a safe package name.
+// DEPENDENCE: check_filename_injection.py
+// EXEC-PIPE: %python check_filename_injection.py | compare %f
+// ASSERT: scan sanitized enum name: AutoGenType0Ina_____public_let_audit_marker___1__enum_B
+// ASSERT: scan injected declaration detected: no

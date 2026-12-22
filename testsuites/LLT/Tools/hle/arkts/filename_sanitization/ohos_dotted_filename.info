@@ -1,0 +1,12 @@
+// Copyright (c) Huawei Technologies Co., Ltd. 2026. All rights reserved.
+// This source file is part of the Cangjie project, licensed under Apache-2.0
+// with Runtime Library Exception.
+//
+// See https://cangjie-lang.cn/pages/LICENSE for license information.
+
+// LEVEL: 0
+// DEPENDENCE: @ohos.net.http.d.ts
+// EXEC: %hle_arkts -i @ohos.net.http.d.ts -o . --module-name="my_module"
+// EXEC-PIPE: %cat cj/net.http/src/net.http.cj | compare %f
+// ASSERT: scan public enum AutoGenType0In_ohos_net_http {
+// ASSERT: scan-not AutoGenType0In@ohos.net.http
