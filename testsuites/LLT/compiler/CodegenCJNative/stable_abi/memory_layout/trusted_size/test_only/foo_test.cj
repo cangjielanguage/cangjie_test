@@ -5,12 +5,14 @@
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
 // DEPENDENCE: lib
+// The test-only compilation imports C from the separately compiled package foo.
 // (CJNATIVE) EXEC: %compiler %cmp_opt --output-type=staticlib lib/foo.cj -o foo.%middle
 // (CJNATIVE) EXEC: %compiler %cmp_opt --test-only --import-path . foo.%middle --save-temps . -j1 --apc=1 %f -o %output
 // (Windows and CJNATIVE) EXEC: %llvmDissembler foo$test.bc -o test.ll
 // (not Windows and CJNATIVE) EXEC: %llvmDissembler 'foo$test.bc' -o test.ll
 // (CJNATIVE) EXEC: %cat test.ll | compare %f
-// (CJNATIVE) ASSERT: regex call .*@llvm\.cj\.malloc\.object\(.*@"foo:C\.ti".*!TrustedSize
+// (CJNATIVE) ASSERT: regex call .*@llvm\.cj\.malloc\.object\(.*@"foo:C\.ti"
+// (CJNATIVE) ASSERT: regex-not call .*@llvm\.cj\.malloc\.object\(.*@"foo:C\.ti".*!TrustedSize
 
 package foo
 import std.unittest.*
