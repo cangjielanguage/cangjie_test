@@ -1,0 +1,23 @@
+// Copyright (c) Huawei Technologies Co., Ltd. 2026. All rights reserved.
+// This source file is part of the Cangjie project, licensed under Apache-2.0
+// with Runtime Library Exception.
+//
+// See https://cangjie-lang.cn/pages/LICENSE for license information.
+
+// LEVEL: 0
+// DEPENDENCE: generated_text_injection.d.ts
+// EXEC: %hle_arkts -i generated_text_injection.d.ts -o . --module-name="my_module"
+// EXEC-PIPE: %cat cj/generated_text_injection/src/generated_text_injection.cj | compare %f
+// ASSERT: scan public open class Injection_Interface
+// ASSERT: scan public mut prop a___import_std_process______: String
+// ASSERT: scan arkts_object["a); import std.process.*; //"]
+// ASSERT: scan public func b__importstd_process_____
+// ASSERT: scan "b);importstd.process.*;//"
+// ASSERT: scan public enum InjectionEnum <: ToString & Equatable < InjectionEnum >
+// ASSERT: scan case Injection => "1); import std.process.*; //"
+// ASSERT: scan public enum InjectionUnion
+// ASSERT: scan case A__IMPORTSTD_PROCESS_____ => context.string("a); import std.process.*; //").toJSValue()
+// ASSERT: regex public const INJECTION_CONST = "a\\"b\\\$c"
+// ASSERT: scan public const INJECTION_EXPR = 0/* FIXME: Initialization is required */
+// ASSERT: scan public var evilDefault: Option<String> = None
+// ASSERT: regex public var safeDefault: String = "a\\"b\\\$c"

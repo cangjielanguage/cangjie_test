@@ -1,0 +1,11 @@
+// Copyright (c) Huawei Technologies Co., Ltd. 2026. All rights reserved.
+// This source file is part of the Cangjie project, licensed under Apache-2.0
+// with Runtime Library Exception.
+//
+// See https://cangjie-lang.cn/pages/LICENSE for license information.
+
+// LEVEL: 0
+// DEPENDENCE: valid_input.d.ts
+// EXEC: %hle_arkts -i valid_input.d.ts -o . --module-name="public"
+// EXEC-PIPE: %cat cj/valid_input/src/valid_input.cj | compare %f
+// ASSERT: scan package public
