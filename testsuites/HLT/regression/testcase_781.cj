@@ -6,7 +6,7 @@
  * See https://cangjie-lang.cn/pages/LICENSE for license information.
  */
 
-// LEVEL: 0
+// LEVEL: 1
 // Regression for https://gitcode.com/Cangjie/cangjie_compiler/issues/1496
 // VArray<CFunc<...>, N>(repeat: foreign func) used to trigger ICE 13.
 // EXEC: %compiler %cmp_opt %f -o %output
