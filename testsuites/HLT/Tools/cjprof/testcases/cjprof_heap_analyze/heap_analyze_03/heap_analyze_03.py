@@ -14,12 +14,11 @@ class heap_Analyze_03(heapAnalyzeTest):
         super().heap_running()
 
     def compare_heap_data(self, p_heap_stdouts):
-        p_heap_stdout_15 = p_heap_stdouts[0].decode('utf-8').strip()
+        for line in p_heap_stdouts:
 
-        if "notexist" not in p_heap_stdout_15:
-            sys.exit(2)
-        else:
-            sys.exit(1)
+            if "notexist" in line.decode('utf-8').strip():
+                sys.exit(1)
+        sys.exit(2)
 
 if __name__ == "__main__":
     heap_analyze_03 = heap_Analyze_03()
