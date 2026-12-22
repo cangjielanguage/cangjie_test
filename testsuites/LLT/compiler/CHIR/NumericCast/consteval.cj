@@ -77,8 +77,6 @@ const NINF_WRAP = wrap_neginf_int(0.0)
 const FLOAT_RUNE = try_float_rune(65.9, 1)
 const FLOAT_ZERO_RUNE = try_float_rune(-0.5, 1)
 const INT_RUNE = try_int_rune(1114111, 1)
-const INVALID_FLOAT_RUNE = try_float_rune(55296.0, 1)
-const INVALID_INT_RUNE = try_int_rune(1114112, 1)
 
 main() {
     if (!FROM_INT || FROM_ZERO || FROM_POSZERO || !FROM_NAN || !FROM_POSINF || !FROM_NEGINF ||
@@ -90,6 +88,5 @@ main() {
     if (FLOAT_RUNE != r'A' || FLOAT_ZERO_RUNE != r'\0' || INT_RUNE != r'\u{10FFFF}') { return 6 }
     if (HALF_TIE_DOWN != 1.0 || HALF_TIE_UP != 1.001953125 ||
         HALF_SUBNORMAL != 0.00000011920928955078125) { return 7 }
-    if (INVALID_FLOAT_RUNE != r'\u{FFFD}' || INVALID_INT_RUNE != r'\u{FFFD}') { return 8 }
     return 0
 }

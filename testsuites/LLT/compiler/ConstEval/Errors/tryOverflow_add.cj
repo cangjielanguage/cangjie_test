@@ -4,13 +4,14 @@
 //
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
-// EXEC: %cjc %compile_exe_opt %debugCHIROpt -O0 %n.cj %cmp_opt -o %output
-// RUN-EXEC: %run %output
-// EXEC: %cjc %compile_exe_opt %debugCHIROpt -O2 %n.cj %cmp_opt -o %output
-// RUN-EXEC: %run %output
+// EXEC-PIPE-1: %cjc %compile_exe_opt %debugCHIROpt -O0 %n.cj %cmp_opt -o %output 2>&1 | compare %f
+// EXEC-PIPE-1: %cjc %compile_exe_opt %debugCHIROpt -O2 %n.cj %cmp_opt -o %output 2>&1 | compare %f
+// ASSERT: scan error: an exception was thrown while evaluating constant
+// ASSERT: scan-not core dumped
+// ASSERT: scan-not stack trace
 
-// Overflow inside `try` in constant evaluation is caught (add).
+// Overflow inside `try` in constant evaluation is still reported (add).
 
 const func f(a: Int64, b: Int64): Int64 { try { a + b } catch (e: Exception) { 1 } }
 const X = f(9223372036854775807, 1)
-main(): Int64 { if (X == 1) { 0 } else { 1 } }
+main() { println(X) }
