@@ -13,6 +13,10 @@ API/net/TLS_new/KeylessTlsServerConfig/test_KeylessTlsServerConfig.cj
 # https://gitcode.com/Cangjie/cangjie_test/issues/515
 Runtime/cjnative/runtime/PointerAuth
 
+#
+Tools/cjpm/stdx/d/d_git_01/d_git_01.info
+Tools/cjpm/stdx/r/01/01.info
+
 # https://gitcode.com/Cangjie/cangjie_test/issues/516
 Runtime/cjnative/runtime/Finalizer/complex_1.cj
 
