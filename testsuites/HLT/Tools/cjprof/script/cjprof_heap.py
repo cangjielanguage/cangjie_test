@@ -117,6 +117,8 @@ class heapTest():
         return p_heap, compare_res
 
     def clean_subprocess(self, p):
+        if p is None:
+            return
         if platform.system() == 'Windows':
             try:
                 p.kill()
@@ -169,10 +171,7 @@ class heapAnalyzeTest(heapTest):
         run_CJ_case: no need on heapAnalyzeTest
         """
         print("-------- No need to run CJ case  -------- ")
-        session_func = create_new_session()
-        p = subprocess.Popen("", executable=None, preexec_fn=session_func
-                             )
-        return p
+        return None
 
     def find_CJ_pid(self, inputfile, run_env):
         """

@@ -13,10 +13,44 @@ from subprocess import check_output
 from optparse import OptionParser
 import shlex
 
+RECORD_TIMEOUT = 180
+RUN_BUDGET = 540
+KILL_GRACE = 10
+
 def sampling_exit(samplingfreq, subprocess):
     # Execute error-cases: with samplingfreq
     if int(samplingfreq) <= 0:
         sys.exit(1)
+
+def stop_process_group(p, sig):
+    try:
+        os.killpg(p.pid, sig)
+    except (ProcessLookupError, PermissionError):
+        pass
+
+def clean_subprocess(p):
+    """
+    clean_subprocess: SIGTERM the whole process group, then SIGKILL survivors
+    """
+    stop_process_group(p, signal.SIGTERM)
+    try:
+        p.wait(timeout=KILL_GRACE)
+        return
+    except subprocess.TimeoutExpired:
+        pass
+    stop_process_group(p, signal.SIGKILL)
+    p.kill()
+    try:
+        p.wait(timeout=KILL_GRACE)
+    except subprocess.TimeoutExpired:
+        print("ERROR: process {0} still alive after SIGKILL".format(p.pid))
+
+def check_record_data(outputfile):
+    if os.path.isfile(outputfile) and os.path.getsize(outputfile) > 0:
+        print("\n -------- record-data {0} generated, size {1} -------- \n".format(
+            outputfile, os.path.getsize(outputfile)))
+    else:
+        print("\n -------- WARNING: record-data {0} is missing or empty -------- \n".format(outputfile))
 
 def recording_launch(samplingfreq, inputfile, outputfile, run_env):
     """
@@ -29,29 +63,33 @@ def recording_launch(samplingfreq, inputfile, outputfile, run_env):
     cmd = "cjprof record {0} {1} {2}".format(inputfile, '-f ' + str(samplingfreq), '-o ' + outputfile)
     cmd = f'echo {pwd} | sudo -S bash -c "source {cangjie_home}/envsetup.sh ; {cmd}"'
     print(f'cmd = {cmd}')
-    if "cjnative" in run_env:
-        p = subprocess.Popen(
-            cmd,
-            shell=True,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.STDOUT,
-            preexec_fn=os.setsid)
+    if "cjnative" not in run_env:
+        print("ERROR: run_env '{0}' does not support cjnative".format(run_env))
+        sys.exit(1)
+    p = subprocess.Popen(
+        cmd,
+        shell=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        start_new_session=True)
 
-    # Execute error-cases: with samplingfreq
-    if samplingfreq != "max": sampling_exit(samplingfreq, p)
-    # clean subprocess
-    p.communicate()
-    p.kill()
-    clean_subprocess(p)
-
-def clean_subprocess(p):
-    """
-    clean_subprocess: kill subprocess
-    """
+    forced_stop = False
     try:
-        os.killpg(p.pid, signal.SIGTERM)
-    except ProcessLookupError:
-        pass
+        # Execute error-cases: with samplingfreq
+        if samplingfreq != "max": sampling_exit(samplingfreq, p)
+        p.communicate(timeout=RUN_BUDGET)
+    except subprocess.TimeoutExpired:
+        forced_stop = True
+        print("\n -------- WARNING: cjprof record did not finish in {0}s, stop it -------- \n".format(
+            RUN_BUDGET))
+    finally:
+        # clean subprocess
+        p.kill()
+        clean_subprocess(p)
+    if forced_stop:
+        print("\n -------- ERROR: cjprof record did not exit on time, record-data may be incomplete -------- \n")
+        sys.exit(1)
+    check_record_data(outputfile)
 
 if __name__ == "__main__":
     parser = OptionParser()

@@ -14,12 +14,11 @@ class heap_Analyze_01(heapAnalyzeTest):
         super().heap_running()
 
     def compare_heap_data(self, p_heap_stdouts):
-        p_heap_stdout_0 = p_heap_stdouts[0].decode('utf-8').strip()
+        for line in p_heap_stdouts:
         
-        if "error: Open file 'notexist.data' failed" in p_heap_stdout_0:
-            sys.exit(2)
-        else:
-            sys.exit(1)
+            if "error: Open file 'notexist.data' failed" in line.decode('utf-8').strip():
+                sys.exit(2)
+        sys.exit(1)
             
 if __name__ == "__main__":
     heap_analyze_01 = heap_Analyze_01()
