@@ -1,0 +1,12 @@
+# Copyright (c) Huawei Technologies Co., Ltd. 2026. All rights reserved.
+# This source file is part of the Cangjie project, licensed under Apache-2.0
+# with Runtime Library Exception.
+#
+# See https://cangjie-lang.cn/pages/LICENSE for license information.
+
+// DEPENDENCE: ./src
+// EXEC-PIPE-0: %lint -f ./src -e "ab/" -c %lintConfigDir -m %lintModuleDir 2>&1 | compare %f
+// ASSERT: regex-1 .*a\.cj:7:1:.*G\.NAM\.03:
+// ASSERT: regex-1 .*t\.cj:7:1:.*G\.NAM\.03:
+// ASSERT: regex-not .*b\.cj:7:1:.*G\.NAM\.03:
+// ASSERT: regex-not .*c\.cj:7:1:.*G\.NAM\.03:
