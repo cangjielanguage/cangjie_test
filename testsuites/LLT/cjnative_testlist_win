@@ -6,6 +6,7 @@
 
 [ALL-TEST-CASE]
 LLVM/FFI/cffi
+API/std/env/common/test_env_variable_regress.cj
 API/std/env/windows
 API/std/fs
 API/std/net
