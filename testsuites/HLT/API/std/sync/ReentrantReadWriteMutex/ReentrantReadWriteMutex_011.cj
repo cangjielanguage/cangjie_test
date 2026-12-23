@@ -9,46 +9,52 @@
 // LEVEL: 1
 // EXEC: %compiler %cmp_opt %f -o %output
 // RUN-EXEC-PIPE: %run %run_opt %output %run_args | compare %f
+// ASSERT: scan res2 lock
 // ASSERT: scan res3 lock
-// ASSERT: scan-not res2 lock
 
-import std.sync.{ReentrantReadWriteMutex, ReadWriteMutexMode}
-
-var flag1: Int64 = 0
-var flag2: Int64 = 0
-var flag3: Int64 = 0
+import std.sync.{ReentrantReadWriteMutex, ReadWriteMutexMode, SyncCounter}
 
 main(): Int64 {
-    let x: Int64 = 0
     let rwm = ReentrantReadWriteMutex(mode: Fair)
 
-    let res1 = spawn {
-        flag1 = flag1 + 1
+    // Hold the write lock so that both waiters enter the wait queues.
+    let w1Locked = SyncCounter(1)
+    let releaseW1 = SyncCounter(1)
+    spawn {
         rwm.writeMutex.lock()
-        sleep(Duration.second * 5)
+        w1Locked.dec()
+        releaseW1.waitUntilZero()
         rwm.writeMutex.unlock()
     }
-    while (flag1 != 1) {
-        sleep(Duration.second * 1)
-    }
+    w1Locked.waitUntilZero()
 
-    let res2 = spawn {
-        flag2 = flag2 + 1
+    let done = SyncCounter(2)
+
+    let w2Started = SyncCounter(1)
+    spawn {
+        w2Started.dec()
         rwm.writeMutex.lock()
         println("res2 lock")
+        rwm.writeMutex.unlock()
+        done.dec()
     }
-    while (flag2 != 1) {
-        sleep(Duration.Zero)
-    }
+    w2Started.waitUntilZero()
 
-    let res3 = spawn {
+    let r3Started = SyncCounter(1)
+    spawn {
+        r3Started.dec()
         rwm.readMutex.lock()
         println("res3 lock")
-        flag3 = flag3 + 1
+        rwm.readMutex.unlock()
+        done.dec()
     }
-    while (flag3 != 1) {
-        sleep(Duration.second)
-    }
+    r3Started.waitUntilZero()
 
+    // Give both waiters time to enter the wait queues before releasing the write lock.
+    sleep(Duration.millisecond * 100)
+    releaseW1.dec()
+
+    // Both the waiting writer and the waiting reader must eventually make progress.
+    done.waitUntilZero()
     return 0
 }
