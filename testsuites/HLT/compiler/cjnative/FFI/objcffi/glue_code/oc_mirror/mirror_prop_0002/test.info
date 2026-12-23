@@ -14,4 +14,5 @@
 // (target_mac or target_ios or target_ios_simulator) RUN-EXEC-PIPE: %run %run_opt %output %run_args 2>&1 | compare %f
 // ASSERT: scan-1 in objc init
 // ASSERT: scan in cangjie foo, a: 2
+// ASSERT: scan child getter: 99
 // ASSERT: scan wrapped super, a: 3
