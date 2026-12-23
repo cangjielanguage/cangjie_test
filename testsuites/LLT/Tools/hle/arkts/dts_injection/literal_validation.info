@@ -1,0 +1,17 @@
+// Copyright (c) Huawei Technologies Co., Ltd. 2026. All rights reserved.
+// This source file is part of the Cangjie project, licensed under Apache-2.0
+// with Runtime Library Exception.
+//
+// See https://cangjie-lang.cn/pages/LICENSE for license information.
+
+// LEVEL: 0
+// DEPENDENCE: literal_validation.d.ts
+// EXEC: %hle_arkts -i literal_validation.d.ts -o . --module-name="my_module"
+// EXEC-PIPE: %cat cj/literal_validation/src/literal_validation.cj | compare %f
+// ASSERT: scan public var badZero: Option<String> = None
+// ASSERT: scan public var badExp: Option<String> = None
+// ASSERT: scan public const BAD_ZERO = 0/* FIXME: Initialization is required */
+// ASSERT: scan public const BAD_EXP = 0/* FIXME: Initialization is required */
+// ASSERT: scan case A => 1
+// ASSERT: scan-not case A => 01
+// ASSERT: scan public type QuoteStringAlias = JSValue

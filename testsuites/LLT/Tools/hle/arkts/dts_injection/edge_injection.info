@@ -1,0 +1,28 @@
+// Copyright (c) Huawei Technologies Co., Ltd. 2026. All rights reserved.
+// This source file is part of the Cangjie project, licensed under Apache-2.0
+// with Runtime Library Exception.
+//
+// See https://cangjie-lang.cn/pages/LICENSE for license information.
+
+// LEVEL: 0
+// DEPENDENCE: edge_injection.d.ts
+// EXEC: %hle_arkts -i edge_injection.d.ts -o . --module-name="my_module"
+// EXEC-PIPE: %cat cj/edge_injection/src/edge_injection.cj | compare %f
+// ASSERT: scan public open class DefaultValueEdge
+// ASSERT: scan public var dvBare: Option<String> = None
+// ASSERT: scan public var dvQuoted: Option<String> = None
+// ASSERT: scan public enum QuoteEdge
+// ASSERT: scan | LITERAL__ABC
+// ASSERT: scan case LITERAL__ABC => context.string("'abc").toJSValue()
+// ASSERT: scan public enum EnumEdgeNumeric
+// ASSERT: scan case A => 1
+// ASSERT: scan case B => -2
+// ASSERT: scan public enum EnumEdgeString
+// ASSERT: scan case C => "foo,"
+// ASSERT: scan case D => "'abc'"
+// ASSERT: scan case E => "0"
+// ASSERT: scan public open class DollarEdge
+// ASSERT: scan public var _value: String
+// ASSERT: scan public const NESTED_COMMENT_CONST = 1
+// ASSERT: scan-not */ public func pwned
+// ASSERT: scan-not /* /* */
