@@ -15,4 +15,7 @@ public class ChildClass <: ParentClass {
     public init() {
         super()
     }
+    public override func value(): Int32 {
+        (super).value() + 1
+    }
 }

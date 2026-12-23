@@ -10,4 +10,5 @@ package com;
 
 public class ParentClass {
   public ParentClass() {}
+  public int value() { return 7; }
 }

@@ -19,6 +19,7 @@ public class MainInstrumentedTest {
   @Test
   public void test00() {
     Main.main(new String[] {});
+    assertEquals(8, new UNNAMED.ChildClass().value());
     StringBuilder sb = new StringBuilder();
     sb.append("hello\n");
     assertEquals(Logger.getLog(), sb.toString());

@@ -16,5 +16,7 @@ public class A <: M {
     public open func foo() {
         super.a = 2
         println("in cangjie foo, a: ${super.a}")
+        super.a = 3
+        println("wrapped super, a: ${((super)).a}")
     }
 }
