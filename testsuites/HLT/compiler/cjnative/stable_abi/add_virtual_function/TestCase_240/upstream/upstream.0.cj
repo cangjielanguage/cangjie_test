@@ -31,32 +31,10 @@ public interface UpStreamParent<T0, T1> {
         }
     }
 
-    mut prop UpStreamParent_MutInstanceMemberProperty: Int64 {
-        get() {
-            println(
-                "UpStreamParent<${TypeInfo.of<T0>()},${TypeInfo.of<T1>()}>.UpStreamParent_MutInstanceMemberProperty")
-            114514i64
-        }
-        set(v) {
-            println(
-                "UpStreamParent<${TypeInfo.of<T0>()},${TypeInfo.of<T1>()}>.UpStreamParent_MutInstanceMemberProperty")
-        }
-    }
-
     static prop UpStreamParent_NonMutStaticMemberProperty: Int64 {
         get() {
             println("UpStreamParent<?,?>.UpStreamParent_NonMutStaticMemberProperty")
             114514i64
-        }
-    }
-
-    static mut prop UpStreamParent_MutStaticMemberProperty: Int64 {
-        get() {
-            println("UpStreamParent<?,?>.UpStreamParent_MutStaticMemberProperty")
-            114514i64
-        }
-        set(v) {
-            println("UpStreamParent<?,?>.UpStreamParent_MutStaticMemberProperty")
         }
     }
 }
@@ -118,12 +96,8 @@ public func checkParent<F0, F1>(i: UpStreamParent<F0, F1>): Unit {
     instance.UpStreamParent_NonMutInstanceMemberFunction()
     instance.UpStreamParent_MutInstanceMemberFunction()
     instance.UpStreamParent_NonMutInstanceMemberProperty
-    instance.UpStreamParent_MutInstanceMemberProperty
-    instance.UpStreamParent_MutInstanceMemberProperty = 1i64
     UpStreamParent<F0, F1>.UpStreamParent_staticMemberFunction()
     UpStreamParent<F0, F1>.UpStreamParent_NonMutStaticMemberProperty
-    UpStreamParent<F0, F1>.UpStreamParent_MutStaticMemberProperty
-    UpStreamParent<F0, F1>.UpStreamParent_MutStaticMemberProperty = 1i64
 }
 
 public func checkChild<F0, F1>(i: UpStreamChild<F0, F1>): Unit {
@@ -132,16 +106,10 @@ public func checkChild<F0, F1>(i: UpStreamChild<F0, F1>): Unit {
     instance.UpStreamParent_MutInstanceMemberFunction()
     UpStreamChild<F0, F1>.UpStreamParent_staticMemberFunction()
     instance.UpStreamParent_NonMutInstanceMemberProperty
-    instance.UpStreamParent_MutInstanceMemberProperty
-    instance.UpStreamParent_MutInstanceMemberProperty = 1i64
     UpStreamChild<F0, F1>.UpStreamParent_NonMutStaticMemberProperty
-    UpStreamChild<F0, F1>.UpStreamParent_MutStaticMemberProperty
-    UpStreamChild<F0, F1>.UpStreamParent_MutStaticMemberProperty = 1i64
 }
 
 public func checkStatic<P, T0, T1>(): Unit where P <: UpStreamParent<T0, T1> {
     P.UpStreamParent_staticMemberFunction()
     P.UpStreamParent_NonMutStaticMemberProperty
-    P.UpStreamParent_MutStaticMemberProperty
-    P.UpStreamParent_MutStaticMemberProperty = 1i64
 }

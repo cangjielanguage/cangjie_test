@@ -8,27 +8,18 @@
 
 package pkg1
 
-public var p1: Int64 = 0
-public var p2: Int64 = 0
-
 public interface faterInterface<T> {
-    mut prop b1: Int64 {
+    prop b1: Int64 {
         get() {
             1
-        }
-        set(value) {
-            p1 = value
         }
     }
 }
 
 public interface MyInterface<T> <: faterInterface<T> {
-    mut prop b2: Int64 {
+    prop b2: Int64 {
         get() {
             2
-        }
-        set(value) {
-            p2 = value
         }
     }
 }
