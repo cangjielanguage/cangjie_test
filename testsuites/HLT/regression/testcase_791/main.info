@@ -1,0 +1,21 @@
+/*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2026. All rights reserved.
+ * This source file is part of the Cangjie project, licensed under Apache-2.0
+ * with Runtime Library Exception.
+ *
+ * See https://cangjie-lang.cn/pages/LICENSE for license information.
+ */
+
+// LEVEL: 1
+// DESC: Regression for https://gitcode.com/Cangjie/cangjie_compiler/issues/1734.
+// Organization package name variant: wrapper names of org package a::b and
+// plain package a__b collide after ':'.to('_') normalization. With the org
+// macro library (lib-macro_b@a.<suffix>) missing and the a__b library already
+// opened, the compiler must report the missing macro method instead of
+// silently executing another package's macro.
+// DEPENDENCE: %n.cj m1.cj m2.cj
+// EXEC: %compiler %cmp_opt m1.cj --compile-macro
+// EXEC: %compiler %cmp_opt m2.cj --compile-macro
+// EXEC: %rm lib-macro_b@a.%dylib_suffix
+// EXEC-1: %compiler %cmp_opt --import-path . main.cj -o %output 2>&1
+// ASSERT: scan Cannot find method from dynamic libs for macro call 'ab.M'
