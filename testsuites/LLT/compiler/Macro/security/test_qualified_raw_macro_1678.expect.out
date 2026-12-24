@@ -1,0 +1,4 @@
+expr=@p.`func`(x)
+reparse=OK
+expr2=@a.b.`func`(x, y)
+QUALIFIED-RAW-MACRO-OK
