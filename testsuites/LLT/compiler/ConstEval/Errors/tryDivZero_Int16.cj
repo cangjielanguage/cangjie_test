@@ -4,7 +4,8 @@
 //
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
-// EXEC: %cjc %compile_exe_opt %debugCHIROpt %n.cj %cmp_opt -o %output 2>&1 | compare %f
+// EXEC-PIPE-1: %cjc %compile_exe_opt %debugCHIROpt -O0 %n.cj %cmp_opt -o %output 2>&1 | compare %f
+// EXEC-PIPE-1: %cjc %compile_exe_opt %debugCHIROpt -O2 %n.cj %cmp_opt -o %output 2>&1 | compare %f
 // ASSERT: scan error: an exception was thrown while evaluating constant
 // ASSERT: scan-not core dumped
 // ASSERT: scan-not stack trace
