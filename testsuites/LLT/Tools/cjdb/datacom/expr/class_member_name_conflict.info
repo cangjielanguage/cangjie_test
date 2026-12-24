@@ -1,0 +1,19 @@
+// Copyright (c) Huawei Technologies Co., Ltd. 2026. All rights reserved.
+// This source file is part of the Cangjie project, licensed under Apache-2.0
+// with Runtime Library Exception.
+//
+// See https://cangjie-lang.cn/pages/LICENSE for license information.
+
+// DEPENDENCE:  ../../cjdb_test.py ../../basecase/expr/%n.cj
+// EXEC: %compiler %cmp_opt -j1 %enableCompileDebug %n.cj -o %n
+// EXEC: python3 cjdb_test.py %n.info %n %run_env
+
+test#
+cjdb,cjdb --no-use-colors class_member_name_conflict,class_member_name_conflict
+b,b 17,class_member_name_conflict.cj:17
+r,r,-> 17
+ ,frame variable this.opt,\(std.core.Option<Int64>\) this\.opt = None
+ ,expr this.opt,\(std.core.Option<Int64>\) \$\d+ = None
+ ,expr this.peek(),\(std.core.Option<Int64>\) \$\d+ = None
+ ,expr this.v,\(Int64\) \$\d+ = 42
+q,q,
