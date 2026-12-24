@@ -12,6 +12,6 @@ import objc.lang.*
 
 @ObjC
 public open foreign class M {
-    public mut prop a: Int32
+    public open mut prop a: Int32
     public init()
 }

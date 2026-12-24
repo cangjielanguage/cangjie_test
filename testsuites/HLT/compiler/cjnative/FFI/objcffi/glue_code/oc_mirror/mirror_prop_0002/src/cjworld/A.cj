@@ -13,8 +13,17 @@ import objc.lang.*
 @ObjC
 public class A <: M {
     public init() {}
+    // Distinguish virtual dispatch from a direct read of the Objective-C property.
+    public mut override prop a: Int32 {
+        get() { 99 }
+        set(v) { super.a = v }
+    }
+
     public open func foo() {
         super.a = 2
         println("in cangjie foo, a: ${super.a}")
+        super.a = 3
+        println("child getter: ${this.a}")
+        println("wrapped super, a: ${((super)).a}")
     }
 }
