@@ -1,0 +1,49 @@
+/*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2025. All rights reserved.
+ * This source file is part of the Cangjie project, licensed under Apache-2.0
+ * with Runtime Library Exception.
+ *
+ * See https://cangjie-lang.cn/pages/LICENSE for license information.
+ */
+// LEVEL: 0
+// EXEC: %compiler %cmp_opt %stdx-package -o %output %f
+// (Unix) RUN-EXEC-PIPE-0: printf '\302\242aaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n\302' | %run %run_opt %output %run_args 2>&1 | compare %f
+// (Windows) RUN-EXEC-PIPE-0: python -c "import sys; sys.stdout.buffer.write(b'\xc2\xa2' + b'a' * 29 + b'\n\xc2')" | %run %run_opt %output %run_args 2>&1 | compare %f
+// ASSERT: line size=31
+// ASSERT: completion size=2
+// ASSERT: completion raw bytes preserved: true
+// ASSERT: eof: true
+
+/*
+ * Test description: the predicate overload of readUntil reuses a leftover continuation byte
+ * in the 32-byte buffer to complete the final 0xc2 lead byte and passes the decoded rune to
+ * the predicate before returning both bytes.
+ */
+
+internal import std.env.*
+
+func isSameBytes(text: String, expected: Array<Byte>): Bool {
+    if (text.size != expected.size) {
+        return false
+    }
+    for (i in 0..expected.size) {
+        if (text[i] != expected[i]) {
+            return false
+        }
+    }
+    return true
+}
+
+func stopAtCent(c: Rune): Bool {
+    return c == r'¢'
+}
+
+main(): Int64 {
+    let line = getStdIn().readln().getOrThrow()
+    println("line size=${line.size}")
+    let completed = getStdIn().readUntil(stopAtCent).getOrThrow()
+    println("completion size=${completed.size}")
+    println("completion raw bytes preserved: ${isSameBytes(completed, [0xc2, 0xa2])}")
+    println("eof: ${getStdIn().readUntil(stopAtCent).isNone()}")
+    return 0
+}
