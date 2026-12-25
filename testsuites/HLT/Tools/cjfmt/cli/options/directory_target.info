@@ -15,7 +15,8 @@
 // EXEC: %cp cli_main_input.cj outside/main.cj
 // (Windows) EXEC: mklink /H out/src/sub/main.cj outside/main.cj
 // (not Windows) EXEC: ln outside/main.cj out/src/sub/main.cj
-// EXEC-1: %cjfmt -d src -o out
+// EXEC-PIPE-1: %cjfmt -d src -o out 2>&1 | compare %f
+// ASSERT: scan Cannot safely open output file
 // EXEC: %diff cli_main_input.cj outside/main.cj
 // EXEC: %diff cli_main_input.cj src/sub/main.cj
 // (not Windows) EXEC: %rm out/src/sub/main.cj

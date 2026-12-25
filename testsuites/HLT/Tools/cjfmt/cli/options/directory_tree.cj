@@ -12,5 +12,9 @@ import std.fs.*
 main(args: Array<String>) {
     let dir = args[0] + "/d" * Int64.parse(args[1])
     Directory.create(dir, recursive: true)
-    File.writeTo(dir + "/deep.cj", File.readFrom(args[2]))
+    let count = if (args.size > 3) { Int64.parse(args[3]) } else { 1 }
+    let content = File.readFrom(args[2])
+    for (i in 0..count) {
+        File.writeTo(dir + "/${i}.cj", content)
+    }
 }
