@@ -7,9 +7,14 @@
  */
 
 // LEVEL: 0
-// DEPENDENCE: cli_main_input.cj
-// DEPENDENCE: cli_main_expected.cj
-// DEPENDENCE: directory_checks.py
-// (not Windows) EXEC: %python directory_checks.py traverse
+// DEPENDENCE: cli_main_input.cj cli_main_expected.cj
+// (not Windows) EXEC: %mkdir parent/src/sub
+// (not Windows) EXEC: %mkdir out/src/sub
+// (not Windows) EXEC: %cp cli_main_input.cj parent/src/sub/main.cj
+// (not Windows) EXEC: %cat cli_main_input.cj cli_main_input.cj > out/src/sub/main.cj
+// (not Windows) EXEC: %chmod 100 parent
+// (not Windows) EXEC: %chmod 300 out
 // (not Windows) EXEC: %cjfmt -d parent/src -o out
-// (not Windows) EXEC: %python directory_checks.py check_permissions
+// (not Windows) EXEC: %chmod 700 parent out
+// (not Windows) EXEC: %diff --strip-trailing-cr cli_main_expected.cj out/src/sub/main.cj
+// (not Windows) EXEC: %diff cli_main_input.cj parent/src/sub/main.cj

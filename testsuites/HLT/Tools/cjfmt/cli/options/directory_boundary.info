@@ -7,9 +7,9 @@
  */
 
 // LEVEL: 0
-// DEPENDENCE: cli_main_input.cj
-// DEPENDENCE: cli_main_expected.cj
-// DEPENDENCE: directory_checks.py
-// (not Windows) EXEC: %python directory_checks.py boundary
+// DEPENDENCE: cli_main_input.cj cli_main_expected.cj directory_tree.cj
+// (not Windows) EXEC: %compiler directory_tree.cj -o tree
+// (not Windows) EXEC: %run ./tree src 128 cli_main_input.cj
+// (not Windows) EXEC: %run ./tree expected 128 cli_main_expected.cj
 // (not Windows) EXEC: %cjfmt -d src
-// (not Windows) EXEC: %python directory_checks.py check_depth
+// (not Windows) EXEC: %diff -r --strip-trailing-cr expected src

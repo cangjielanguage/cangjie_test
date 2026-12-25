@@ -7,12 +7,26 @@
  */
 
 // LEVEL: 0
-// DEPENDENCE: cli_main_input.cj
-// DEPENDENCE: cli_main_expected.cj
-// DEPENDENCE: directory_checks.py
-// EXEC: %python directory_checks.py input
+// DEPENDENCE: cli_main_input.cj cli_main_expected.cj
+// EXEC: %mkdir src/sub
+// EXEC: %mkdir outside
+// EXEC: %mkdir expected/sub
+// EXEC: %cp cli_main_input.cj src/sub/main.cj
+// EXEC: %cp cli_main_input.cj outside/main.cj
+// EXEC: %cp cli_main_input.cj outside/other.cj
+// EXEC: %cp cli_main_expected.cj expected/sub/main.cj
+// (Windows) EXEC: mklink /J src/external outside
+// (Windows) EXEC: mklink /J src/alias src/sub
+// (not Windows) EXEC: ln -s ../outside src/external
+// (not Windows) EXEC: ln -s sub src/alias
+// (not Windows) EXEC: ln -s ../outside/main.cj src/file.cj
+// (not Windows) EXEC: mkfifo src/pipe.cj
 // EXEC: %cjfmt -d src -o out
-// EXEC: %python directory_checks.py check_output
+// EXEC: %diff -r --strip-trailing-cr expected out/src
+// EXEC: %diff cli_main_input.cj src/sub/main.cj
+// (not Windows) EXEC: ln -s . src/loop
+// (not Windows) EXEC: ln -s missing src/broken.cj
 // EXEC: %cjfmt -d src
 // EXEC: %diff --strip-trailing-cr cli_main_expected.cj src/sub/main.cj
-// EXEC: %python directory_checks.py check
+// EXEC: %diff cli_main_input.cj outside/main.cj
+// EXEC: %diff cli_main_input.cj outside/other.cj

@@ -7,11 +7,15 @@
  */
 
 // LEVEL: 0
-// DEPENDENCE: cli_main_input.cj
-// DEPENDENCE: cli_main_expected.cj
-// DEPENDENCE: directory_checks.py
-// EXEC: %python directory_checks.py hardlink
+// DEPENDENCE: cli_main_input.cj cli_main_expected.cj
+// EXEC: %mkdir src/sub
+// EXEC: %mkdir outside
+// EXEC: %cp cli_main_input.cj src/sub/main.cj
+// EXEC: %cp cli_main_input.cj outside/other.cj
+// (Windows) EXEC: mklink /H src/hard.cj outside/other.cj
+// (not Windows) EXEC: ln outside/other.cj src/hard.cj
 // EXEC-1: %cjfmt -d src -o out
+// EXEC: %diff --strip-trailing-cr cli_main_expected.cj out/src/sub/main.cj
 // EXEC-1: %cjfmt -d src
 // EXEC: %diff --strip-trailing-cr cli_main_expected.cj src/sub/main.cj
-// EXEC: %python directory_checks.py check
+// EXEC: %diff cli_main_input.cj outside/other.cj

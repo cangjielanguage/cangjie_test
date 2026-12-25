@@ -7,8 +7,9 @@
  */
 
 // LEVEL: 0
-// DEPENDENCE: cli_main_input.cj
-// DEPENDENCE: directory_checks.py
-// (not Windows) EXEC: %python directory_checks.py depth
+// DEPENDENCE: cli_main_input.cj directory_tree.cj
+// (not Windows) EXEC: %compiler directory_tree.cj -o tree
+// (not Windows) EXEC: %run ./tree src 129 cli_main_input.cj
+// (not Windows) EXEC: %cp cli_main_input.cj src/main.cj
 // (not Windows) EXEC-1: %cjfmt -d src
-// (not Windows) EXEC: %diff cli_main_input.cj src/sub/main.cj
+// (not Windows) EXEC: %diff cli_main_input.cj src/main.cj

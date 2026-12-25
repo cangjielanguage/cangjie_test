@@ -8,10 +8,16 @@
 
 // LEVEL: 0
 // DEPENDENCE: cli_main_input.cj
-// DEPENDENCE: directory_checks.py
-// EXEC: %python directory_checks.py root
+// EXEC: %mkdir src/sub
+// EXEC: %mkdir outside/sub
+// EXEC: %mkdir expected/sub
+// EXEC: %cp cli_main_input.cj src/sub/main.cj
+// EXEC: %cp cli_main_input.cj outside/main.cj
+// EXEC: %cp cli_main_input.cj expected/main.cj
+// (Windows) EXEC: mklink /J alias outside
+// (not Windows) EXEC: ln -s outside alias
 // EXEC-1: %cjfmt -d alias
 // EXEC-1: %cjfmt -d src -o alias
 // EXEC-1: %cjfmt -d alias/sub
 // EXEC-1: %cjfmt -d src -o alias/nested
-// EXEC: %python directory_checks.py check
+// EXEC: %diff -r expected outside
