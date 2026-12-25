@@ -96,7 +96,9 @@ class PathWindowsTest {
         path = Path("\\\\?\\UNC\\Server\\Share\\xx")
         @Expect(path.fileName, "xx")
         path = Path("\\\\.\\UNC\\\\\\xx")
-        @Expect(path.fileName, "xx")
+        // follow-up to issue 1658: the malformed device-UNC root now spans all
+        // trailing non-empty segments, so "xx" sits inside the root.
+        @Expect(path.fileName, "")
         // "\\\\"
         path = Path("\\\\Server\\Share\\")
         @Expect(path.fileName, "")
@@ -499,7 +501,10 @@ class PathWindowsTest {
         path = Path("\\\\.\\c:\\")
         @Expect(path.normalize().toString(), "\\\\.\\c:\\")
         path = Path("\\\\\\\\..\\.\\")
-        @Expect(path.normalize().toString(), "\\\\\\\\")
+        // follow-up to issue 1658: ".."/"." in the malformed-UNC server slot stay
+        // verbatim inside the root (same ruling as the volume-name slot), and the
+        // OS never resolves them there.
+        @Expect(path.normalize().toString(), #"\\\\..\.\"#)
         // empty path
         path = Path("")
         @Expect(path.normalize().toString(), ".")
@@ -577,6 +582,30 @@ class PathWindowsTest {
         // ".." after a verbatim volume component is still resolved.
         path = Path(#"\\?\C:\safe\..\secret"#)
         @Expect(path.normalize().toString(), #"\\?\C:\secret"#)
+        // follow-up: ".." must not escape the share even behind a verbatim UNC
+        // prefix with redundant separators after it (root spans server + share).
+        path = Path(#"\\?\UNC\\server\share\..\other"#)
+        @Expect(path.normalize().toString(), #"\\?\UNC\\server\share\other"#)
+        path = Path(#"\\.\UNC\\server\share\..\other"#)
+        @Expect(path.normalize().toString(), #"\\.\UNC\\server\share\other"#)
+        // follow-up: leading runs of 3+ separators containing '\' keep the UNC
+        // shape and the root spans server + share, so ".." cannot cross it.
+        path = Path(#"\\\server\share\..\other"#)
+        @Expect(path.normalize().toString(), #"\\\server\share\other"#)
+        path = Path(#"\\\\server\\share\..\other"#)
+        @Expect(path.normalize().toString(), #"\\\\server\\share\other"#)
+        // secbot follow-up: a mixed leading run ("///\") is not a pure-'/' run
+        // (the whole run must be scanned), and an embedded verbatim prefix
+        // after redundant leading separators is recognized (Windows folds
+        // "\\\?\UNC\..." into "\\?\UNC\..."), so the share stays in the root.
+        path = Path(#"///\server\share\..\other"#)
+        @Expect(path.normalize().toString(), #"\\\\server\share\other"#)
+        path = Path(#"\\\?\UNC\server\share\..\other"#)
+        @Expect(path.normalize().toString(), #"\\\?\UNC\server\share\other"#)
+        // a non-UNC component after "?\<sep>" is the volume-name slot; ".."
+        // after it is normal body text (same as \\?\C:\safe\..\secret).
+        path = Path(#"\\\?\Users\x\..\other"#)
+        @Expect(path.normalize().toString(), #"\\\?\Users\other"#)
         @Expect(countError, 1)
     }
 

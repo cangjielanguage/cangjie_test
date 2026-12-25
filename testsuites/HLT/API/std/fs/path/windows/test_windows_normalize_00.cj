@@ -38,7 +38,10 @@ class Test_Normalize {
         ("c:\\\\\\a\\\\.b\\c...c..c\\\\\\\\d.\\\\\\", "c:\\a\\.b\\c...c..c\\d."),
         ("c:\\a\\b\\..\\b\\d", "c:\\a\\b\\d"),
         (".\\a\\b..\\..c\\\\d...d\\..\\e\\", "a\\b..\\..c\\e"),
-        ("\\\\\\\\server\\\\share\\\\a\\b\\", "\\\\\\\\server\\share\\a\\b"),
+        // follow-up to issue 1658: with 4+ leading separators containing '\', the
+        // root spans server + share (the in-root separator after the share is
+        // counted once), so ".." cannot cross the share boundary.
+        ("\\\\\\\\server\\\\share\\\\a\\b\\", #"\\\\server\\share\a\b"#),
         ("a.b.c.d.", "a.b.c.d."),
         ("c:/a\\b\\..\\/\\/b\\d", "c:\\a\\b\\d"),
         ("./a\\b\\..\\/\\/b\\d", "a\\b\\d"),
@@ -49,7 +52,10 @@ class Test_Normalize {
         ("./a/b/c/../../../../a0/b0", "..\\a0\\b0"),
         ("./././././.", "."),
         ("././././././", "."),
-        ("\\\\\\\\\\\\.\\C:\\", "\\\\\\\\C:"),
+        // follow-up to issue 1658: the malformed UNC root now spans all trailing
+        // non-empty segments, so the whole shape is kept verbatim ('.'/"C:" sit
+        // in the server/share slots and are never resolved).
+        (#"\\\\\\.\C:\"#, #"\\\\\\.\C:\"#),
         ("\\\\?\\C:", "\\\\?\\C:"),
         ("\\\\\\?\\C:", "\\\\\\?\\C:")
     ]
