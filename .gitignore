@@ -90,3 +90,6 @@ testsuites/HLT/compiler/cjnative/FFI/objcffi/**/*.a
 testsuites/HLT/compiler/cjnative/FFI/objcffi/**/*.dylib
 testsuites/HLT/compiler/cjnative/FFI/objcffi/**/*.cjo
 testsuites/HLT/compiler/cjnative/FFI/objcffi/**/*.o
+
+# jffi Android工程模板
+testsuites/HLT/configs/cjnative/android/MyApplication

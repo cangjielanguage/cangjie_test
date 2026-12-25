@@ -20,10 +20,6 @@ Tools/cjpm/stdx/r/01/01.info
 # https://gitcode.com/Cangjie/cangjie_test/issues/516
 Runtime/cjnative/runtime/Finalizer/complex_1.cj
 
-# modal type
-# https://gitcode.com/Cangjie/cangjie_compiler/issues/1134
-compiler/cjnative/TypesAndVariables/immutable/immutable_range_02.cj
-
 # https://gitcode.com/Cangjie/cangjie_test/issues/518
 compiler/cjnative/Chir/DeadCodeWarnning/enhancement/C16_guard_short_circuit.cj
 compiler/cjnative/Chir/DeadCodeWarnning/enhancement/C6_merged_reasons.cj
@@ -234,48 +230,54 @@ API/std/io/OsSeamEdge/test_io_r28_misuse_patterns.cj
 API/std/process/PipeEdge/test_pipe_r27_onedrain_deadlock.cj
 API/std/net/TcpSocket/test_write_abort_process_ported.cj
 
-# https://gitcode.com/Cangjie/cangjie_compiler/issues/1384
-compiler/cjnative/local_mode/spec/B-decls-modal-values/neg-LMSPEC-B-17.cj
-# https://gitcode.com/Cangjie/cangjie_compiler/issues/1424
-compiler/cjnative/local_mode/spec/B-decls-modal-values/TC-LMSPEC-B-07.cj
 # https://gitcode.com/Cangjie/cangjie_compiler/issues/1425
 compiler/cjnative/local_mode/spec/E-appendix1-expr-upper/TC-LMSPEC-E-33.cj
-# https://gitcode.com/Cangjie/cangjie_compiler/issues/1385
-compiler/cjnative/local_mode/spec/F-appendix1-expr-lower/neg-LMSPEC-F-36.cj
-# https://gitcode.com/Cangjie/cangjie_compiler/issues/1377
-compiler/cjnative/local_mode/spec/F-appendix1-expr-lower/neg-LMSPEC-F-40.cj
 # https://gitcode.com/Cangjie/cangjie_compiler/issues/1428
 compiler/cjnative/local_mode/spec/B-decls-modal-values/TC-LMSPEC-B-12.cj
-# https://gitcode.com/Cangjie/cangjie_compiler/issues/1430
-compiler/cjnative/local_mode/spec/F-appendix1-expr-lower/TC-LMSPEC-F-42.cj
 # https://gitcode.com/Cangjie/cangjie_compiler/issues/1348
 regression/local_mode/gc-issue-1348-copyable-struct-iface-member-churn.cj
-# https://gitcode.com/Cangjie/cangjie_compiler/issues/1376
-regression/local_mode/gc-issue-1376-generic-extend-copyable-scope.cj
-# https://gitcode.com/Cangjie/cangjie_compiler/issues/1377
-regression/local_mode/gc-issue-1377-coalescing-external-smuggle.cj
-# https://gitcode.com/Cangjie/cangjie_compiler/issues/1378
-regression/local_mode/gc-issue-1378-composite-arg-check-exempt.cj
-# https://gitcode.com/Cangjie/cangjie_compiler/issues/1380
-regression/local_mode/gc-issue-1380-this-call-modal-bypass.cj
 # https://gitcode.com/Cangjie/cangjie_compiler/issues/1381
 regression/local_mode/gc-issue-1381-unannotated-decl-local-ctor-bind.cj
 # https://gitcode.com/Cangjie/cangjie_compiler/issues/1382
 regression/local_mode/gc-issue-1382-ctor-external-local-arg-uaf.cj
-# https://gitcode.com/Cangjie/cangjie_compiler/issues/1383
-regression/local_mode/gc-issue-1383-copyable-struct-method-binding.cj
 # https://gitcode.com/Cangjie/cangjie_compiler/issues/1384
 regression/local_mode/gc-issue-1384-nested-default-outer-param-escape.cj
-# https://gitcode.com/Cangjie/cangjie_compiler/issues/1385
-regression/local_mode/gc-issue-1385-range-sugar-internal-escape.cj
 # https://gitcode.com/Cangjie/cangjie_compiler/issues/1389
 regression/local_mode/gc-issue-1389-match-tuple-external-escape.cj
-# https://gitcode.com/Cangjie/cangjie_compiler/issues/1391
-regression/local_mode/gc-issue-1391-localq-return-bare-ctor-expr.cj
 
 # https://gitcode.com/Cangjie/cangjie_runtime/issues/1195
 regression/cangjie_runtime/issue-1195.cj
 
-
 Tools/cjprof/testcases/cjprof_record/cjprof_record_launch_01/cjprof_record_launch_01.info
 Tools/cjprof/testcases/cjprof_record/cjprof_record_attach_01/cjprof_record_attach_01.info
+
+# https://gitcode.com/Cangjie/cangjie_compiler/issues/1506
+regression/cangjie_compiler/issue-1506.cj
+# https://gitcode.com/Cangjie/cangjie_compiler/issues/1975
+regression/cangjie_compiler/issue-1975.cj
+# https://gitcode.com/Cangjie/cangjie_compiler/issues/1976
+regression/cangjie_compiler/issue-1976.cj
+
+# https://gitcode.com/Cangjie/cangjie_compiler/issues/1362
+compiler/cjnative/extern/TC-EXT-S2V01.cj
+compiler/cjnative/extern/TC-EXT-S2V02.cj
+compiler/cjnative/extern/TC-EXT-S2V03.cj
+compiler/cjnative/extern/TC-EXT-S2V04.cj
+compiler/cjnative/extern/TC-EXT-S2V05.cj
+compiler/cjnative/extern/TC-EXT-S2V06.cj
+compiler/cjnative/extern/TC-EXT-S2V07.cj
+compiler/cjnative/extern/TC-EXT-S2V08.cj
+compiler/cjnative/extern/TC-EXT-S2V09.cj
+compiler/cjnative/extern/TC-EXT-039a.cj
+compiler/cjnative/extern/TC-EXT-039b.cj
+compiler/cjnative/extern/TC-EXT-039c.cj
+# https://gitcode.com/Cangjie/cangjie_compiler/issues/1506
+compiler/cjnative/extern/TC-EXT-036.cj
+# https://gitcode.com/Cangjie/cangjie_compiler/issues/1975
+compiler/cjnative/extern/TC-EXT-040.cj
+# https://gitcode.com/Cangjie/cangjie_compiler/issues/1976
+compiler/cjnative/extern/TC-EXT-041.cj
+# https://gitcode.com/Cangjie/cangjie_compiler/issues/1976
+compiler/cjnative/extern/TC-EXT-042.cj
+compiler/cjnative/extern/TC-EXT-043.cj
+compiler/cjnative/extern/TC-EXT-049.cj
