@@ -20,5 +20,5 @@ main() {
     test(1, return num, 2)
     return 1
 }
-// ASSERT: scan chir_dce_unused_variable
+// ASSERT: scan chir_dce_unused_function
 // ASSERT: scan chir_dce_unreachable_expression_hint

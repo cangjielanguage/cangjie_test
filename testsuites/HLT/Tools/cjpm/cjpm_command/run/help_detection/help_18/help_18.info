@@ -7,6 +7,6 @@
 // LEVEL: 2
 // DEPENDENCE: ../%n
 // EXEC: cd %n && %cjpm run --name -h 2>&1 | compare %f
-// ASSERT: regex can not find the 'target[/|\\]release[/|\\]bin[/|\\]-h
+// ASSERT: scan the '--name' option expects a valid executable name
 // ASSERT: scan cjpm run failed
 // ASSERT: scan-not help for run

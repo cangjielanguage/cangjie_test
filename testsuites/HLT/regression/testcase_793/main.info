@@ -1,0 +1,20 @@
+/*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2026. All rights reserved.
+ * This source file is part of the Cangjie project, licensed under Apache-2.0
+ * with Runtime Library Exception.
+ *
+ * See https://cangjie-lang.cn/pages/LICENSE for license information.
+ */
+
+// LEVEL: 1
+// DESC: Regression for https://gitcode.com/Cangjie/cangjie_compiler/issues/1765.
+// Incremental compilation must detect adding a @C annotation on a function
+// (the annotation changes the calling convention via FuncTy.isC) instead of
+// silently reusing the stale bitcode: the second build must fail with the
+// unsafe-context diagnostic because f becomes a CFunc and is called in a
+// safe context.
+// DEPENDENCE: %n.cj v2.cj
+// EXEC: %compiler %cmp_opt %incremental_compile %n.cj -o %output
+// EXEC: %cp v2.cj %n.cj
+// EXEC-1: %compiler %cmp_opt %incremental_compile %n.cj -o %output 2>&1
+// ASSERT: scan unsafe function or native function should be invoked in unsafe context
