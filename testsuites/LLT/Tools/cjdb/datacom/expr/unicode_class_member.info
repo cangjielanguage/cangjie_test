@@ -1,0 +1,17 @@
+// Copyright (c) Huawei Technologies Co., Ltd. 2026. All rights reserved.
+// This source file is part of the Cangjie project, licensed under Apache-2.0
+// with Runtime Library Exception.
+//
+// See https://cangjie-lang.cn/pages/LICENSE for license information.
+
+// DEPENDENCE:  ../../cjdb_test.py ../../basecase/expr/%n.cj
+// EXEC: %compiler %cmp_opt -j1 %enableCompileDebug %n.cj -o %n
+// EXEC: python3 cjdb_test.py %n.info %n %run_env
+
+test#
+cjdb,cjdb --no-use-colors unicode_class_member,unicode_class_member
+b,b 11,unicode_class_member.cj:11
+r,r,-> 11
+ ,expr this.数值,\(Int64\) \$\d+ = 42
+ ,expr 1,\(Int64\) \$\d+ = 1
+q,q,
