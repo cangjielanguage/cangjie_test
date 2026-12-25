@@ -9,10 +9,10 @@
 // EXEC: %compiler %cmp_opt %stdx-package -o %output %f
 // (Unix) RUN-EXEC-PIPE-0: printf '\302\242aaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n\302' | %run %run_opt %output %run_args 2>&1 | compare %f
 // (Windows) RUN-EXEC-PIPE-0: python -c "import sys; sys.stdout.buffer.write(b'\xc2\xa2' + b'a' * 29 + b'\n\xc2')" | %run %run_opt %output %run_args 2>&1 | compare %f
-// ASSERT: line size=31
-// ASSERT: completion size=2
-// ASSERT: completion raw bytes preserved: true
-// ASSERT: eof: true
+// ASSERT: scan line size=31
+// ASSERT: scan completion size=2
+// ASSERT: scan completion raw bytes preserved: true
+// ASSERT: scan eof: true
 
 /*
  * Test description: deprecated Console.stdIn.readUntil(r'¢') reuses the buffered 0xa2 byte

@@ -9,11 +9,11 @@
 // EXEC: %compiler %cmp_opt %stdx-package -o %output %f
 // (Unix) RUN-EXEC-PIPE-0: printf '\200\n\200\r\n' | %run %run_opt %output %run_args 2>&1 | compare %f
 // (Windows) RUN-EXEC-PIPE-0: python -c "import sys; sys.stdout.buffer.write(b'\x80\n\x80\r\n')" | %run %run_opt %output %run_args 2>&1 | compare %f
-// ASSERT: lf size=1
-// ASSERT: lf raw bytes preserved: true
-// ASSERT: crlf size=1
-// ASSERT: crlf raw bytes preserved: true
-// ASSERT: eof: true
+// ASSERT: scan lf size=1
+// ASSERT: scan lf raw bytes preserved: true
+// ASSERT: scan crlf size=1
+// ASSERT: scan crlf raw bytes preserved: true
+// ASSERT: scan eof: true
 
 /*
  * Test description: the deprecated Console.stdIn.readln() strips trailing line endings from
