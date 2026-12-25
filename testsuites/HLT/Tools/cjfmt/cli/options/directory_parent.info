@@ -1,0 +1,25 @@
+/*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2026. All rights reserved.
+ * This source file is part of the Cangjie project, licensed under Apache-2.0
+ * with Runtime Library Exception.
+ *
+ * See https://cangjie-lang.cn/pages/LICENSE for license information.
+ */
+
+// LEVEL: 0
+// DEPENDENCE: cli_main_input.cj
+// EXEC: %mkdir src/sub/nested
+// EXEC: %mkdir out/src
+// EXEC: %mkdir outside
+// EXEC: %mkdir expected
+// EXEC: %cp cli_main_input.cj src/sub/main.cj
+// EXEC: %cp cli_main_input.cj src/sub/nested/main.cj
+// EXEC: %cp cli_main_input.cj outside/main.cj
+// EXEC: %cp cli_main_input.cj expected/main.cj
+// (Windows) EXEC: mklink /J out/src/sub outside
+// (not Windows) EXEC: ln -s ../../outside out/src/sub
+// EXEC-PIPE-1: %cjfmt -d src -o out 2>&1 | compare %f
+// ASSERT: scan Cannot safely open output file
+// EXEC: %diff -r expected outside
+// EXEC: %diff cli_main_input.cj src/sub/main.cj
+// EXEC: %diff cli_main_input.cj src/sub/nested/main.cj

@@ -1,0 +1,31 @@
+/*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2026. All rights reserved.
+ * This source file is part of the Cangjie project, licensed under Apache-2.0
+ * with Runtime Library Exception.
+ *
+ * See https://cangjie-lang.cn/pages/LICENSE for license information.
+ */
+
+// LEVEL: 0
+// DEPENDENCE: cli_main_input.cj
+// EXEC: %mkdir src/sub
+// EXEC: %mkdir out/src/sub
+// EXEC: %mkdir outside
+// EXEC: %cp cli_main_input.cj src/sub/main.cj
+// EXEC: %cp cli_main_input.cj outside/main.cj
+// (Windows) EXEC: mklink /H out/src/sub/main.cj outside/main.cj
+// (not Windows) EXEC: ln outside/main.cj out/src/sub/main.cj
+// EXEC-PIPE-1: %cjfmt -d src -o out 2>&1 | compare %f
+// ASSERT: scan Cannot safely open output file
+// EXEC: %diff cli_main_input.cj outside/main.cj
+// EXEC: %diff cli_main_input.cj src/sub/main.cj
+// (not Windows) EXEC: %rm out/src/sub/main.cj
+// (not Windows) EXEC: ln -s ../../../outside/main.cj out/src/sub/main.cj
+// (not Windows) EXEC-1: %cjfmt -d src -o out
+// (not Windows) EXEC: %diff cli_main_input.cj outside/main.cj
+// (not Windows) EXEC: %diff cli_main_input.cj src/sub/main.cj
+// (not Windows) EXEC: %rm out/src/sub/main.cj
+// (not Windows) EXEC: mkfifo out/src/sub/main.cj
+// (not Windows) EXEC-1: %cjfmt -d src -o out
+// (not Windows) EXEC: test -p out/src/sub/main.cj
+// (not Windows) EXEC: %diff cli_main_input.cj src/sub/main.cj

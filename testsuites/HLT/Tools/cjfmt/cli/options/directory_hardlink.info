@@ -1,0 +1,22 @@
+/*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2026. All rights reserved.
+ * This source file is part of the Cangjie project, licensed under Apache-2.0
+ * with Runtime Library Exception.
+ *
+ * See https://cangjie-lang.cn/pages/LICENSE for license information.
+ */
+
+// LEVEL: 0
+// DEPENDENCE: cli_main_input.cj cli_main_expected.cj
+// EXEC: %mkdir src/sub
+// EXEC: %mkdir outside
+// EXEC: %cp cli_main_input.cj src/sub/main.cj
+// EXEC: %cp cli_main_input.cj outside/other.cj
+// (Windows) EXEC: mklink /H src/hard.cj outside/other.cj
+// (not Windows) EXEC: ln outside/other.cj src/hard.cj
+// EXEC-PIPE-1: %cjfmt -d src -o out 2>&1 | compare %f
+// ASSERT: scan Cannot safely open source file
+// EXEC: %diff --strip-trailing-cr cli_main_expected.cj out/src/sub/main.cj
+// EXEC-PIPE-1: %cjfmt -d src 2>&1 | compare %f
+// EXEC: %diff --strip-trailing-cr cli_main_expected.cj src/sub/main.cj
+// EXEC: %diff cli_main_input.cj outside/other.cj

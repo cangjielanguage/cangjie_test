@@ -1,0 +1,24 @@
+/*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2026. All rights reserved.
+ * This source file is part of the Cangjie project, licensed under Apache-2.0
+ * with Runtime Library Exception.
+ *
+ * See https://cangjie-lang.cn/pages/LICENSE for license information.
+ */
+
+// LEVEL: 0
+// DEPENDENCE: cli_main_input.cj
+// DEPENDENCE: cli_main_expected.cj
+// EXEC: mkdir src
+// EXEC: mkdir src/sub
+// EXEC: mkdir src/sub/inner
+// EXEC: %cp cli_main_input.cj src/sub/a.cj
+// EXEC: %cp cli_main_input.cj src/sub/b.cj
+// EXEC: %cp cli_main_input.cj src/sub/inner/a.cj
+// EXEC: %cp cli_main_input.cj src/sub/z.cj
+// EXEC: %cjfmt -d src -o out
+// EXEC: %diff --strip-trailing-cr cli_main_expected.cj out/src/sub/a.cj
+// EXEC: %diff --strip-trailing-cr cli_main_expected.cj out/src/sub/b.cj
+// EXEC: %diff --strip-trailing-cr cli_main_expected.cj out/src/sub/inner/a.cj
+// EXEC: %diff --strip-trailing-cr cli_main_expected.cj out/src/sub/z.cj
+// EXEC: %diff cli_main_input.cj src/sub/a.cj
