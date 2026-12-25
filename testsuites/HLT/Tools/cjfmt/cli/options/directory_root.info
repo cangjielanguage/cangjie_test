@@ -21,3 +21,4 @@
 // EXEC-1: %cjfmt -d alias/sub
 // EXEC-1: %cjfmt -d src -o alias/nested
 // EXEC: %diff -r expected outside
+// EXEC: %diff cli_main_input.cj src/sub/main.cj

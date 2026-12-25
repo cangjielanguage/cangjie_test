@@ -20,3 +20,5 @@
 // (not Windows) EXEC: ln -s ../../outside out/src/sub
 // EXEC-1: %cjfmt -d src -o out
 // EXEC: %diff -r expected outside
+// EXEC: %diff cli_main_input.cj src/sub/main.cj
+// EXEC: %diff cli_main_input.cj src/sub/nested/main.cj
