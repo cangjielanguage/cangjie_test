@@ -1,0 +1,18 @@
+/*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2026. All rights reserved.
+ * This source file is part of the Cangjie project, licensed under Apache-2.0
+ * with Runtime Library Exception.
+ *
+ * See https://cangjie-lang.cn/pages/LICENSE for license information.
+ */
+
+// LEVEL: 0
+// DEPENDENCE: cli_main_input.cj
+// DEPENDENCE: cli_main_expected.cj
+// DEPENDENCE: directory_checks.py
+// EXEC: %python directory_checks.py input
+// EXEC: %cjfmt -d src -o out
+// EXEC: %python directory_checks.py check_output
+// EXEC: %cjfmt -d src
+// EXEC: %diff --strip-trailing-cr cli_main_expected.cj src/sub/main.cj
+// EXEC: %python directory_checks.py check
