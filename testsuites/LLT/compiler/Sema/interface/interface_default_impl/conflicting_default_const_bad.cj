@@ -26,8 +26,20 @@ class MissingWithRequirement <: I1 & I2 & Requirement {}
 const func callF<T>(t: T): Int64 where T <: I1 { t.f() }
 const result = callF<C>(C())
 
+interface J { func f(): Int64 { 5 } }
+interface R { const func f(): Int64 }
+interface Z { const func f(): Int64 { 6 } }
+class HiddenDefault <: I2 & R & Z {}
+class HiddenConflict <: I2 & J & R & Z {}
+
+interface Bound {}
+interface Narrow { func g<T>(x: T): Int64 where T <: Bound { 1 } }
+interface Required { func g<T>(x: T): Int64 }
+interface Wide { func g<T>(x: T): Int64 { 2 } }
+class HiddenGeneric <: Narrow & Required & Wide {}
+
 main() {}
 
 // ASSERT: scan-2 "DiagKind": "sema_inherit_member_kind_inconsistent",
-// ASSERT: scan-2 "DiagKind": "sema_interface_member_must_be_implemented",
-// ASSERT: scan "Errors": 4,
+// ASSERT: scan-5 "DiagKind": "sema_interface_member_must_be_implemented",
+// ASSERT: scan "Errors": 7,

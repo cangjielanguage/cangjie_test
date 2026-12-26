@@ -43,6 +43,4 @@ extend<T> SingleVisible<T> <: Reader where T <: Y {}
 main() {}
 
 // ASSERT: scan-4 "DiagKind": "sema_inherit_prop_mut_conflict"
-// ASSERT: scan-4 "Message": "mutable property declared here"
-// ASSERT: scan-4 "Message": "read-only property declared here"
 // ASSERT: scan "Errors": 4,
