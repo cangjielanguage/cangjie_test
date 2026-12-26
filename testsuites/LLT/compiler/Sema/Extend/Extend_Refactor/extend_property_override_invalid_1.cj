@@ -29,16 +29,10 @@ main() {
 }
 
 /* SCAN
-error: cannot override property 'foo' in extend of supertype
+error: extend member 'foo' is not allowed to shadow members of 'extend C2'
   ==> extend_property_override_invalid_1.cj:20:17:
    | 
 20 |     public prop foo: Int64 {
-   |                 ^^^ 
-   | 
-note: overridden definition of 'foo' is here
-  ==> extend_property_override_invalid_1.cj:12:17:
-   | 
-12 |     public prop foo: Int64 {
    |                 ^^^ 
    | 
 
