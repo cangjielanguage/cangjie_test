@@ -11,7 +11,7 @@
 // DEPENDENCE: ../sample
 // EXEC: %copy sample/v1_all_tags.data .
 // EXEC: %cjprof heap -i v1_all_tags.data 2>&1 | compare %f
-// ASSERT: scan default::::Node
+// ASSERT: scan default::Node
 // ASSERT: scan RawArray<DWord>[]
 // ASSERT: scan RawArray<Word>[]
 // ASSERT: scan RawArray<Byte>[]
