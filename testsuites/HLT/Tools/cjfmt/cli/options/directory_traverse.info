@@ -18,3 +18,10 @@
 // (not Windows) EXEC: %chmod 700 parent out
 // (not Windows) EXEC: %diff --strip-trailing-cr cli_main_expected.cj out/src/sub/main.cj
 // (not Windows) EXEC: %diff cli_main_input.cj parent/src/sub/main.cj
+// (not Windows) EXEC: %cp cli_main_input.cj parent/main.cj
+// (not Windows) EXEC: %chmod 100 parent/src
+// (not Windows) EXEC: if [ ! -r parent/src ]; then %cjfmt -d parent; test $? -eq 1; fi
+// (not Windows) EXEC: if [ ! -r parent/src ]; then %cjfmt -d parent -o new; test $? -eq 1; fi
+// (not Windows) EXEC: %chmod 700 parent/src
+// (not Windows) EXEC: %diff cli_main_input.cj parent/main.cj
+// (not Windows) EXEC: test ! -e new
