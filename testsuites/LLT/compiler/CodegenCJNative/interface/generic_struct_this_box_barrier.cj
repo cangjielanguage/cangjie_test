@@ -13,6 +13,8 @@
 // ASSERT: regex define [^\n]*GenPairIG_E7boxSelfHv\([^\n]*\{\n[^}]*call void @llvm\.cj\.gcread\.generic\(
 // ASSERT: regex define [^\n]*GenPairIG_E4save[^\n(]*\$withoutTI[^\n]*\{\n[^}]*call void @llvm\.cj\.gcwrite\.generic\.payload\(
 // ASSERT: regex define [^\n]*GenPairIG_E4save[^\n$(]*\([^\n]*\{\n[^}]*call void @llvm\.cj\.gcread\.generic\(
+// ASSERT: regex define [^\n]*GenPairIG_E4pass[^\n(]*\$withoutTI[^\n]*\{\n[^}]*call void @llvm\.cj\.gcwrite\.generic\.payload\(
+// ASSERT: regex-not define [^\n]*GenPairIG_E4pass[^\n(]*\$withoutTI[^\n]*\{\n[^}]*llvm\.memcpy
 // RUN-EXEC: %run %run_opt %output %run_args
 
 class Ref {
@@ -33,8 +35,11 @@ struct GenPair<T> <: IBoxed {
     }
     public func getTag(): Int64 { this.r.v }
     public func save(dst: Holder<T>) { dst.item = this }
+    public func pass(): Unit { sink<GenPair<T>>(this) }
     public func boxSelf(): IBoxed { this }
 }
+
+func sink<U>(x: U): Unit { let _ = x }
 
 class Holder<T> {
     public var item: GenPair<T>
@@ -45,6 +50,7 @@ main(): Int64 {
     let pair = GenPair<Ref>(Ref(42), Ref(7))
     let dst = Holder<Ref>(GenPair<Ref>(Ref(0), Ref(0)))
     pair.save(dst)
+    pair.pass()
     if (dst.item.r.v != 42 || dst.item.t.v != 7) {
         return 1
     }
