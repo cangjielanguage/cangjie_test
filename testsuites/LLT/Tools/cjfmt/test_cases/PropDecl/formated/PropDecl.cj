@@ -28,6 +28,18 @@ class TestClassProp <: TestInterfaceProp {
             return 0
         }
     }
+
+    var _v: Int64 = 0
+    public mut prop v: Int64 {
+        // Write
+        set(val) {
+            _v = val
+        } // End write
+        // Read
+        get() {
+            _v
+        } // End read
+    }
 }
 
 class Base {
