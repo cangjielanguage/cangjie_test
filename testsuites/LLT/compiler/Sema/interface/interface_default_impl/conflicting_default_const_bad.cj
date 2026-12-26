@@ -4,7 +4,7 @@
 //
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
-// EXEC-PIPE-1: %compiler %diag_json -Woff all %f 2>&1 | compare %f
+// EXEC-PIPE-1: %compiler %diag_json --error-count-limit=all -Woff all %f 2>&1 | compare %f
 
 interface I1 { const func f(): Int64 { 1 } }
 interface I2 { func f(): Int64 { 2 } }
@@ -32,14 +32,25 @@ interface Z { const func f(): Int64 { 6 } }
 class HiddenDefault <: I2 & R & Z {}
 class HiddenConflict <: I2 & J & R & Z {}
 
+interface K <: I2 & R {}
+interface Later <: K {}
+
+class HiddenThroughInterface <: K & Z {}
+class HiddenInReverseOrder <: I1 & K {}
+class HiddenThroughTwoLevels <: Later & Z {}
+
 interface Bound {}
 interface Narrow { func g<T>(x: T): Int64 where T <: Bound { 1 } }
 interface Required { func g<T>(x: T): Int64 }
 interface Wide { func g<T>(x: T): Int64 { 2 } }
 class HiddenGeneric <: Narrow & Required & Wide {}
 
+interface GenericRequirement <: Narrow & Required {}
+
+class HiddenGenericThroughInterface <: GenericRequirement & Wide {}
+
 main() {}
 
 // ASSERT: scan-2 "DiagKind": "sema_inherit_member_kind_inconsistent",
-// ASSERT: scan-5 "DiagKind": "sema_interface_member_must_be_implemented",
-// ASSERT: scan "Errors": 7,
+// ASSERT: scan-9 "DiagKind": "sema_interface_member_must_be_implemented",
+// ASSERT: scan "Errors": 11,

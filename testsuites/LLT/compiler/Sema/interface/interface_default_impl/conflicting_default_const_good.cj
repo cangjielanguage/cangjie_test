@@ -25,4 +25,29 @@ const func callF<T>(t: T): Int64 where T <: I1 { t.f() }
 const result = callF<C>(C())
 const other = callF<WithRequirement>(WithRequirement())
 
-main(): Int64 { if (result == 3 && other == 4) { 0 } else { 1 } }
+interface K <: I2 & Requirement {
+    const func f(): Int64 {
+        7
+    }
+}
+
+class ResolvedByInterface <: K {}
+
+interface Hidden <: I2 & Requirement {}
+
+class ResolvedByClass <: Hidden & I1 {
+    public const init() {}
+    public const func f(): Int64 {
+        8
+    }
+}
+
+main(): Int64 {
+    let a: I2 = ResolvedByInterface()
+    let b: I2 = ResolvedByClass()
+    if (result == 3 && other == 4 && a.f() == 7 && b.f() == 8) {
+        0
+    } else {
+        1
+    }
+}
