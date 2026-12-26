@@ -15,6 +15,13 @@ import tempfile
 INJECTION_STEM = "a { } public let audit_marker = 1; enum B"
 EXPECTED_ENUM = "AutoGenType0Ina_____public_let_audit_marker___1__enum_B"
 
+# Issue #981 / PR #1474 review residual: with --lib and no --module-name the
+# package name is derived from the parent directory plus the .d.ts file name.
+# A semicolon payload in the file name must not break out of the package
+# declaration, and an ordinary hyphen must still yield a legal package name.
+MALICIOUS_PACKAGE_STEM = "a; public let audit_marker = 1; let b=1"
+HYPHEN_PACKAGE_STEM = "my-file"
+
 UNION_JSON = {
     "info": {},
     "type": [],
@@ -355,6 +362,72 @@ def test_lib_module_name_escape(hle):
             raise RuntimeError("expected escaped interpolation marker in generated module name")
 
 
+def collect_all_cj(root):
+    # Unlike collect_cj, helper .cj files are kept: their package declarations
+    # come from the same derived module name and must be checked as well.
+    contents = []
+    for dirpath, _, filenames in os.walk(root):
+        for name in filenames:
+            if name.endswith(".cj"):
+                path = os.path.join(dirpath, name)
+                with open(path, "r", encoding="utf-8", errors="replace") as f:
+                    contents.append((path, f.read()))
+    if not contents:
+        raise RuntimeError("no generated .cj file found under {}".format(root))
+    return contents
+
+
+def assert_legal_package_lines(contents):
+    # The package declaration must be a full legal line: payload text after the
+    # package name (e.g. "; public let audit_marker = 1") fails the match, and
+    # the marker must never survive as a standalone declaration on another line.
+    for path, text in contents:
+        package_lines = []
+        residue = []
+        for line in text.splitlines():
+            if line.strip().startswith("package"):
+                package_lines.append(line)
+                if not re.fullmatch(r"package \w+(\.\w+)*\s*", line.strip()):
+                    raise RuntimeError(
+                        "illegal package declaration in {}: {}".format(path, line.strip()))
+            else:
+                residue.append(line)
+        if not package_lines:
+            raise RuntimeError("no package declaration found in {}".format(path))
+        if re.search(r"\blet audit_marker\b", "\n".join(residue)):
+            raise RuntimeError(
+                "injected audit_marker declaration outside package line in {}".format(path))
+
+
+def run_lib_derived_package_case(hle, stem):
+    with tempfile.TemporaryDirectory() as workdir:
+        input_dir = os.path.join(workdir, "in")
+        output_dir = os.path.join(workdir, "out")
+        json_dir = os.path.join(output_dir, "json", "arkts")
+        os.makedirs(input_dir)
+        os.makedirs(json_dir)
+
+        ark_file_name = stem + ".d.ts"
+        dts_path = os.path.join(input_dir, ark_file_name)
+        write_dts(dts_path)
+        write_json(os.path.join(json_dir, json_name_for(ark_file_name)), UNION_JSON)
+
+        noop_js = os.path.join(workdir, "noop.js")
+        with open(noop_js, "w", encoding="utf-8") as f:
+            f.write("")
+
+        # --lib without --module-name: hle must sanitize the directory/file
+        # name into a legal Cangjie package name in every generated .cj,
+        # including the three helper files.
+        run_hle(hle, ["--lib", "-i", dts_path, "-o", output_dir, "-j", noop_js])
+        assert_legal_package_lines(collect_all_cj(output_dir))
+
+
+def test_lib_package_name_from_filename(hle):
+    run_lib_derived_package_case(hle, MALICIOUS_PACKAGE_STEM)
+    run_lib_derived_package_case(hle, HYPHEN_PACKAGE_STEM)
+
+
 def main():
     hle = find_hle()
     checks = [
@@ -367,6 +440,7 @@ def main():
         ("posix boundary filename", test_posix_boundary_filename),
         ("Unicode filenames stay distinct", test_unicode_filenames_stay_distinct),
         ("--lib module name escaping", test_lib_module_name_escape),
+        ("--lib package name from filename", test_lib_package_name_from_filename),
     ]
     union_content = ""
     for name, check in checks:
