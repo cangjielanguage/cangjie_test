@@ -1,0 +1,12 @@
+// Copyright (c) Huawei Technologies Co., Ltd. 2026. All rights reserved.
+// This source file is part of the Cangjie project, licensed under Apache-2.0
+// with Runtime Library Exception.
+//
+// See https://cangjie-lang.cn/pages/LICENSE for license information.
+
+// DEPENDENCE: ../%n
+// EXEC: cd %n && %cjpm build
+// EXEC: cd %n && %cat cjpm.lock | compare %f
+// ASSERT: scan version = 1
+// ASSERT: scan-not old_helper
+// ASSERT: scan-not [scripts]
