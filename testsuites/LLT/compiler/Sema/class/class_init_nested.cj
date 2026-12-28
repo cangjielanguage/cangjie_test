@@ -4,7 +4,10 @@
 //
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
-// EXEC:%frontendCompiler %typecheck %f
+// EXEC-PIPE-1: %frontendCompiler %typecheck %cmp_opt %f 2>&1 | compare %f
+// ASSERT: scan error: recursive constructor calling detected
+// ASSERT: scan this.plus(this, this)
+// ASSERT: scan return Test(left.a + right.a)
 
 class Test {
     public var a: Int32 = 1
@@ -41,5 +44,3 @@ func run(): Int64 {
 main(): Int64 {
     return run()
 }
-
-// ASSERT: regex-not .

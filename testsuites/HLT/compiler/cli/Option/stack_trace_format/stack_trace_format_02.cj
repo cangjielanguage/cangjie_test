@@ -13,6 +13,11 @@
 // ASSERT: scan-not at default.A
 // ASSERT: scan-not at default.B
 
+import std.runtime.blackBox
+
+// Keep a finite recursion limit well beyond the runtime stack limit.
+var remaining = 1_000_000
+
 class A<T> {
     init() {
         B<Int64>.test()
@@ -21,7 +26,13 @@ class A<T> {
 
 class B<T> {
     init() {
-        var a = A<Int64>()
+        // Larger frames trigger a real overflow without millions of tiny frames.
+        let padding = VArray<Int64, $2048>(repeat: 0)
+        if (remaining > 0) {
+            remaining--
+            let a = A<Int64>()
+        }
+        blackBox(padding)
     }
 
     static func test() {
