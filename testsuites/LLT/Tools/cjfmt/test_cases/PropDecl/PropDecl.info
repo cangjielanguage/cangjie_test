@@ -5,5 +5,7 @@
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
 // DEPENDENCE: ../%n
+// EXEC: cjfmt -f %n/formated/PropDecl.cj -l 35:37 -o %n/region.cj %tonull
+// EXEC: %diff %n/formated/PropDecl.cj %n/region.cj
 // EXEC: cd %n/uilang && cjfmt -f ./PropDecl.cj %tonull
 // EXEC: %diff %n/formated/PropDecl.cj %n/uilang/PropDecl.cj
