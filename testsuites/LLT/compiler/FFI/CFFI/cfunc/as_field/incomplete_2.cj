@@ -1,4 +1,14 @@
-// ERRCHECK: %compiler %cmp_opt %f -o %output
+// Copyright (c) Huawei Technologies Co., Ltd. 2025. All rights reserved.
+// This source file is part of the Cangjie project, licensed under Apache-2.0
+// with Runtime Library Exception.
+//
+// See https://cangjie-lang.cn/pages/LICENSE for license information.
+
+// EXEC: %compiler %cmp_opt %f -o %output
+// EXEC: %run %output | compare %f
+// ASSERT: scan default impl in A, a.n = 0
+// ASSERT: scan f in main(), a.n = 1
+// ASSERT: scan foo(), a.n = 2
 
 var cnt = 0
 
@@ -41,31 +51,3 @@ unsafe main() {
     a = a.f()
     0
 }
-
-/* SCAN
-error: recursive constructor calling detected
- ==> incomplete_2.cj:9:17:
-  | 
-9 |         var a = A()
-  |                 ^ 
-  | 
-note: depends on
- ==> incomplete_2.cj:6:8:
-  | 
-6 | struct A {
-  |        ^ 
-  | 
-note: depends on
- ==> incomplete_2.cj:9:17:
-  | 
-9 |         var a = A()
-  |                 ^ 
-  | 
-
-1 error generated, 1 error printed.
-*/
-// Copyright (c) Huawei Technologies Co., Ltd. 2025. All rights reserved.
-// This source file is part of the Cangjie project, licensed under Apache-2.0
-// with Runtime Library Exception.
-//
-// See https://cangjie-lang.cn/pages/LICENSE for license information.
