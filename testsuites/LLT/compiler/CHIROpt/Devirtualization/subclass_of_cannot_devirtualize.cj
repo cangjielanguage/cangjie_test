@@ -7,7 +7,7 @@
 // LEVEL: 0
 // DEPENDENCE: ../pick_defination.py
 // EXEC: %compiler %cmp_opt %enableDevirtualization %dumpCHIRDebug -Woff all %n.cj
-// Negative: A-typed parameter in bar stays Invoke even when runtime value is B.
+// The abstract A receiver has one concrete implementation, B.foo.
 // EXEC: %python pick_defination.py test0_CHIR/[0-9]*_Devirtualization.chirtxt "Func @_CN5test03barHCNY_1AE" | compare %f
 // RUN-EXEC-PIPE-0: %run main
 // ASSERT: scan-not Invoke(Class-_CN5test01AE&->@_CN5test01A3fooHv

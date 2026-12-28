@@ -5,7 +5,7 @@
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
 // LEVEL: 0
-// Negative: I1-typed parameter stays Invoke when class also overrides f1.
+// Two concrete receivers provide different implementations, so Test must retain Invoke.
 // DEPENDENCE: ../pick_defination.py
 // EXEC: %compiler %cmp_opt %enableDevirtualization %dumpCHIRDebug -Woff all %n.cj
 // EXEC: %python pick_defination.py default_CHIR/[0-9]*_Devirtualization.chirtxt "Func @_CN7defaultU00000000vsnHV4TestHCNY_2I1E" | compare %f
@@ -37,10 +37,13 @@ private open class A1 <: A & I1 {
     }
 }
 
+// This concrete receiver uses I2.f1, while A1 uses its own override.
+private class A2 <: I2 {}
+
 private func Test(i1: I1): Int64 {
     i1.f1(1)
 }
 
 main() {
-    Test(A1()) - 0
+    Test(A1()) + Test(A2()) - 2
 }

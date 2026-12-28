@@ -5,13 +5,13 @@
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
 // LEVEL: 0
-// Negative: I1-typed parameter stays Invoke when only subclass B overrides i1.
+// The private interface has one concrete implementation, B.i1.
 // DEPENDENCE: ../pick_defination.py
 // EXEC: %compiler %cmp_opt %enableDevirtualization %dumpCHIRDebug -Woff all %n.cj
 // EXEC: %python pick_defination.py default_CHIR/[0-9]*_Devirtualization.chirtxt "Func @_CN7defaultU00000003LcO9s4TestHCNY_2I1E" | compare %f
 // RUN-EXEC-PIPE-0: %run main
-// ASSERT: scan Invoke(Class-_CN7defaultU00000003LcO9s2I1E&->@_CN7defaultU00000003LcO9s2I12i1Hl
-// ASSERT: scan-not Apply(Class-_CN7defaultU00000003LcO9s2I1E&->@_CN7defaultU00000003LcO9s2I12i1Hl
+// ASSERT: scan Apply(Class-_CN7defaultU00000003LcO9s1BE&->@_CN7defaultU00000003LcO9s1B2i1Hl
+// ASSERT: scan-not Invoke(
 
 private interface I1 {
     func i1(a: Int64): Int64 {
