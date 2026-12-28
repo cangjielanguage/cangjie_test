@@ -21,6 +21,9 @@ CJNATIVE/target/bin_dependencies
 CJNATIVE/test/unittest
 
 [EXCLUDE-TEST-CASE]
+# cmd.exe removes empty variables. These tests require POSIX export and path separators.
+CJNATIVE/run/run_empty_env
+CJNATIVE/run/run_profile_library_path
 # 交叉编译用例仅用于本地验证
 CJNATIVE/target/cross_compile
 CJNATIVE/cross_compile
