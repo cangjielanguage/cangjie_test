@@ -16,7 +16,7 @@ class Holder {
 
 func impure(): Holder {
     println("IMPURE")
-    Holder(S())
+    Holder(S(0))
 }
 
 struct S {
@@ -33,6 +33,9 @@ struct S {
         let f = {=> impure().s.x = 1}
         f()
     }
+
+    // Construct the impure receiver without re-entering the const initializer.
+    init(_: Int64) {}
 }
 
 const c = S()
