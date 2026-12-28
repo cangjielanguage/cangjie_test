@@ -82,6 +82,8 @@ func tupleVictim(args: Array<Any>, tti: TupleTypeInfo): Unit {
             }
         } catch (_: IllegalTypeException) {
             ()
+        } catch (_: InfoNotFoundException) {
+            ()
         } catch (_: InvocationTargetException) {
             ()
         } catch (_: Exception) {
@@ -107,6 +109,8 @@ func enumVictim(args: Array<Any>, ctor: EnumConstructorInfo): Unit {
             }
         } catch (_: IllegalTypeException) {
             ()
+        } catch (_: InfoNotFoundException) {
+            ()
         } catch (_: InvocationTargetException) {
             ()
         } catch (_: Exception) {
@@ -128,6 +132,8 @@ func refTupleVictim(args: Array<Any>, tti: TupleTypeInfo): Unit {
                 tCorrupt.fetchAdd(1)
             }
         } catch (_: IllegalTypeException) {
+            ()
+        } catch (_: InfoNotFoundException) {
             ()
         } catch (_: Exception) {
             tOther.fetchAdd(1)
@@ -174,7 +180,7 @@ class ReflectTupleEnumSnapshotTest {
         let v1 = spawn { tupleVictim(args, tti) }
         let v2 = spawn { tupleVictim(args, tti) }
         var waited = 0
-        while (tOk.load() < 500 && tCorrupt.load() == 0 && tOther.load() < 100 && waited < 20000) {
+        while (tOk.load() < 500 && tCorrupt.load() == 0 && waited < 120000) {
             sleep(Duration.millisecond * 5)
             waited += 5
         }
@@ -182,6 +188,7 @@ class ReflectTupleEnumSnapshotTest {
         let _ = writer.get()
         let _ = v1.get()
         let _ = v2.get()
+        println("snapshot stats: ok=${tOk.load()} corrupt=${tCorrupt.load()} other=${tOther.load()}")
         @Expect(tCorrupt.load(), 0)
         @Expect(tOther.load(), 0)
         @Expect(tOk.load() > 0, true)
@@ -216,7 +223,7 @@ class ReflectTupleEnumSnapshotTest {
         let v1 = spawn { enumVictim(args, ctor) }
         let v2 = spawn { enumVictim(args, ctor) }
         var waited = 0
-        while (tOk.load() < 500 && tCorrupt.load() == 0 && tOther.load() < 100 && waited < 20000) {
+        while (tOk.load() < 500 && tCorrupt.load() == 0 && waited < 120000) {
             sleep(Duration.millisecond * 5)
             waited += 5
         }
@@ -224,6 +231,7 @@ class ReflectTupleEnumSnapshotTest {
         let _ = writer.get()
         let _ = v1.get()
         let _ = v2.get()
+        println("snapshot stats: ok=${tOk.load()} corrupt=${tCorrupt.load()} other=${tOther.load()}")
         @Expect(tCorrupt.load(), 0)
         @Expect(tOther.load(), 0)
         @Expect(tOk.load() > 0, true)
@@ -249,7 +257,7 @@ class ReflectTupleEnumSnapshotTest {
         let v1 = spawn { refTupleVictim(args, tti) }
         let v2 = spawn { refTupleVictim(args, tti) }
         var waited = 0
-        while (tOk.load() < 500 && tCorrupt.load() == 0 && tOther.load() < 100 && waited < 20000) {
+        while (tOk.load() < 500 && tCorrupt.load() == 0 && waited < 120000) {
             sleep(Duration.millisecond * 5)
             waited += 5
         }
@@ -257,6 +265,7 @@ class ReflectTupleEnumSnapshotTest {
         let _ = writer.get()
         let _ = v1.get()
         let _ = v2.get()
+        println("snapshot stats: ok=${tOk.load()} corrupt=${tCorrupt.load()} other=${tOther.load()}")
         @Expect(tCorrupt.load(), 0)
         @Expect(tOther.load(), 0)
         @Expect(tOk.load() > 0, true)

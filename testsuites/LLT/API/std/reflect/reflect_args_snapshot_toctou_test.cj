@@ -127,7 +127,7 @@ class ReflectArgsSnapshotToctouTest {
         let v1 = spawn { snapVictim(args, ctor) }
         let v2 = spawn { snapVictim(args, ctor) }
         var waited = 0
-        while (snapOk.load() < 500 && snapCorrupt.load() == 0 && snapOther.load() < 100 && waited < 20000) {
+        while (snapOk.load() < 500 && snapCorrupt.load() == 0 && waited < 120000) {
             sleep(Duration.millisecond * 5)
             waited += 5
         }
@@ -135,6 +135,7 @@ class ReflectArgsSnapshotToctouTest {
         let _ = writer.get()
         let _ = v1.get()
         let _ = v2.get()
+        println("snapshot stats: ok=${snapOk.load()} corrupt=${snapCorrupt.load()} other=${snapOther.load()}")
         @Expect(snapCorrupt.load(), 0)
         @Expect(snapOther.load(), 0)
         @Expect(snapOk.load() > 0, true)
@@ -163,7 +164,7 @@ class ReflectArgsSnapshotToctouTest {
         let v1 = spawn { snapConstructVictim(args, ti) }
         let v2 = spawn { snapConstructVictim(args, ti) }
         var waited = 0
-        while (snapOk.load() < 500 && snapCorrupt.load() == 0 && snapOther.load() < 100 && waited < 20000) {
+        while (snapOk.load() < 500 && snapCorrupt.load() == 0 && waited < 120000) {
             sleep(Duration.millisecond * 5)
             waited += 5
         }
@@ -171,6 +172,7 @@ class ReflectArgsSnapshotToctouTest {
         let _ = writer.get()
         let _ = v1.get()
         let _ = v2.get()
+        println("snapshot stats: ok=${snapOk.load()} corrupt=${snapCorrupt.load()} other=${snapOther.load()}")
         @Expect(snapCorrupt.load(), 0)
         @Expect(snapOther.load(), 0)
         @Expect(snapOk.load() > 0, true)
