@@ -50,8 +50,10 @@ public class Test_IPv6Address_Assertion {
     @TestCase
     func case_assertLessEqual_01(): Unit {
         let arr = Array<Byte>(16, repeat: 0u8)
+        // Bytes equal: ordered by scope-id (unspecified zone first), keeping
+        // a<=b && b<=a consistent with a==b.
         @Expect(IPv6Address(arr, scopeId: 0) <= IPv6Address(arr, scopeId: 1))
-        @Expect(IPv6Address(arr, scopeId: 1) <= IPv6Address(arr, scopeId: 0))
+        @Expect(IPv6Address(arr, scopeId: 1) <= IPv6Address(arr, scopeId: 0), false)
         let arr1 = Array<Byte>(16, repeat: 0u8)
         arr1[15] = 1
         @Expect(IPv6Address(arr, scopeId: 0) <= IPv6Address(arr1, scopeId: 0))
