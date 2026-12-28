@@ -18,6 +18,5 @@ main() {
     return A().f() - 42
 }
 
-// ASSERT: scan-3 "DiagKind": "parse_expected_name",
-// ASSERT: scan-1 "DiagKind": "parse_finalizer_can_not_accept_any_parameter",
-// ASSERT: scan "Errors": 4,
+// ASSERT: scan-3 "DiagKind": "parse_local_mode_disabled",
+// ASSERT: scan "Errors": 3,
