@@ -119,19 +119,13 @@ class TestIteratorAdversarial {
     }
 
     @TestCase
-    func hashMapIteratorRemoveBeforeNextThrows(): Unit {
+    func hashMapIteratorRemoveBeforeNextReturnsNone(): Unit {
         let m2 = HashMap<Int64, Int64>()
         for (i in 0..5) {
             m2.add(i, i)
         }
         let mit2 = m2.iterator()
-        var threw = false
-        try {
-            let _ = mit2.remove()
-        } catch (e: IllegalStateException) {
-            threw = true
-        }
-        @Assert(threw)
+        @Expect(mit2.remove().isNone(), true)
         @Expect(m2.size, 5)
     }
 

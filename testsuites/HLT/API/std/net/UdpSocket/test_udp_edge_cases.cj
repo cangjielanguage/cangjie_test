@@ -83,17 +83,15 @@ public class Test_UDPEdgeCases {
         client.bind()
         client.connect(IPSocketAddress("127.0.0.1", UInt16(portA.load())))
         client.send("first".toArray())
-        var reconnectThrows = false
+        var reconnectThrew = false
         try {
             client.connect(IPSocketAddress("127.0.0.1", UInt16(portB.load())))
         } catch (e: SocketException) {
-            reconnectThrows = true
+            reconnectThrew = true
         }
-        @Expect(!reconnectThrows)
-        if (reconnectThrows) {
-            client.disconnect()
-            client.connect(IPSocketAddress("127.0.0.1", UInt16(portB.load())))
-        }
+        @Expect(reconnectThrew)
+        client.disconnect()
+        client.connect(IPSocketAddress("127.0.0.1", UInt16(portB.load())))
         client.send("second".toArray())
         done.waitUntilZero()
         taskA.get()

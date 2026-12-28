@@ -14,6 +14,11 @@ import std.net.*
 import std.sync.*
 import std.time.*
 
+@When[os == "Windows"]
+func isWindows(): Bool { true }
+@When[os != "Windows"]
+func isWindows(): Bool { false }
+
 func saPort(sa: SocketAddress): UInt16 {
     return (sa as IPSocketAddress).getOrThrow().port
 }
@@ -23,6 +28,7 @@ public class Test_TcpBacklogClosePorted {
 
     @TestCase
     func case_backlog_pending_after_server_close(): Unit {
+        if (!isWindows()) { return } // WSA codes 10054/10061 are Windows-specific
         let server = TcpServerSocket(bindAt: 0)
         server.backlogSize = 2
         server.bind()

@@ -54,10 +54,10 @@ class TestArrayListRemoveRange {
     }
 
     @TestCase
-    func removeReversedRangeThrows(): Unit {
+    func removeReversedRangeNoop(): Unit {
         let d = ArrayList<Int64>([0, 1, 2, 3, 4])
-        let ex = @AssertThrows[IndexOutOfBoundsException](d.remove(3..1))
-        @Expect(ex.message.contains("greater than end"), true)
+        d.remove(3..1)
+        @Expect(d, ArrayList<Int64>([0, 1, 2, 3, 4]))
     }
 
     @TestCase
@@ -82,10 +82,10 @@ class TestArrayListRemoveRange {
     }
 
     @TestCase
-    func removeEndLessThanStartThrows(): Unit {
+    func removeEndLessThanStartNoop(): Unit {
         let h = ArrayList<Int64>([0, 1, 2, 3, 4])
-        let ex = @AssertThrows[IndexOutOfBoundsException](h.remove(2..1))
-        @Expect(ex.message.contains("greater than end"), true)
+        h.remove(2..1)
+        @Expect(h, ArrayList<Int64>([0, 1, 2, 3, 4]))
     }
 
     @TestCase

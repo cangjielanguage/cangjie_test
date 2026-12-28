@@ -44,8 +44,8 @@ public class Test_UdpCommunication {
                 server.sendTo(sender, buf[0..n])
             } finally {
                 server.close()
+                done.dec()
             }
-            done.dec()
         }
         ready.waitUntilZero()
         let port = UInt16(portRef.load())
@@ -85,8 +85,8 @@ public class Test_UdpCommunication {
                 server.sendTo(sender, buf[0..n])
             } finally {
                 server.close()
+                done.dec()
             }
-            done.dec()
         }
         ready.waitUntilZero()
         let port = UInt16(portRef.load())
@@ -165,39 +165,41 @@ public class Test_UdpCommunication {
                 portRef.store(Int64(saPort(server.localAddress)))
                 ready.dec()
                 server.receiveTimeout = Some(Duration.second * 2)
-                let buf1 = Array<Byte>(4, repeat: 0)
+                let buf1 = Array<Byte>(16, repeat: 0)
                 try {
                     let (_, n1) = server.receiveFrom(buf1)
                     firstLen.store(n1)
                 } catch (e: SocketTimeoutException) {
                     firstTimedOut.store(true)
+                } finally {
+                    firstDone.dec()
                 }
-                firstDone.dec()
                 let buf2 = Array<Byte>(16, repeat: 0)
                 let (_, n2) = server.receiveFrom(buf2)
                 secondOk.store(n2 == 5 && buf2[0] == 1 && buf2[4] == 5)
             } finally {
                 server.close()
+                done.dec()
             }
-            done.dec()
         }
         ready.waitUntilZero()
         let port = UInt16(portRef.load())
 
         let client = UdpSocket(bindAt: 0)
         client.bind()
-        var zeroSendOk = true
+        var zeroSendRejected = false
         try {
             client.sendTo(IPSocketAddress("127.0.0.1", port), [])
         } catch (e: SocketException) {
-            zeroSendOk = false
+            zeroSendRejected = true
         }
+        client.sendTo(IPSocketAddress("127.0.0.1", port), [1, 2, 3, 4, 5])
         firstDone.waitUntilZero()
         client.sendTo(IPSocketAddress("127.0.0.1", port), [1, 2, 3, 4, 5])
         done.waitUntilZero()
         serverTask.get()
-        @Expect(zeroSendOk)
-        @Expect(firstLen.load() == 0)
+        @Expect(zeroSendRejected)
+        @Expect(firstLen.load() == 5)
         @Expect(secondOk.load())
         client.close()
     }
@@ -226,8 +228,8 @@ public class Test_UdpCommunication {
                 serverMatch.store(patternOk)
             } finally {
                 server.close()
+                done.dec()
             }
-            done.dec()
         }
         ready.waitUntilZero()
         let port = UInt16(portRef.load())

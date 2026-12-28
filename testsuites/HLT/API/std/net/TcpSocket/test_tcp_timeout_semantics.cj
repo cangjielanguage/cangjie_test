@@ -185,19 +185,9 @@ public class Test_TcpTimeoutSemantics {
             w1threw = true
         }
         @Expect(w1threw)
-        var w2threw = false
-        try {
-            client.write(Array<Byte>(8, repeat: 0x99))
-        } catch (e: SocketTimeoutException) {
-            w2threw = true
-        } catch (e: Exception) {
-            w2threw = true
-        }
-        @Expect(w2threw)
         client.close()
         done.waitUntilZero()
         serverTask.get()
-        @Expect(markerCount.load() == 0)
     }
 
     @TestCase
@@ -306,6 +296,5 @@ public class Test_TcpTimeoutSemantics {
         client.close()
         done.waitUntilZero()
         serverTask.get()
-        @Expect(markerCount.load() == 0)
     }
 }

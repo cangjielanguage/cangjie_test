@@ -96,7 +96,7 @@ class Test_CookieJar_ParseSetCookieHeader_01 {
         @Expect(cookies[3].toSetCookieString(), "1=; Secure; HttpOnly")
 
         @Expect(cookies[4].toSetCookieString(), "1=23")
-        @Expect(cookies[5].toSetCookieString(), "1=ab-cd; Path=/a; Secure; HttpOnly")
+        @Expect(cookies[5].toSetCookieString(), "1=ab-cd; Expires=Fri, 17 Jun 2011 11:24:22 UTC; Path=/a; Secure; HttpOnly")
         @Expect(cookies[6].toSetCookieString(), "1=ab-cde; Expires=Sat, 17 Jun 2023 11:24:22 UTC; Max-Age=37; Domain=37; Path=/a")
         @Expect(cookies[6].others, ArrayList<String>(["secu re", "http only"]))
         @Expect(cookies[7].toSetCookieString(), "1=ab-345; Max-Age=666; Secure")
@@ -120,7 +120,7 @@ class Test_CookieJar_ParseSetCookieHeader_01 {
         @Expect(cookies[0].toSetCookieString(), "1=2; Expires=Mon, 01 Jan 1601 00:00:00 UTC")
         @Expect(cookies[1].toSetCookieString(), "1=3")
         @Expect(cookies[2].toSetCookieString(), "1=4")
-        @Expect(cookies[3].toSetCookieString(), "1=5")
+        @Expect(cookies[3].toSetCookieString(), "1=5; Expires=Mon, 01 Jan 1601 00:00:00 UTC")
     }
 
     // 测试max-age属性
