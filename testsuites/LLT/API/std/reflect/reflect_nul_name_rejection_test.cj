@@ -16,12 +16,14 @@
 
 import std.reflect.*
 
+public class AuditBase {}
+
 @Test
 class ReflectNulNameRejectionTest {
     @TestCase
     func embeddedNulNamesAreRejected(): Unit {
-        let nulType = String.fromUtf8([0x64, 0x65, 0x66, 0x61, 0x75, 0x6C, 0x74, 0x2E, 0x46, 0x6F, 0x6F,
-            0x00, 0x6A, 0x75, 0x6E, 0x6B])
+        let nulType = String.fromUtf8([0x64, 0x65, 0x66, 0x61, 0x75, 0x6C, 0x74, 0x2E, 0x41, 0x75, 0x64,
+            0x69, 0x74, 0x42, 0x61, 0x73, 0x65, 0x00, 0x6A, 0x75, 0x6E, 0x6B])
         @ExpectThrows[InfoNotFoundException](TypeInfo.get(nulType)).getOrThrow()
         @ExpectThrows[InfoNotFoundException](ClassTypeInfo.get(nulType)).getOrThrow()
         @ExpectThrows[InfoNotFoundException](TypeInfo.get("Array\0junk<Int64>")).getOrThrow()
