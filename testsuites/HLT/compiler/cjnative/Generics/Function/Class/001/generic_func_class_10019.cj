@@ -7,8 +7,7 @@
  */
 
 // LEVEL: 0
-// EXEC: %compiler %cmp_opt %f -o %output
-// RUN-EXEC: %run %run_opt %output %run_args
+// ERRCHECK: %compiler %cmp_opt %f -o %output
 
 class A<A> {
     public func A<A>(x: A) where A <: A {
@@ -20,3 +19,4 @@ main() {
     A<Int64>().A(1)
     0
 }
+// ASSERT: scan sema_redefinition
