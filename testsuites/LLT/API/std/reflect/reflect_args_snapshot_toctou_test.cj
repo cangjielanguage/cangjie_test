@@ -10,7 +10,7 @@
 
 /*
  * Test description:
- *      Regression coverage for Hub 1773 / issue 1473: reflective argument
+ *      Regression coverage for issue 1473: reflective argument
  *      validation and native marshalling must use the same snapshot.
  */
 
@@ -74,6 +74,28 @@ func snapVictim(args: Array<Any>, ctor: ConstructorInfo): Unit {
     }
 }
 
+func snapConstructVictim(args: Array<Any>, ti: StructTypeInfo): Unit {
+    while (!snapStop.load()) {
+        try {
+            match (ti.construct(args)) {
+                case w: SnapshotWide =>
+                    if (w.a != 0x1122334455667788 || w.b != 1 || w.c != 2 || w.d != 3 || w.e != 4) {
+                        snapCorrupt.fetchAdd(1)
+                    } else {
+                        snapOk.fetchAdd(1)
+                    }
+                case _ => snapCorrupt.fetchAdd(1)
+            }
+        } catch (_: IllegalTypeException) {
+            ()
+        } catch (_: InfoNotFoundException) {
+            ()
+        } catch (_: Exception) {
+            snapOther.fetchAdd(1)
+        }
+    }
+}
+
 @Test
 class ReflectArgsSnapshotToctouTest {
     @TestCase
@@ -104,8 +126,46 @@ class ReflectArgsSnapshotToctouTest {
         }
         let v1 = spawn { snapVictim(args, ctor) }
         let v2 = spawn { snapVictim(args, ctor) }
-        while (snapOk.load() < 500 && snapCorrupt.load() == 0 && snapOther.load() < 100) {
+        var waited = 0
+        while (snapOk.load() < 500 && snapCorrupt.load() == 0 && snapOther.load() < 100 && waited < 20000) {
             sleep(Duration.millisecond * 5)
+            waited += 5
+        }
+        snapStop.store(true)
+        let _ = writer.get()
+        let _ = v1.get()
+        let _ = v2.get()
+        @Expect(snapCorrupt.load(), 0)
+        @Expect(snapOther.load(), 0)
+        @Expect(snapOk.load() > 0, true)
+    }
+
+    @TestCase
+    func concurrentMutationCannotCorruptStructConstruct(): Unit {
+        snapStop.store(false)
+        snapCorrupt.store(0)
+        snapOk.store(0)
+        snapOther.store(0)
+        let wide = SnapshotWide(0x1122334455667788, 1, 2, 3, 4)
+        let tiny = SnapshotTiny(7)
+        let ti = StructTypeInfo.of<SnapshotWide>()
+        let sanity = (ti.construct(Array<Any>(1, repeat: wide)) as SnapshotWide).getOrThrow()
+        @Expect(sanity.a, 0x1122334455667788)
+        @Expect(sanity.e, 4)
+        let args = Array<Any>(1, repeat: wide)
+        let writer = spawn {
+            var flip = false
+            while (!snapStop.load()) {
+                args[0] = if (flip) { wide } else { tiny }
+                flip = !flip
+            }
+        }
+        let v1 = spawn { snapConstructVictim(args, ti) }
+        let v2 = spawn { snapConstructVictim(args, ti) }
+        var waited = 0
+        while (snapOk.load() < 500 && snapCorrupt.load() == 0 && snapOther.load() < 100 && waited < 20000) {
+            sleep(Duration.millisecond * 5)
+            waited += 5
         }
         snapStop.store(true)
         let _ = writer.get()

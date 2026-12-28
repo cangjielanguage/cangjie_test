@@ -10,7 +10,7 @@
 
 /*
  * Test description:
- *      Regression coverage for Hub 1774 / issue 1474: tuple and enum
+ *      Regression coverage for issue 1474: tuple and enum
  *      reflective construction must use one validated snapshot.
  */
 
@@ -173,8 +173,10 @@ class ReflectTupleEnumSnapshotTest {
         }
         let v1 = spawn { tupleVictim(args, tti) }
         let v2 = spawn { tupleVictim(args, tti) }
-        while (tOk.load() < 500 && tCorrupt.load() == 0 && tOther.load() < 100) {
+        var waited = 0
+        while (tOk.load() < 500 && tCorrupt.load() == 0 && tOther.load() < 100 && waited < 20000) {
             sleep(Duration.millisecond * 5)
+            waited += 5
         }
         tStop.store(true)
         let _ = writer.get()
@@ -213,8 +215,10 @@ class ReflectTupleEnumSnapshotTest {
         }
         let v1 = spawn { enumVictim(args, ctor) }
         let v2 = spawn { enumVictim(args, ctor) }
-        while (tOk.load() < 500 && tCorrupt.load() == 0 && tOther.load() < 100) {
+        var waited = 0
+        while (tOk.load() < 500 && tCorrupt.load() == 0 && tOther.load() < 100 && waited < 20000) {
             sleep(Duration.millisecond * 5)
+            waited += 5
         }
         tStop.store(true)
         let _ = writer.get()
@@ -244,8 +248,10 @@ class ReflectTupleEnumSnapshotTest {
         }
         let v1 = spawn { refTupleVictim(args, tti) }
         let v2 = spawn { refTupleVictim(args, tti) }
-        while (tOk.load() < 500 && tCorrupt.load() == 0 && tOther.load() < 100) {
+        var waited = 0
+        while (tOk.load() < 500 && tCorrupt.load() == 0 && tOther.load() < 100 && waited < 20000) {
             sleep(Duration.millisecond * 5)
+            waited += 5
         }
         tStop.store(true)
         let _ = writer.get()
