@@ -10,6 +10,11 @@
 // EXEC: %compiler %overflow_wrapping %cmp_opt %f -o %output
 // RUN-EXEC-1: %run %run_opt %output %run_args
 
+import std.runtime.blackBox
+
+// Bound the getter recursion while still exercising runtime stack overflow.
+var remaining = 1_000_000
+
 public var var_1701006037709_24 : Int32 = Int32(UInt32(UInt8(Int8(UInt8(47)))))
 public var var_1701006037709_51 : Int64 = Int64(-120)
 public let var_1701006037709_58 : ?Int64 = Option<Int64>.None
@@ -74,7 +79,12 @@ public struct Struct_1701006037709_73 {
     };
     public init(namedParam_1701006037709_865 ! : UInt64, optionalParam_1701006037709_866 ! : () -> Int32 = func_1701006037709_186, namedParam_1701006037709_869 ! : (Int64, Float64) -> Int64, namedParam_1701006037709_873 ! : Int16) { // block id: 874
         let var_1701006037709_884 : Class_1701006037709_880 = Class_1701006037709_880();
-        var_1701006037709_884.var_1701006037709_887[3][4];
+        if (remaining > 0) {
+            let padding = VArray<Int64, $2048>(repeat: 0)
+            remaining--
+            var_1701006037709_884.var_1701006037709_887[3][4];
+            blackBox(padding)
+        }
         (var_1701006037709_1023[7] ?? try (resource = Class_1701006037709_1094()) { // block id: 1075
             var_1701006037709_156;
             var_1701006037709_156;
