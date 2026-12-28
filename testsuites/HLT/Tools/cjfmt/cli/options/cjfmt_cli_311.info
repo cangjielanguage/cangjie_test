@@ -1,0 +1,14 @@
+/*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2026. All rights reserved.
+ * This source file is part of the Cangjie project, licensed under Apache-2.0
+ * with Runtime Library Exception.
+ *
+ * See https://cangjie-lang.cn/pages/LICENSE for license information.
+ */
+
+// LEVEL: 0
+// DEPENDENCE: cli_main_input.cj
+// EXEC: %cp cli_main_input.cj input.cj
+// ERRCHECK: %cjfmt -f input.cj -o missing/cjfmt_cli_311_result.cj
+// ASSERT: scan Cannot resolve output directory: missing
+// EXEC: %diff cli_main_input.cj input.cj
