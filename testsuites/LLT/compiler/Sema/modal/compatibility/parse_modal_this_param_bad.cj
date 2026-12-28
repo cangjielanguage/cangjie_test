@@ -14,4 +14,5 @@ class A {
 
 main() {}
 
-// ASSERT: scan "DiagKind": "parse_local_mode_disabled",
+// ASSERT: scan-2 "DiagKind": "parse_expected_name",
+// ASSERT: scan "Errors": 2,
