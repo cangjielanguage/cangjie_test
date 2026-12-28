@@ -12,10 +12,12 @@ import std.ast.*
 
 main(): Unit {
     let input = quote(
-        try (r = R()) {
-            body()
-        } catch (_: Exception) {
-            caught()
+        try {
+            try (r = R()) {
+                body()
+            } catch (_: Exception) {
+                caught()
+            }
         } handle (_: Ask) {
             handled()
         } finally {

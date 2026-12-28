@@ -4,9 +4,9 @@
 //
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
-// EXEC-PIPE-1: %compiler %enableEH %cmp_opt %f -o %output 2>&1 | compare %f
-// ASSERT: scan err_resource_handle_return.cj:23:5:
-// ASSERT: scan-not :0:0:
+// EXEC: %compiler %enableEH %cmp_opt %f -o %output
+// EXEC-PIPE-0: %run %set_stdx_path %output | compare %f
+// ASSERT: scan-full 9 closed finally\n
 
 import stdx.effect.Command
 
@@ -14,16 +14,18 @@ class Ask <: Command<Int64> {}
 
 class R <: Resource {
     public func isClosed(): Bool { false }
-    public func close(): Unit {}
+    public func close(): Unit { print("closed ") }
 }
 
-func f(): Int64 {
-    try (r = R()) {
-        return 1
+main(): Unit {
+    try {
+        try (r = R()) {
+            let n = perform Ask()
+            print("${n} ")
+        }
     } handle (_: Ask) {
-        resume with 1
+        resume with 9
+    } finally {
+        println("finally")
     }
-    return 2
 }
-
-main() {}

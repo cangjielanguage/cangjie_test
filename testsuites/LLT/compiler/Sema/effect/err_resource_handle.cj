@@ -5,7 +5,8 @@
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
 // ERRCHECK: %compiler %enableEH %cmp_opt %f -o %output %diag_json
-// ASSERT: scan sema_command_handle_type_error
+// ASSERT: scan parse_unexpected_expected_found
+// ASSERT: scan-not sema_command_handle_type_error
 
 class R <: Resource {
     public func isClosed(): Bool { true }
