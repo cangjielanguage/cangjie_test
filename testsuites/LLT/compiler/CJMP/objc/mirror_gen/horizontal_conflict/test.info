@@ -35,7 +35,7 @@ public open foreign class M1 <: A & P1 & P2 /*& P3*/ {
 }
 
 @ObjC
-public open foreign class M2 <: P1 & P2 & P3 {
+public open foreign class M2 <: P1 & P2 /*& P3*/ {
 }
 
 @ObjC
