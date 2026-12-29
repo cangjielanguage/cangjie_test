@@ -30,58 +30,15 @@ main(): Int64 {
     return 0
 }
 
-/* SCAN
-error: generic instantiation 'B<Generics-X, Generics-X>' causes ambiguous function 'foo'
-  ==> interface_default_implemented_func_invalid_6.cj:22:13:
-   | 
-22 |     let x = B<X, X>(a, a)
-   |             ^^^^^^^ 
-   | 
-note: found candidate
-  ==> interface_default_implemented_func_invalid_6.cj:10:10:
-   | 
-10 |     func foo(x: T) {
-   |          ^^^ 
-   | 
-
-error: generic instantiation 'B<Generics-X, Generics-X>' causes ambiguous function 'foo'
-  ==> interface_default_implemented_func_invalid_6.cj:23:13:
-   | 
-23 |     let y = B(a, a)
-   |             ^ 
-   | 
-note: found candidate
-  ==> interface_default_implemented_func_invalid_6.cj:10:10:
-   | 
-10 |     func foo(x: T) {
-   |          ^^^ 
-   | 
-
-error: generic instantiation 'test<Int32>' causes ambiguous function 'foo'
-  ==> interface_default_implemented_func_invalid_6.cj:28:13:
-   | 
-28 |     var a = test(x)
-   |             ^^^^ 
-   | 
-note: found candidate
-  ==> interface_default_implemented_func_invalid_6.cj:10:10:
-   | 
-10 |     func foo(x: T) {
-   |          ^^^ 
-   | 
-
-error: generic instantiation 'test<Int64>' causes ambiguous function 'foo'
-  ==> interface_default_implemented_func_invalid_6.cj:29:13:
-   | 
-29 |     var b = test<Int64>(1)
-   |             ^^^^^^^^^^^ 
-   | 
-note: found candidate
-  ==> interface_default_implemented_func_invalid_6.cj:10:10:
-   | 
-10 |     func foo(x: T) {
-   |          ^^^ 
-   | 
-
-4 errors generated, 4 errors printed.
-*/
+// Both explicit and inferred instantiations repeat I<X> through A<X, X>.
+// ASSERT: scan-2 error: class 'A' inherits or implements duplicate interface 'I'
+// ASSERT: scan-1 error: generic instantiation 'B<Generics-X, Generics-X>' causes ambiguous function 'foo'
+// ASSERT: scan-1 error: generic instantiation 'test<Int32>' causes ambiguous function 'foo'
+// ASSERT: scan-1 error: generic instantiation 'test<Int64>' causes ambiguous function 'foo'
+// ASSERT: scan-2 interface_default_implemented_func_invalid_6.cj:22:13:
+// ASSERT: scan-1 interface_default_implemented_func_invalid_6.cj:23:13:
+// ASSERT: scan-1 interface_default_implemented_func_invalid_6.cj:28:13:
+// ASSERT: scan-1 interface_default_implemented_func_invalid_6.cj:29:13:
+// ASSERT: scan-3 note: found candidate
+// ASSERT: scan-3 interface_default_implemented_func_invalid_6.cj:10:10:
+// ASSERT: scan-1 5 errors generated, 5 errors printed.
