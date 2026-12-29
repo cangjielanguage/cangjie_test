@@ -190,6 +190,7 @@ API/std/net/IPSocketAddress/test_ipsocketaddr_parse_ported.cj
 API/std/net/RawSocket/test_raw_edges_ported.cj
 API/std/net/RawSocket/test_raw_v6_ported.cj
 API/std/net/Socket/test_gc_family_ported.cj
+API/std/net/TcpSocket/test_tcp_gc_semantics_ported.cj
 API/std/net/TcpSocket/test_tcp_mapped_ported.cj
 API/std/net/TcpSocket/test_tcp_reuse_semantics.cj
 API/std/net/TcpSocket/test_tcp_zone_connect.cj

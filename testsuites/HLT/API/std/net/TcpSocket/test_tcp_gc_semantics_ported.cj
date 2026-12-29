@@ -14,6 +14,7 @@ import std.net.*
 import std.sync.*
 import std.time.*
 import std.runtime.*
+import std.fs.*
 
 @When[os == "Windows"]
 foreign {
@@ -33,6 +34,19 @@ func gcHandleCount(): Int64 {
         free(p)
         return if (r != 0) { v } else { -1 }
     }
+}
+
+@When[os != "Windows"]
+func gcHandleCount(): Int64 {
+    try {
+        return Int64(Directory.readFrom("/proc/self/fd").size)
+    } catch (_: Exception) {
+    }
+    try {
+        return Int64(Directory.readFrom("/dev/fd").size)
+    } catch (_: Exception) {
+    }
+    return -1
 }
 
 func saPort(sa: SocketAddress): UInt16 {
