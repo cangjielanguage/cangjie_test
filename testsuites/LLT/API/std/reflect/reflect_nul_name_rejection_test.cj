@@ -10,7 +10,7 @@
 
 /*
  * Test description:
- *      Regression coverage for Hub 1498 / issue 2857: embedded NUL must be
+ *      Regression coverage for issue 2857: embedded NUL must be
  *      rejected before reflection names cross a C-string boundary.
  */
 
@@ -27,7 +27,7 @@ class ReflectNulNameRejectionTest {
         @ExpectThrows[InfoNotFoundException](TypeInfo.get(nulType)).getOrThrow()
         @ExpectThrows[InfoNotFoundException](ClassTypeInfo.get(nulType)).getOrThrow()
         @ExpectThrows[InfoNotFoundException](TypeInfo.get("Array\0junk<Int64>")).getOrThrow()
-        @ExpectThrows[InfoNotFoundException](TypeInfo.get("std.core.std.core.String")).getOrThrow()
+        @ExpectThrows[InfoNotFoundException](TypeInfo.get("std.core.String\0")).getOrThrow()
         @ExpectThrows[InfoNotFoundException](PackageInfo.get("std.core\0safe")).getOrThrow()
         @Expect(TypeInfo.get("Array<Int64>").qualifiedName, "Array<Int64>")
         @Expect(PackageInfo.get("std.core").name, "core")
