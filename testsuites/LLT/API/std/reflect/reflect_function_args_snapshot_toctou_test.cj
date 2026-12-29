@@ -138,7 +138,7 @@ func runFnSnapshotRace(call: (Array<Any>) -> Any, expected: Int64): Unit {
     println("function snapshot stats: ok=${fnSnapOk.load()} corrupt=${fnSnapCorrupt.load()} other=${fnSnapOther.load()}")
     @Expect(fnSnapCorrupt.load(), 0)
     @Expect(fnSnapOther.load(), 0)
-    @Expect(fnSnapOk.load() > 0, true)
+    @Expect(fnSnapOk.load() >= 500, true)
 }
 
 @Test

@@ -138,7 +138,7 @@ class ReflectArgsSnapshotToctouTest {
         println("snapshot stats: ok=${snapOk.load()} corrupt=${snapCorrupt.load()} other=${snapOther.load()}")
         @Expect(snapCorrupt.load(), 0)
         @Expect(snapOther.load(), 0)
-        @Expect(snapOk.load() > 0, true)
+        @Expect(snapOk.load() >= 500, true)
     }
 
     @TestCase
@@ -175,6 +175,6 @@ class ReflectArgsSnapshotToctouTest {
         println("snapshot stats: ok=${snapOk.load()} corrupt=${snapCorrupt.load()} other=${snapOther.load()}")
         @Expect(snapCorrupt.load(), 0)
         @Expect(snapOther.load(), 0)
-        @Expect(snapOk.load() > 0, true)
+        @Expect(snapOk.load() >= 500, true)
     }
 }

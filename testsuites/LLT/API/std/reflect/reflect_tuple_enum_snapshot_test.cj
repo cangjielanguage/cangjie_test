@@ -191,7 +191,7 @@ class ReflectTupleEnumSnapshotTest {
         println("snapshot stats: ok=${tOk.load()} corrupt=${tCorrupt.load()} other=${tOther.load()}")
         @Expect(tCorrupt.load(), 0)
         @Expect(tOther.load(), 0)
-        @Expect(tOk.load() > 0, true)
+        @Expect(tOk.load() >= 500, true)
     }
 
     @TestCase
@@ -234,7 +234,7 @@ class ReflectTupleEnumSnapshotTest {
         println("snapshot stats: ok=${tOk.load()} corrupt=${tCorrupt.load()} other=${tOther.load()}")
         @Expect(tCorrupt.load(), 0)
         @Expect(tOther.load(), 0)
-        @Expect(tOk.load() > 0, true)
+        @Expect(tOk.load() >= 500, true)
     }
 
     @TestCase
@@ -268,6 +268,6 @@ class ReflectTupleEnumSnapshotTest {
         println("snapshot stats: ok=${tOk.load()} corrupt=${tCorrupt.load()} other=${tOther.load()}")
         @Expect(tCorrupt.load(), 0)
         @Expect(tOther.load(), 0)
-        @Expect(tOk.load() > 0, true)
+        @Expect(tOk.load() >= 500, true)
     }
 }
