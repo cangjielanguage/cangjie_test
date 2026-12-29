@@ -345,8 +345,7 @@ func b() {
 
 // 如果枚举构造器已废弃，不会在相关的模式匹配处抛出告警或错误：
 enum E {
-    | @Deprecated
-    A
+    | @Deprecated A
     | B
 }
 
