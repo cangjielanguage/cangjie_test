@@ -5,15 +5,13 @@
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
 // LEVEL: 0
-// Negative: I2/I3-typed parameters stay Invoke even for single impl class A1.
+// Both interface views have the same sole concrete receiver and implementation.
 // DEPENDENCE: ../pick_defination.py
 // EXEC: %compiler %cmp_opt %enableDevirtualization %dumpCHIRDebug -Woff all %n.cj
 // EXEC: %python pick_defination.py default_CHIR/[0-9]*_Devirtualization.chirtxt "Func @_CN7defaultU00000004c4CMQ7TestAllHCNY_2I2ECNY_2I3E" | compare %f
 // RUN-EXEC-PIPE-0: %run main
-// ASSERT: scan Invoke(Class-_CN7defaultU00000004c4CMQ2I2E&->@_CN7defaultU00000004c4CMQ2I12f1Hl
-// ASSERT: scan Invoke(Class-_CN7defaultU00000004c4CMQ2I3E&->@_CN7defaultU00000004c4CMQ2I12f1Hl
-// ASSERT: scan-not Apply(Class-_CN7defaultU00000004c4CMQ2I2E&->@_CN7defaultU00000004c4CMQ2I12f1Hl
-// ASSERT: scan-not Apply(Class-_CN7defaultU00000004c4CMQ2I3E&->@_CN7defaultU00000004c4CMQ2I12f1Hl
+// ASSERT: scan-2 Apply(Class-_CN7defaultU00000004c4CMQ2A1E&->@_CN7defaultU00000004c4CMQ2A12f1Hl
+// ASSERT: scan-not Invoke(
 
 private interface I1 {
     func f1(a: Int64): Int64 {

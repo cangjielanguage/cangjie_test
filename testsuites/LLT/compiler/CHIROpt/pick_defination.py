@@ -70,11 +70,15 @@ def _is_type_decl_line(line: str, kind: str) -> bool:
     return stripped.startswith(f"{kind} ") or stripped.startswith(f"{kind}<")
 
 
-def _find_decl_line(lines, needle: str, kind):
+def _find_decl_line(lines, needle: str, kind, *, regex: bool = False):
     """返回声明所在行号。kind 为 type 时要求是该种类型的定义行，且唯一。"""
     matches: list[int] = []
+    pattern = re.compile(needle) if regex else None
     for i, line in enumerate(lines):
-        if needle not in line:
+        if pattern is not None:
+            if pattern.search(line) is None:
+                continue
+        elif needle not in line:
             continue
         if kind is not None and kind in _TYPE_KINDS and not _is_type_decl_line(line, kind):
             continue
@@ -148,31 +152,31 @@ def _extract_brace_block(lines: list[str], start: int, needle: str, *, same_inde
     raise DefBodyError(f"found {needle}, but closing '}}' not found")
 
 
-def extract_func_body(path: Path, func_name: str) -> str:
+def extract_func_body(path: Path, func_name: str, *, regex: bool = False) -> str:
     """提取 Func <func_name> 声明行到同缩进闭合大括号的完整定义。"""
     lines = path.read_text(encoding="utf-8").splitlines(keepends=True)
     needle = func_name if func_name.startswith("Func ") else f"Func {func_name}"
-    start = _find_decl_line(lines, needle, "func")
+    start = _find_decl_line(lines, needle, "func", regex=regex)
     return _extract_brace_block(lines, start, needle, same_indent_only=True)
 
 
-def extract_type_body(path: Path, query: str) -> str:
+def extract_type_body(path: Path, query: str, *, regex: bool = False) -> str:
     """提取 class/struct/enum/extend 的完整定义（含属性行与嵌套 vtable）。"""
     lines = path.read_text(encoding="utf-8").splitlines(keepends=True)
     # "class @_xxx" / "extend UInt8" / "extend<Generic...> @_xxx"
     kind = next(k for k in _TYPE_KINDS if query.startswith(k))
-    start = _find_decl_line(lines, query, kind)
+    start = _find_decl_line(lines, query, kind, regex=regex)
     return _extract_brace_block(lines, start, query, same_indent_only=False)
 
 
-def extract_def(path: Path, query: str) -> str:
+def extract_def(path: Path, query: str, *, regex: bool = False) -> str:
     """按 query 提取 Func 或 class/struct/enum/extend 定义。"""
     stripped = query.strip()
     head = stripped.split(None, 1)[0] if stripped else ""
     kind_head = head.split("<", 1)[0]
     if kind_head in _TYPE_KINDS:
-        return extract_type_body(path, stripped)
-    return extract_func_body(path, stripped)
+        return extract_type_body(path, stripped, regex=regex)
+    return extract_func_body(path, stripped, regex=regex)
 
 
 if __name__ == "__main__":
@@ -188,6 +192,9 @@ if __name__ == "__main__":
         "func",
         help='定义名，如 Func @_xxx、class @_xxx、struct @_xxx、enum @_xxx、'
         r'extend UInt8；传 WHOLE/./ * 则输出整文件',
+    )
+    parser.add_argument(
+        "--regex", action="store_true", help="将定义选择条件作为正则匹配；类型定义仍须唯一匹配",
     )
     args = parser.parse_args()
 
@@ -216,7 +223,7 @@ if __name__ == "__main__":
         raise SystemExit(0)
 
     try:
-        body = extract_def(paths[0], args.func)
+        body = extract_def(paths[0], args.func, regex=args.regex)
     except LookupError as e:
         print(f"not found in {paths[0]}: {e}")
         raise SystemExit(1)

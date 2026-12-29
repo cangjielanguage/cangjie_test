@@ -8,11 +8,11 @@
 // DEPENDENCE: ../../../pick_defination.py p1
 // EXEC: %compiler %cmp_opt %enableDevirtualization p1/test0.cj %compile_lib_opt -o test0.%middle
 // EXEC: %compiler %cmp_opt %enableDevirtualization %dumpCHIRDebug -Woff all test0.%middle %n.cj
-// Negative: I-typed parameter stays Invoke even when B overrides Foo.
+// The local interface has one concrete implementation, B.Foo.
 // EXEC: %python pick_defination.py default_CHIR/[0-9]*_Devirtualization.chirtxt "Func @_CN7defaultUtest1\$4TestHCNY_1IE" | compare %f
 // RUN-EXEC-PIPE-0: %run main
-// ASSERT: scan Invoke(Class-_CN7defaultUtest1$1IE&->@_CN7defaultUtest1$1I3FooHv
-// ASSERT: scan-not Apply(Class-_CN7defaultUtest1$1IE&->@_CN7defaultUtest1$1I3FooHv
+// ASSERT: scan Apply(Class-_CN7defaultUtest1$1BE&->@_CN7defaultUtest1$1B3FooHv
+// ASSERT: scan-not Invoke(
 
 internal import test0.*
 
