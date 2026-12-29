@@ -1,0 +1,93 @@
+# Copyright (c) Huawei Technologies Co., Ltd. 2025. All rights reserved.
+# This source file is part of the Cangjie project, licensed under Apache-2.0
+# with Runtime Library Exception.
+#
+# See https://cangjie-lang.cn/pages/LICENSE for license information.
+
+# cjc: Option '--sanitize' and '--compile-macro' cannot be enabled together
+# (%cmp_opt expands --sanitize, %cmp_macro expands --compile-macro in one invocation)
+API/std/ast/DiagReport/DiagReport_02/macro_call.cj
+API/std/ast/DiagReport/DiagReport_03/macro_call.cj
+API/std/ast/DiagReport/DiagReport_04/macro_call.cj
+Tools/cjdb/datacom/macro/debuginfo_test1.info
+Tools/cjdb/datacom/macro/debuginfo_test2.info
+Tools/cjdb/datacom/macro/debuginfo_test3.info
+Tools/cjdb/datacom/macro/debuginfo_test4.info
+Tools/cjdb/datacom/macro/debuginfo_test5.info
+Tools/cjdb/datacom/macro/debuginfo_test6.info
+Tools/cjdb/datacom/macro/debuginfo_test7.info
+Tools/cjdb/datacom/macro/debuginfo_test8.info
+compiler/cjnative/MetaProgramming/Macro/InvokeInQuote/002/macro_invoke_in_quote_20018.cj
+# cjc: Option '--sanitize' and '--lto' cannot be enabled together
+# (LTO cases combine --lto=full/thin with %cmp_opt / %sanitizer_options)
+compiler/cjnative/LTO/bc_std_dep/compile_test_001.cj
+compiler/cjnative/LTO/bc_std_dep/compile_test_002.cj
+compiler/cjnative/LTO/bc_std_dep/compile_test_003.cj
+compiler/cjnative/LTO/bc_std_dep/compile_test_004.cj
+compiler/cjnative/LTO/bc_std_dep/compile_test_005.cj
+compiler/cjnative/LTO/bc_std_dep/compile_test_006.cj
+compiler/cjnative/LTO/bc_std_dep/compile_test_007.cj
+compiler/cjnative/LTO/bc_std_dep/compile_test_008.cj
+compiler/cjnative/LTO/disable_reflection/disable_import_class_reflection/full_o0/main.cj
+compiler/cjnative/LTO/disable_reflection/disable_import_class_reflection/full_o2/main.cj
+compiler/cjnative/LTO/disable_reflection/disable_import_class_reflection/thin_o0/main.cj
+compiler/cjnative/LTO/disable_reflection/disable_import_class_reflection/thin_o2/main.cj
+compiler/cjnative/LTO/disable_reflection/disable_import_enum_reflection/full_o0/main.cj
+compiler/cjnative/LTO/disable_reflection/disable_import_enum_reflection/full_o2/main.cj
+compiler/cjnative/LTO/disable_reflection/disable_import_enum_reflection/thin_o0/main.cj
+compiler/cjnative/LTO/disable_reflection/disable_import_enum_reflection/thin_o2/main.cj
+compiler/cjnative/LTO/disable_reflection/disable_import_interface_reflection/full_o2/main.cj
+compiler/cjnative/LTO/disable_reflection/disable_import_interface_reflection/thin_o2/main.cj
+compiler/cjnative/LTO/disable_reflection/disable_import_lib_reflection/full_o0/main.cj
+compiler/cjnative/LTO/disable_reflection/disable_import_lib_reflection/full_o2/main.cj
+compiler/cjnative/LTO/disable_reflection/disable_import_lib_reflection/thin_o0/main.cj
+compiler/cjnative/LTO/disable_reflection/disable_import_lib_reflection/thin_o2/main.cj
+compiler/cjnative/LTO/disable_reflection/disable_import_lib_reflection_control/main.cj
+compiler/cjnative/LTO/disable_reflection/disable_import_lib_reflection_control_thin/main.cj
+compiler/cjnative/LTO/disable_reflection/disable_import_lib_reflection_dylib/main.cj
+compiler/cjnative/LTO/disable_reflection/disable_import_lib_reflection_dylib_control/main.cj
+compiler/cjnative/LTO/disable_reflection/disable_import_lib_reflection_dylib_no_flag/main.cj
+compiler/cjnative/LTO/disable_reflection/disable_import_lib_reflection_dylib_thin/main.cj
+compiler/cjnative/LTO/disable_reflection/disable_import_mixed_reflection/full_o2/main.cj
+compiler/cjnative/LTO/disable_reflection/reflect_link_input/main.cj
+compiler/cjnative/LTO/disable_reflection/reflect_link_input_no_flag/main.cj
+compiler/cjnative/LTO/disable_reflection/reflect_link_input_no_flag_thin/main.cj
+compiler/cjnative/LTO/disable_reflection/reflect_link_input_thin/main.cj
+compiler/cjnative/LTO/disable_reflection/reflect_link_input_transitive/main.cj
+compiler/cjnative/LTO/disable_reflection/reflect_link_input_triple_transitive/main.cj
+compiler/cjnative/LTO/disable_reflection/transitive_dylib_linking/main.cj
+compiler/cjnative/LTO/lto_keep_pkg_visibility/test_001.cj
+compiler/cjnative/LTO/lto_keep_pkg_visibility/test_001_1.cj
+compiler/cjnative/LTO/lto_keep_pkg_visibility/test_001_2.cj
+compiler/cjnative/LTO/lto_keep_pkg_visibility/test_001_3.cj
+compiler/cjnative/LTO/lto_keep_pkg_visibility/test_001_4.cj
+compiler/cjnative/LTO/lto_keep_pkg_visibility/test_001_5.cj
+compiler/cjnative/LTO/lto_keep_pkg_visibility/test_001_6.cj
+compiler/cjnative/LTO/lto_keep_pkg_visibility/test_001_7.cj
+compiler/cjnative/LTO/lto_keep_pkg_visibility/test_002.cj
+compiler/cjnative/LTO/lto_keep_pkg_visibility/test_002_1.cj
+compiler/cjnative/LTO/lto_keep_pkg_visibility/test_002_2.cj
+compiler/cjnative/LTO/lto_keep_pkg_visibility/test_002_3.cj
+compiler/cjnative/LTO/lto_keep_pkg_visibility/test_002_4.cj
+compiler/cjnative/LTO/lto_keep_pkg_visibility/test_003.cj
+compiler/cjnative/LTO/lto_keep_pkg_visibility/test_004.cj
+compiler/cjnative/LTO/lto_keep_pkg_visibility/test_005.cj
+compiler/cjnative/codesize/annotation_outline/lto_full/lto_full.info
+compiler/cjnative/codesize/exception_tail_outline/lto/lto.info
+compiler/cli/Option/apc/apc_lto_full.info
+compiler/cli/Option/apc/apc_lto_thin.info
+compiler/cli/Option/compile_as_exe/compile_as_exe_0.cj
+compiler/cli/Option/compile_as_exe/compile_as_exe_2.cj
+compiler/cli/Option/lto/lto_01/test.cj
+compiler/cli/Option/lto/lto_02/test.cj
+compiler/cli/Option/lto/lto_03/test.cj
+compiler/cli/Option/lto/lto_04/test.cj
+compiler/cli/Option/lto/lto_05/test.cj
+compiler/cli/Option/lto/lto_06/test.cj
+compiler/cli/Option/lto/lto_07/test.cj
+compiler/cli/Option/lto/lto_08/test.cj
+compiler/cli/Option/lto/lto_09n/test.cj
+compiler/cli/Option/lto/lto_10n/test.cj
+compiler/cli/Option/lto/lto_11/test.cj
+compiler/cli/Option/lto/lto_12/test.cj
+compiler/cli/Option/lto/lto_15/test.cj

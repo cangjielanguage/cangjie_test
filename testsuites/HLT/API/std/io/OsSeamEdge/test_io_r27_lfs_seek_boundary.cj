@@ -22,7 +22,7 @@ const LFS_B32: Int64 = 4294967296
 
 @Test
 class TestIoR27LfsSeekBoundary {
-    let p: String = "${getTempDirectory()}\\cjhunt_hlt_lfs_seek.bin"
+    let p: String = "${getTempDirectory().join("cjhunt_hlt_lfs_seek.bin")}"
 
     @BeforeAll
     func setup(): Unit {

@@ -30,7 +30,7 @@
 // EXEC: cd demo && %compiler %compilation_options %extra_options %lto_options %sanitizer_options %mock_options %optimization_options %debug_options --dy-std %compile_dylib_opt mod.cj -o liba.%test_suffix
 // EXEC: cd dlmod_b && %compiler %compilation_options %extra_options %lto_options %sanitizer_options %mock_options %optimization_options %debug_options --dy-std %compile_dylib_opt mod.cj -o libb.%test_suffix
 // EXEC: cd dlmod_c && %compiler %compilation_options %extra_options %lto_options %sanitizer_options %mock_options %optimization_options %debug_options --dy-std %compile_dylib_opt mod.cj -o libc.%test_suffix
-// EXEC: %compiler %cmp_opt --dy-std %f -L . -ldlutils -o %output %cmp_utest_opt
+// EXEC: %compiler %compilation_options %extra_options %lto_options %sanitizer_options %mock_options %optimization_options %debug_options --dy-std %f -L . -ldlutils -o %output %cmp_utest_opt
 // RUN-EXEC: %run %run_opt %output %run_utest_opt %run_args
 
 import std.unittest.*

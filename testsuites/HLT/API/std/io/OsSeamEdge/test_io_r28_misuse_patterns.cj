@@ -32,8 +32,8 @@ func muProbe(body: () -> Unit): String {
 
 @Test
 class TestIoR28MisusePatterns {
-    let pf = "${getTempDirectory()}\\cjhunt_hlt_mu_file.txt"
-    let pf3 = "${getTempDirectory()}\\cjhunt_hlt_mu_m3file.txt"
+    let pf = "${getTempDirectory().join("cjhunt_hlt_mu_file.txt")}"
+    let pf3 = "${getTempDirectory().join("cjhunt_hlt_mu_m3file.txt")}"
 
     @BeforeAll
     func setup(): Unit {
@@ -49,8 +49,8 @@ class TestIoR28MisusePatterns {
     func cleanup(): Unit {
         let _ = removeIfExists(pf)
         let _ = removeIfExists(pf3)
-        let _ = removeIfExists("${getTempDirectory()}\\cjhunt_hlt_mu_bos.txt")
-        let _ = removeIfExists("${getTempDirectory()}\\cjhunt_hlt_mu_sw.txt")
+        let _ = removeIfExists("${getTempDirectory().join("cjhunt_hlt_mu_bos.txt")}")
+        let _ = removeIfExists("${getTempDirectory().join("cjhunt_hlt_mu_sw.txt")}")
     }
 
     @TestCase
@@ -63,7 +63,7 @@ class TestIoR28MisusePatterns {
         }
         @Expect(r1.startsWith("THROW"), true)
         let r2 = muProbe {
-            let dst = File("${getTempDirectory()}\\cjhunt_hlt_mu_bos.txt", OpenMode.ReadWrite)
+            let dst = File("${getTempDirectory().join("cjhunt_hlt_mu_bos.txt")}", OpenMode.ReadWrite)
             let bos = BufferedOutputStream(dst, 4)
             bos.close()
             bos.write(Array<Byte>(0, repeat: UInt8(0)))
@@ -213,7 +213,7 @@ class TestIoR28MisusePatterns {
         }
         @Expect(r1.startsWith("THROW"), true)
         let r2 = muProbe {
-            let f = File("${getTempDirectory()}\\cjhunt_hlt_mu_m7.txt", OpenMode.Write)
+            let f = File("${getTempDirectory().join("cjhunt_hlt_mu_m7.txt")}", OpenMode.Write)
             let _ = f.read(Array<Byte>(4, repeat: UInt8(0)))
             f.close()
         }
@@ -226,12 +226,12 @@ class TestIoR28MisusePatterns {
             f.close()
         }
         @Expect(r3, "NO-THROW")
-        let _ = removeIfExists("${getTempDirectory()}\\cjhunt_hlt_mu_m7.txt")
+        let _ = removeIfExists("${getTempDirectory().join("cjhunt_hlt_mu_m7.txt")}")
     }
 
     @TestCase
     func redBosWriteAfterCloseShouldThrow(): Unit {
-        let dst = File("${getTempDirectory()}\\cjhunt_hlt_mu_bos.txt", OpenMode.ReadWrite)
+        let dst = File("${getTempDirectory().join("cjhunt_hlt_mu_bos.txt")}", OpenMode.ReadWrite)
         let bos = BufferedOutputStream(dst, 8)
         bos.write("AB".toArray())
         bos.flush()
@@ -249,7 +249,7 @@ class TestIoR28MisusePatterns {
 
     @TestCase
     func redSwWriteAfterCloseShouldThrow(): Unit {
-        let dst = File("${getTempDirectory()}\\cjhunt_hlt_mu_sw.txt", OpenMode.ReadWrite)
+        let dst = File("${getTempDirectory().join("cjhunt_hlt_mu_sw.txt")}", OpenMode.ReadWrite)
         let sw = StringWriter(dst)
         sw.write("AB")
         sw.flush()

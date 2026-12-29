@@ -27,9 +27,9 @@ class SvBox {
 
 @Test
 class TestIoR27ShareViolationErrmap {
-    let victim = "${getTempDirectory()}\\cjhunt_hlt_sv_victim.txt"
-    let marker = "${getTempDirectory()}\\cjhunt_hlt_sv_marker.txt"
-    let ps1 = "${getTempDirectory()}\\cjhunt_hlt_sv_holder.ps1"
+    let victim = "${getTempDirectory().join("cjhunt_hlt_sv_victim.txt")}"
+    let marker = "${getTempDirectory().join("cjhunt_hlt_sv_marker.txt")}"
+    let ps1 = "${getTempDirectory().join("cjhunt_hlt_sv_holder.ps1")}"
 
     @BeforeAll
     func setup(): Unit {
@@ -155,7 +155,7 @@ class TestIoR27ShareViolationErrmap {
         @Expect(rmMsg.contains("used by another process"), true)
         var rnThrew = false
         try {
-            rename(victim, to: "${getTempDirectory()}\\cjhunt_hlt_sv_moved.txt")
+            rename(victim, to: "${getTempDirectory().join("cjhunt_hlt_sv_moved.txt")}")
         } catch (e: Exception) {
             rnThrew = true
         }

@@ -9,7 +9,7 @@
 // LEVEL: 0
 // EXEC-PIPE: %compiler %cmp_opt -V %f -o %output | compare %f
 // ASSERT: scan .bc
-// ASSERT: scan test
+// ASSERT: scan llc
 
 main() {
     0

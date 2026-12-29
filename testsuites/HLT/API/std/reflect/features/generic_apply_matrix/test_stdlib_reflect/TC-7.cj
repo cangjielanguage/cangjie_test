@@ -41,7 +41,7 @@ import utils.*
 class TestStdlibReflect {
     @TestCase
     func testCase0(): Unit {
-        @Expect(stdVisibilityBlock(), "OK:env|func info `copy` not found from package `std.core`|func info `max` not found from package `std.math`|type info `Box` not found from package std.core")
+        @Expect(stdVisibilityBlock(), "OK:env|Func info 'copy' not found from package 'std.core'.|Func info 'max' not found from package 'std.math'.|Type info 'Box' not found from package 'std.core'.")
     }
 
 }

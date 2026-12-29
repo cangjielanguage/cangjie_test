@@ -41,7 +41,7 @@ import utils.*
 class TestReflectGet {
     @TestCase
     func testCase0(): Unit {
-        @Expect(msgConstruct(cti(mkGC1()), ["s"]), "Can not find the specified constructor")
+        @Expect(msgConstruct(cti(mkGC1()), ["s"]), "Cannot find the specified constructor.")
     }
 
 }

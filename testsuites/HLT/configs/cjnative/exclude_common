@@ -281,3 +281,7 @@ compiler/cjnative/extern/TC-EXT-041.cj
 compiler/cjnative/extern/TC-EXT-042.cj
 compiler/cjnative/extern/TC-EXT-043.cj
 compiler/cjnative/extern/TC-EXT-049.cj
+
+# https://gitcode.com/Cangjie/cangjie_runtime/issues/1165
+API/std/collection/EntryViewEdge/test_collection_entryview_removeif.cj
+

@@ -21,7 +21,7 @@ import std.unittest.*
 import std.unittest.testmacro.*
 
 func cjrTrace(tag: String, line: String) {
-    let f = File("${getTempDirectory()}\\cjhunt_hlt_cb_${tag}.log", Append)
+    let f = File("${getTempDirectory().join("cjhunt_hlt_cb_${tag}.log")}", Append)
     f.write("${line}\n".toArray())
     f.close()
 }
@@ -39,7 +39,7 @@ func cjrDump(b: Array<Byte>, n: Int64): String {
 }
 
 func cjrReadTrace(tag: String): String {
-    let p = "${getTempDirectory()}\\cjhunt_hlt_cb_${tag}.log"
+    let p = "${getTempDirectory().join("cjhunt_hlt_cb_${tag}.log")}"
     let f = File(p, OpenMode.Read)
     var acc = ArrayList<Byte>()
     while (true) {
@@ -122,10 +122,10 @@ func cjrChildMode(): Bool {
 @Test
 class TestIoR27ConsoleRedirectedStdin {
     static let tmp = getTempDirectory()
-    let fBom = "${getTempDirectory()}\\cjhunt_hlt_cb_bom.bin"
-    let fCrlf = "${getTempDirectory()}\\cjhunt_hlt_cb_crlf.bin"
-    let fGbk = "${getTempDirectory()}\\cjhunt_hlt_cb_gbk.bin"
-    let fBig = "${getTempDirectory()}\\cjhunt_hlt_cb_big.bin"
+    let fBom = "${getTempDirectory().join("cjhunt_hlt_cb_bom.bin")}"
+    let fCrlf = "${getTempDirectory().join("cjhunt_hlt_cb_crlf.bin")}"
+    let fGbk = "${getTempDirectory().join("cjhunt_hlt_cb_gbk.bin")}"
+    let fBig = "${getTempDirectory().join("cjhunt_hlt_cb_big.bin")}"
 
     @BeforeAll
     func setup(): Unit {
@@ -161,7 +161,7 @@ class TestIoR27ConsoleRedirectedStdin {
         }
         for (t in ["raw_c2", "lines_c2", "lines_c6", "lines_c7", "prime_c8", "lines_c3", "raw_c3r",
             "raw_c9a", "raw_c9b"]) {
-            let _ = removeIfExists("${getTempDirectory()}\\cjhunt_hlt_cb_${t}.log")
+            let _ = removeIfExists("${getTempDirectory().join("cjhunt_hlt_cb_${t}.log")}")
         }
     }
 

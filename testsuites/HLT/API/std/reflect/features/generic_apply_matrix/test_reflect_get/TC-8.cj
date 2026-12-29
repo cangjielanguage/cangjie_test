@@ -41,7 +41,7 @@ import utils.*
 class TestReflectGet {
     @TestCase
     func testCase0(): Unit {
-        @Expect(msgGFuncGet(gpkg(), "gNon", [StructTypeInfo.get("std.core.String")]), "func info `gNon` not found from package `upstream`")
+        @Expect(msgGFuncGet(gpkg(), "gNon", [StructTypeInfo.get("std.core.String")]), "Func info 'gNon' not found from package 'upstream'.")
     }
 
 }

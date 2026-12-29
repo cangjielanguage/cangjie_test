@@ -32,7 +32,7 @@ class Test {
             (TypeInfo.of<C1>() as ClassTypeInfo).getOrThrow().construct(r'a', true);
             @Assert(false)
         } catch (e: Exception) {
-            @Expect(e.toString(), "InfoNotFoundException: Can not find the specified constructor")
+            @Expect(e.toString(), "InfoNotFoundException: Cannot find the specified constructor.")
         }
 
         try {

@@ -96,7 +96,7 @@ main(): Int64 {
     let got3 = sizedReadToEnd(d100, 0)
     check("gp3-length-zero-block-loop", got3 == 100, "got=${got3}B")
 
-    let p = "${getTempDirectory()}\\cjhunt_rtl_file.txt"
+    let p = "${getTempDirectory().join("cjhunt_rtl_file.txt")}"
     let fw = File(p, OpenMode.Write)
     fw.write("0123456789".toArray())
     fw.close()

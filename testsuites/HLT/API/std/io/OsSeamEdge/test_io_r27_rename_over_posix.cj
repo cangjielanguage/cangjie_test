@@ -18,8 +18,8 @@ import std.unittest.testmacro.*
 
 @Test
 class TestIoR27RenameOverPosix {
-    let v: String = "${getTempDirectory()}\\cjhunt_hlt_ro_victim.txt"
-    let o: String = "${getTempDirectory()}\\cjhunt_hlt_ro_other.txt"
+    let v: String = "${getTempDirectory().join("cjhunt_hlt_ro_victim.txt")}"
+    let o: String = "${getTempDirectory().join("cjhunt_hlt_ro_other.txt")}"
 
     @BeforeAll
     func setup(): Unit {

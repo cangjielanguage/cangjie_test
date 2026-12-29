@@ -40,7 +40,7 @@ import ranno.*
 class TestRaConstruct {
     @TestCase
     func testCase0(): Unit {
-        @Expect(raConstructMiss(), "InfoNotFoundException: Can not find the specified constructor")
+        @Expect(raConstructMiss(), "InfoNotFoundException: Cannot find the specified constructor.")
     }
 
 }

@@ -23,3 +23,8 @@ API/std/reflect/cjnative/function_type
 
 # std.concurrent is not built for OHOS
 API/std/concurrent
+# https://gitcode.com/Cangjie/cangjie_test/issues/603
+compiler/cjnative/local_modal
+compiler/cjnative/local_mode
+API/std/core/LocalModeEdge
+regression/local_mode

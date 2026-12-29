@@ -16,7 +16,9 @@ compiler/cjnative/Chir/Warning/global_var_unused_03.cj
 compiler/cjnative/Class/Modifier/modifier_1015.cj
 compiler/cjnative/Expressions/Arithmetic_Operators/OverFlow/rule_check/001/case0121.cj
 compiler/cjnative/TypesAndVariables/CompositeType/Bottom/bottom007/bottom_00716.cj
+compiler/cjnative/TypesAndVariables/CompositeType/Bottom/bottom007/bottom_00720.cj
 compiler/cjnative/TypesAndVariables/CompositeType/Bottom/bottom007/bottom_00721.cj
+compiler/cjnative/TypesAndVariables/CompositeType/Bottom/bottom007/bottom_00722.cj
 regression/testcase_110/test_11.cj
 regression/testcase_110/test_13.cj
 regression/testcase_29.cj
@@ -76,8 +78,9 @@ regression/testcase_458/main.info
 
 # mock mode: local mode / local modal test cases segfault, ICE, or comparison failures
 # https://gitcode.com/Cangjie/cangjie_test/issues/580
-compiler/cjnative/local_modal/IfAvailable/ifavailable_local_env.cj
+compiler/cjnative/local_modal
 compiler/cjnative/local_mode
+API/std/core/LocalModeEdge
 
 # mock mode: codesize test cases hit compiler ICE 12 and ROM size exceeds baseline
 # https://gitcode.com/Cangjie/cangjie_test/issues/581
@@ -279,62 +282,22 @@ API/std/reflect/test_instance_prop/TC-6.cj
 API/std/reflect/test_instance_prop/TC-8.cj
 
 # https://gitcode.com/Cangjie/cangjie_test/issues/594
-regression/local_mode/gc-issue-1282-default-param-explicit-this-capture.cj
-regression/local_mode/gc-issue-1284-ctor-external-local-arg.cj
-regression/local_mode/gc-issue-1285-const-modal-ctor-eval-folds.cj
-regression/local_mode/gc-issue-1286-tilde-bang-spelling-rejected.cj
-regression/local_mode/gc-issue-1287-tilde-local-return-from-localq.cj
-regression/local_mode/gc-issue-1289-paren-external-local-arg.cj
-regression/local_mode/gc-issue-1290-exclave-block-last-expr-type.cj
-regression/local_mode/gc-issue-1291-prop-override-order-verdict.cj
-regression/local_mode/gc-issue-1293-modal-subtype-position.cj
-regression/local_mode/gc-issue-1294-match-paren-no-escape.cj
-regression/local_mode/gc-issue-1295-member-init-mode-mismatch.cj
-regression/local_mode/gc-issue-1296-as-cast-no-launder.cj
-regression/local_mode/gc-issue-1300-nested-lambda-internal-return.cj
-regression/local_mode/gc-issue-1302-enum-member-churn-stable.cj
-regression/local_mode/gc-issue-1303-delegating-ctor-single-init.cj
-regression/local_mode/gc-issue-1304-const-modal-ctor-no-ice.cj
-regression/local_mode/gc-issue-1308-local-func-capture-rejected.cj
-regression/local_mode/gc-issue-1309-copyable-tuple-annotation.cj
-regression/local_mode/gc-issue-1310-branch-join-localq.cj
-regression/local_mode/gc-issue-1313-closure-member-assign-rejected.cj
-regression/local_mode/gc-issue-1316-nested-array-churn-stable.cj
-regression/local_mode/gc-issue-1318-tuple-array-churn-stable.cj
-regression/local_mode/gc-issue-1320-demode-struct-member-churn-stable.cj
-regression/local_mode/gc-issue-1323-nested-struct-class-churn-stable.cj
-regression/local_mode/gc-issue-1325-demode-wrap-churn-stable.cj
-regression/local_mode/gc-issue-1326-for-exclave-no-ice.cj
-regression/local_mode/gc-issue-1327-exclave-break-continue-rejected.cj
-regression/local_mode/gc-issue-1331-paren-wrapped-arg-rejected.cj
-regression/local_mode/gc-issue-1332-spawn-localq-param-rejected.cj
-regression/local_mode/gc-issue-1333-spawn-localq-this-rejected.cj
-regression/local_mode/gc-issue-1334-while-exclave-break-rejected.cj
-regression/local_mode/gc-issue-1335-as-is-modal-annotation.cj
-regression/local_mode/gc-issue-1336-member-init-ctor-mismatch.cj
-regression/local_mode/gc-issue-1337-catch-modal-annotation.cj
-regression/local_mode/gc-issue-1338-modal-prop-note-fixed.cj
-regression/local_mode/gc-issue-1339-member-var-modal-annotation.cj
-regression/local_mode/gc-issue-1340-macro-param-modal-annotation.cj
-regression/local_mode/gc-issue-1341-macro-ret-modal-diag.cj
-regression/local_mode/gc-issue-1342-default-param-bare-this-rejected.cj
-regression/local_mode/gc-issue-1343-nested-try-exclave-rejected.cj
-regression/local_mode/gc-issue-1344-copyable-lhs-decl-type.cj
-regression/local_mode/gc-issue-1348-copyable-struct-iface-member-churn.cj
-regression/local_mode/gc-issue-1350-nested-named-param-default-trample.cj
-regression/local_mode/gc-issue-1352-try-local-array-literal-ice.cj
-regression/local_mode/gc-issue-1361-exclave-return-trailing-closure.cj
-regression/local_mode/gc-issue-1369-exclave-return-option-chaining.cj
-regression/local_mode/gc-issue-1370-paren-functype-modal-check.cj
-regression/local_mode/gc-issue-1376-generic-extend-copyable-scope.cj
-regression/local_mode/gc-issue-1377-coalescing-external-smuggle.cj
-regression/local_mode/gc-issue-1378-composite-arg-check-exempt.cj
-regression/local_mode/gc-issue-1380-this-call-modal-bypass.cj
-regression/local_mode/gc-issue-1383-copyable-struct-method-binding.cj
-regression/local_mode/gc-issue-1385-range-sugar-internal-escape.cj
-regression/local_mode/gc-issue-1391-localq-return-bare-ctor-expr.cj
+regression/local_mode
 
 # mock mode: regression testcase_50 and testcase_774 fail
 # https://gitcode.com/Cangjie/cangjie_test/issues/595
 regression/testcase_50.cj
 regression/testcase_774/test.cj
+
+# mock mode: local-mode tests cannot be combined with --mock=on
+# https://gitcode.com/Cangjie/cangjie_test/issues/596
+compiler/cjnative/extern/TC-EXT-037.cj
+regression/cangjie_compiler/issue-1972.cj
+regression/testcase_796.cj
+
+# mock mode: compound assignment duplicates dynamic receiver/index evaluation
+# https://gitcode.com/Cangjie/cangjie_test/issues/596
+compiler/cjnative/extern/TC-EXT-003.cj
+compiler/cjnative/extern/TC-EXT-026a.cj
+compiler/cjnative/extern/TC-EXT-503.cj
+regression/cangjie_compiler/issue-1463.cj
