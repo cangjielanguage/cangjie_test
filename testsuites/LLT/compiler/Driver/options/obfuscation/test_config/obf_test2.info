@@ -7,4 +7,4 @@
 // DEPENDENCE: ./test.cj obf2.cfg
 //  EXEC: cp test.cj %n.cj
 //  ERRCHECK: %compiler %cmp_opt %n.cj --fobf-const --obf-config obf2.cfg -o %output
-// ASSERT: scan Invalid Symbol: 
+// ASSERT: scan Invalid rule in Obfuscator's config file: obf-layout
