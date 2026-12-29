@@ -79,8 +79,8 @@ public class Test_readTimeout {
         }
         try {
             let response = send_request(server)
-        } catch (e: ConnectionException) {
-            @Expect(e.message.contains("socket closed"), true)
+            @Fail("expect read timeout but got response: ${response.status}")
+        } catch (_: SocketException | ConnectionException) {
         }
         server.close()
     }
@@ -97,8 +97,8 @@ public class Test_readTimeout {
         }
         try {
             let response = send_request(server)
-        } catch (e: ConnectionException) {
-            @Expect(e.message.contains("socket closed"), true)
+            @Fail("expect read timeout but got response: ${response.status}")
+        } catch (_: SocketException | ConnectionException) {
         }
         server.close()
     }

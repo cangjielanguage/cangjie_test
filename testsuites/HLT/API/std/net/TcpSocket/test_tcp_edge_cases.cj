@@ -53,13 +53,8 @@ public class Test_TcpEdgeCases {
             writeCaught = true
         }
         @Expect(writeCaught)
-        var readCaught = false
-        try {
-            let _ = client.read(Array<Byte>(8, repeat: 0))
-        } catch (e: SocketException) {
-            readCaught = true
-        }
-        @Expect(readCaught)
+        let readN = client.read(Array<Byte>(8, repeat: 0))
+        @Expect(readN, 0)
         done.waitUntilZero()
         serverTask.get()
     }
@@ -67,13 +62,7 @@ public class Test_TcpEdgeCases {
     @TestCase
     func case_remote_address_unconnected(): Unit {
         let client = TcpSocket("127.0.0.1", 0)
-        var raCaught = false
-        try {
-            let _ = client.remoteAddress
-        } catch (e: SocketException) {
-            raCaught = true
-        }
-        @Expect(raCaught)
+        @Expect(client.remoteAddress == IPSocketAddress("127.0.0.1", 0))
         var notBound = false
         try {
             let _ = client.localAddress

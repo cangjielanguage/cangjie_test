@@ -107,7 +107,6 @@ class Test_tls_session_resume_01 {
                 }
                 @Expect((cert[0] as X509Certificate).getOrThrow().encodeToDer().body.toString() == clientCer[0].encodeToDer().body.toString())
                 // close the connection
-                server.socket.close()
                 server.close()
             }
         }

@@ -48,7 +48,7 @@ class Test_TlsHandshakeResult {
             serverConf.clientIdentityRequired = Required
             serverConf.supportedAlpnProtocols = ["http/1.1", "http/2", "h2"]
             serverConf.supportedCipherSuites = HashMap<TlsVersion, Array<String>>(
-                [(V1_2, ["kits1"]), (V1_3, ["kits1", "kits2"])])
+                [(V1_2, ["TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384"]), (V1_3, ["TLS_AES_256_GCM_SHA384"])])
             var tcpServer = TcpServerSocket(bindAt: 0)
             tcpServer.bind()
             port.store((tcpServer.localAddress as IPSocketAddress)?.port ?? 0)

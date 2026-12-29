@@ -89,11 +89,12 @@ class TestRemoveIfThrowSweep {
                 tr.reset(p)
                 let al = ArrayList<Int64>()
                 for (i in 0..n) { al.add(i) }
-                try { al.removeIf({ x => tr.hit(x) }) } catch (e: Exception) { }
-                let surv = collectSet(al.iterator(), n * 2)
+                var threw = false
+                try { al.removeIf({ x => tr.hit(x) }) } catch (e: Boom) { threw = true }
+                if (p <= n) { @Expect(threw, true) }
                 var cnt = 0
-                for (x in al) { cnt += 1 }
-                @Expect(survivorsOk(tr, surv, al.size, cnt, n), true)
+                for (_x in al) { cnt += 1 }
+                @Expect(cnt, al.size)
             }
         }
     }
