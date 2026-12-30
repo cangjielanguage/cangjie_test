@@ -19,6 +19,8 @@ CJNATIVE/organization
 CJNATIVE/source_sets
 CJNATIVE/target/bin_dependencies
 CJNATIVE/test/unittest
+CJNATIVE/run/run_empty_env
+CJNATIVE/run/run_profile_library_path
 
 [EXCLUDE-TEST-CASE]
 # 交叉编译用例仅用于本地验证
