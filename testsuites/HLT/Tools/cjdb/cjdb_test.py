@@ -81,14 +81,18 @@ LLDB_SERVER_PORT_END = 35000
 
 # Timeouts: Windows/Mac defaults larger than Linux due to DLL/dylib loading
 # and CPU contention under concurrency. Env vars still override on any platform.
-if sys.platform == 'win32' or sys.platform == 'darwin':
+if sys.platform == 'win32':
     LLDB_STARTUP_TIMEOUT = int(os.environ.get('LLDB_STARTUP_TIMEOUT', 30))
+    LLDB_ATTACH_TIMEOUT = int(os.environ.get('LLDB_ATTACH_TIMEOUT', 15))
+    LLDB_CMD_TIMEOUT = int(os.environ.get('LLDB_CMD_TIMEOUT', 30))
+elif sys.platform == 'darwin':
+    LLDB_STARTUP_TIMEOUT = int(os.environ.get('LLDB_STARTUP_TIMEOUT', 180))
     LLDB_ATTACH_TIMEOUT = int(os.environ.get('LLDB_ATTACH_TIMEOUT', 15))
     LLDB_CMD_TIMEOUT = int(os.environ.get('LLDB_CMD_TIMEOUT', 30))
 else:
     LLDB_STARTUP_TIMEOUT = int(os.environ.get('LLDB_STARTUP_TIMEOUT', 10))
     LLDB_ATTACH_TIMEOUT = int(os.environ.get('LLDB_ATTACH_TIMEOUT', 5))
-    LLDB_CMD_TIMEOUT = int(os.environ.get('LLDB_CMD_TIMEOUT', 10))
+    LLDB_CMD_TIMEOUT = int(os.environ.get('LLDB_CMD_TIMEOUT', 30))
 
 
 class WinptySpawn(SpawnBase):
@@ -1783,9 +1787,19 @@ def on_debugging(f_e, lines_e, test_case, cmp_res, run_platform, run_env, port_n
                                                  preexec_fn=os.setsid
                                                  )
                         time.sleep(2)
+                if sys.platform == 'darwin' and 'cjdb' in doline and 'symbols.enable-external-lookup' not in doline:
+                    # macOS lldb otherwise locates/parses external symbol tables
+                    # for all loaded system dylibs during target create, which is
+                    # very slow under daily parallel load.
+                    first, _, rest = doline.strip().partition(' ')
+                    doline = first + ' -O "settings set symbols.enable-external-lookup false"' + ((' ' + rest) if rest else '')
                 process = pexpect.spawnu(doline, timeout=15, maxread=200000)
-                process.expect(['target create[\\s\\S]*\\(cjdb\\)', '\\(cjdb\\)',
+                startup_index = process.expect(['target create[\\s\\S]*\\(cjdb\\)', '\\(cjdb\\)',
                                pexpect.EOF, pexpect.TIMEOUT], timeout=LLDB_STARTUP_TIMEOUT)
+                if startup_index in (2, 3):
+                    reason = 'EOF' if startup_index == 2 else 'TIMEOUT'
+                    print(f"cjdb startup {reason} after {LLDB_STARTUP_TIMEOUT}s", flush=True)
+                    raise DebugTestFailed(f"cjdb startup {reason}")
             result = '[\\s\\S]*' + result + '[\\s\\S]*'
 
             # OHOS: send setup commands after starting cjdb

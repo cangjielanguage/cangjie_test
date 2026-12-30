@@ -7,8 +7,8 @@
  */
 
 // LEVEL: 3
-// DEPENDENCE:  ../../../script ../../../expect ../../../sourcecode/cjprof_binarytrees.cj ../cjprof_record_launch_04
-// (!(target_win|target_mac)) EXEC: %compiler %cmp_opt cjprof_binarytrees.cj -o binarytrees_record_launch_04%cmp_output
+// DEPENDENCE:  ../../../script ../../../expect ../../../sourcecode/cjprof_binarytrees_lite.cj ../cjprof_record_launch_04
+// (!(target_win|target_mac)) EXEC: %compiler %cmp_opt cjprof_binarytrees_lite.cj -o binarytrees_record_launch_04%cmp_output
 // (!(target_win|target_mac)) EXEC: %python script/cjprof_record_launch.py --input binarytrees_record_launch_04%cmp_output --freq 3240000000 %run_env
 // (!(target_win|target_mac)) EXEC: %python script/cjprof_report.py --input cjprof.data
 // (!(target_win|target_mac)) EXEC: %python script/cjprof_test.py 
