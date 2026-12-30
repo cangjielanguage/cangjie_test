@@ -1,0 +1,18 @@
+// Copyright (c) Huawei Technologies Co., Ltd. 2026. All rights reserved.
+// This source file is part of the Cangjie project, licensed under Apache-2.0
+// with Runtime Library Exception.
+//
+// See https://cangjie-lang.cn/pages/LICENSE for license information.
+
+// DEPENDENCE:  ../../cjdb_test.py ../../basecase/expr/%n.cj
+// EXEC: %compiler %cmp_opt -j1 %enableCompileDebug %n.cj -o %n
+// EXEC: python3 cjdb_test.py %n.info %n %run_env
+
+test#
+cjdb,cjdb --no-use-colors dateTime_utc_lower,dateTime_utc_lower
+b,b 14,dateTime_utc_lower.cj:14
+r,r,-> 14
+ ,frame variable before,\(std\.time\.DateTime\) before = <DateTime out of UTC range>
+ ,frame variable first,\(std\.time\.DateTime\) first = -999999999-01-01T00:00:00Z
+ ,frame variable negative,\(std\.time\.DateTime\) negative = -0001-01-02T00:00:00Z
+q,q,
