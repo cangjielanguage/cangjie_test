@@ -33,7 +33,7 @@ Unittest options:
 --show-tags [Bool] - Print tags in text report
 --death-aware [Bool] - Handle abnormal tests exits, e.g. `Process.current.exit(42)`
 --report-path [String] - Path where to create report file
---report-format [String] - Report format ('xml' for tests), ('csv', 'csw-raw', 'html' for benchmarks)
+--report-format [String] - Report format ('xml' for tests), ('csv', 'csv-raw', 'html' for benchmarks)
 --bench [Bool] - Run only benchmarks (tests marked with @Bench)
 --baseline-path [String] - Path of previous benchmark report to which to compare
 --no-progress Disable progress report
