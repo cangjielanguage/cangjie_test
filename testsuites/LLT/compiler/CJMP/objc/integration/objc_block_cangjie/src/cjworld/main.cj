@@ -1,5 +1,6 @@
 package cjworld
 
+import std.runtime.gc
 import std.unittest.*
 import std.unittest.testmacro.*
 
@@ -7,6 +8,11 @@ import objc.lang.*
 
 func times5(arg: Float64): Float64 {
     arg * 5.0
+}
+
+func installCallback(op: NSBlockOperation, calls: Box<Int64>) {
+    let block = ObjCBlock<() -> Unit>({ => calls.value += 1 })
+    op.addExecutionBlock(block)
 }
 
 @Test
@@ -44,7 +50,7 @@ class ObjCBlockTests {
         @Expect(k.mapF(primWithoutCapture), 12.56, delta: 0.00001)
         @Expect(k.mapF(primWithoutCapture), 12.56, delta: 0.00001)
         @Expect(k.mapF(primWithoutCapture), 12.56, delta: 0.00001)
-    
+
         let primFromTopLevel = ObjCBlock<(Float64) -> Float64> (times5)
         @Expect(n.mapF(primFromTopLevel), 5.0, delta: 0.00001)
         @Expect(n.mapF(primFromTopLevel), 5.0, delta: 0.00001)
@@ -62,6 +68,40 @@ class ObjCBlockTests {
         @Expect(n.id(), 1)
         @Expect(n2.id(), 2)
         @Expect(n3.id(), 3)
+    }
+
+    @TestCase
+    func stackBlockSurvivesScope() {
+        let saved = Box<?ObjCBlock<(Float64) -> Float64>>(None)
+        let callback = ObjCBlock<(ObjCBlock<(Float64) -> Float64>) -> CPointer<Unit>>({ block =>
+            saved.value = block
+            unsafe { block.unsafeGetNativeABIPointer() }
+        })
+
+        // Never invoke a pointer that still refers to the expired stack frame.
+        let copied = N().provideStackBlock(callback)
+        @Assert(copied)
+        let block = saved.value.getOrThrow()
+        @Expect(block.call(3.0), 21.0, delta: 0.00001)
+    }
+
+    @TestCase
+    func copiedBlockSurvivesGC() {
+        let op = NSBlockOperation()
+        let calls = Box<Int64>(0)
+
+        installCallback(op, calls)
+
+        // Allow GC to finalize the original Cangjie wrapper
+        // while Foundation still owns its copy.
+        for (_ in 0..3) {
+            gc(heavy: true)
+            sleep(Duration.millisecond * 100)
+        }
+
+        op.start()
+
+        @Expect(calls.value, 1)
     }
 }
 

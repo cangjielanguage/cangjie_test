@@ -16,6 +16,12 @@
 - (double)mapF: (double(^)(double)) f {
     return f(1.0);
 }
+- (bool)provideStackBlock:(void *(^)(double (^)(double)))callback {
+    // Keep ARC from copying the block before it reaches Cangjie.
+    double multiplier = 7.0;
+    double (^__unsafe_unretained block)(double) = ^(double x) { return x * multiplier; };
+    return callback(block) != (__bridge void *)block;
+}
 - (N*)letF: (N*(^)(N*)) f {
     void *blockPointer = (__bridge_retained void *)f;
     printf("\n\nBlock pointer: %p\n\n", blockPointer);

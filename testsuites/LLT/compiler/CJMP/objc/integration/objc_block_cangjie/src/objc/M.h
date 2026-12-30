@@ -14,6 +14,7 @@
 }
 - (id)init;
 - (double)mapF: (double(^)(double)) f;
+- (bool)provideStackBlock:(void *(^)(double (^)(double)))callback;
 - (N*)letF: (N*(^)(N*)) f;
 - (int64_t)id;
 @end

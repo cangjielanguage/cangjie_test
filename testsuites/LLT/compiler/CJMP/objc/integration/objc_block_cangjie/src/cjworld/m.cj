@@ -14,6 +14,16 @@ public open foreign class NSObject {
 }
 
 @ObjC
+public open foreign class NSBlockOperation {
+    public init()
+
+    @ForeignName["addExecutionBlock:"]
+    public open func addExecutionBlock(block: ObjCBlock<() -> Unit>): Unit
+
+    public open func start(): Unit
+}
+
+@ObjC
 public class K <: NSObject {
     public init() {
         super()
@@ -29,6 +39,8 @@ public foreign class N {
     public init()
     @ForeignName["mapF:"]
     public func mapF(f: ObjCBlock<(Float64) -> Float64>): Float64
+    @ForeignName["provideStackBlock:"]
+    public func provideStackBlock(callback: ObjCBlock<(ObjCBlock<(Float64) -> Float64>) -> CPointer<Unit>>): Bool
     @ForeignName["letF:"]
     public func letF(f: ObjCBlock<(N) -> N>): N
     public func id(): Int64
