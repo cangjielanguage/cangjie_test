@@ -1,0 +1,77 @@
+/*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2026. All rights reserved.
+ * This source file is part of the Cangjie project, licensed under Apache-2.0
+ * with Runtime Library Exception.
+ *
+ * See https://cangjie-lang.cn/pages/LICENSE for license information.
+ */
+
+// DEPENDENCE: test.toml test.h
+// EXEC: ObjCInteropGen test.toml
+// EXEC: %cat test.cj | compare %f
+/* SCAN-IN
+@ObjC
+public open foreign class V {
+    protected var x: Int32
+}
+
+@ObjC
+public foreign interface CP {
+    @ForeignGetterName["getClassX"] static mut prop x: ?ObjCId
+}
+
+@ObjC
+public foreign interface CM {
+    static func x(): Unit
+}
+
+@ObjC
+public foreign interface IP {
+    @ForeignGetterName["getInstanceX"] mut prop x: Float64
+}
+
+@ObjC
+public foreign interface IM {
+    func x(): Unit
+}
+
+@ObjC
+public foreign interface OCP {
+}
+
+@ObjC
+public open foreign class OCI {
+}
+
+@ObjC
+public open foreign class M <: V /*& CP & CM & IP & IM*/ {
+}
+
+@ObjC
+public open foreign class MIVP <: V /*& IP*/ & OCP {
+}
+
+@ObjC
+public open foreign class MIPCP <: OCI & IP /*& CP*/ {
+}
+
+@ObjC
+public open foreign class MCMIP <: OCI & CM /*& IP*/ {
+}
+
+@ObjC
+public open foreign class MIMCM <: OCI & IM & CM {
+}
+
+@ObjC
+public open foreign class MIMCP <: OCI & IM /*& CP*/ {
+}
+
+@ObjC
+public open foreign class MCMCP <: OCI & CM /*& CP*/ {
+}
+
+@ObjC
+public open foreign class MIMIP <: OCI & IM /*& IP*/ {
+}
+*/
