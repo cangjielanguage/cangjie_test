@@ -5,8 +5,8 @@
 // See https://cangjie-lang.cn/pages/LICENSE for license information.
 
 // EXEC-PIPE-1: %frontendCompiler %typecheck %noColor %f 2>&1 | compare %f
-// ASSERT: scan-2 arguments type of CFunc must be instantiated with CType
-// ASSERT: scan-1 return type of CFunc must be instantiated with CType
+// ASSERT: scan-2 parameter type of CFunc must be a concrete CType without generic parameters
+// ASSERT: scan-1 return type of CFunc must be a concrete CType without generic parameters
 
 func mkCb<T>(): CFunc<(CPointer<T>) -> CPointer<T>> where T <: CType {
     return { p: CPointer<T> => p }
