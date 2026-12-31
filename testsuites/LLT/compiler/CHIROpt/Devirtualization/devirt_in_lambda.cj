@@ -9,7 +9,7 @@
 // EXEC: %compiler %cmp_opt %enableO2 %enableDevirtualization %dumpCHIRDebug -Woff all %n.cj
 // EXEC: %python pick_defination.py default_CHIR/[0-9]*_Devirtualization.chirtxt "Func @_CN7default6<main>Hv" | compare %f
 // RUN-EXEC-PIPE-0: %run main
-// ASSERT: scan Apply(@_CINat13ArrayIteratorIG_E4nextHv$l
+// ASSERT: regex Apply\([^\n]*->@_CINat13ArrayIteratorIG_E4nextHv\$l
 // ASSERT: scan-not Invoke(@_CINat13ArrayIteratorIG_E4nextHv$l
 
 main() {
