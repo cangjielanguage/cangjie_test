@@ -31,7 +31,7 @@ func check(name: String, ok: Bool, detail: String): Unit {
 }
 
 func tmpC(name: String): String {
-    "${getTempDirectory()}\\cjhunt_cf_${name}"
+    "${getTempDirectory().join("cjhunt_cf_${name}")}"
 }
 
 func drainC(f: File): String {

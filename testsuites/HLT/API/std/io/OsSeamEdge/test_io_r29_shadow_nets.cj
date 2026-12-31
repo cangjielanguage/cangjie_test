@@ -109,8 +109,8 @@ class TestIoR29BosShadowDiff {
 
 @Test
 class TestIoR30StackShadowDiff {
-    let p3 = "${getTempDirectory()}\\cjhunt_hlt_stack_s3.txt"
-    let p4 = "${getTempDirectory()}\\cjhunt_hlt_stack_s4.txt"
+    let p3 = "${getTempDirectory().join("cjhunt_hlt_stack_s3.txt")}"
+    let p4 = "${getTempDirectory().join("cjhunt_hlt_stack_s4.txt")}"
 
     @BeforeAll
     func setup(): Unit {

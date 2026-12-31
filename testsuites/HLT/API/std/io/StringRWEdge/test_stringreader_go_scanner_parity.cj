@@ -126,7 +126,7 @@ class TestStringReaderGoScannerParity {
 
     @TestCase
     func fileFaceTokenMatrix(): Unit {
-        let p = "${getTempDirectory()}\\cjhunt_hlt_gs_lines.txt"
+        let p = "${getTempDirectory().join("cjhunt_hlt_gs_lines.txt")}"
         let fw = File(p, OpenMode.Write)
         fw.write("a\n\nb\r\n".toArray())
         fw.close()
@@ -138,7 +138,7 @@ class TestStringReaderGoScannerParity {
 
     @TestCase
     func fileSeekNewWrapperRereads(): Unit {
-        let p = "${getTempDirectory()}\\cjhunt_hlt_gs_reread.txt"
+        let p = "${getTempDirectory().join("cjhunt_hlt_gs_reread.txt")}"
         let fw = File(p, OpenMode.Write)
         fw.write("a\n\nb\r\n".toArray())
         fw.close()

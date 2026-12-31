@@ -70,7 +70,7 @@ class ResSinkCm <: OutputStream & Resource {
 }
 
 func makeFileReadCm(): File {
-    let p = "${getTempDirectory()}\\cjhunt_cm_hlt.txt"
+    let p = "${getTempDirectory().join("cjhunt_cm_hlt.txt")}"
     let w = File(p, OpenMode.Write)
     w.write("file-close-matrix".toArray())
     w.close()

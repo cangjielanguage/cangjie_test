@@ -197,3 +197,8 @@ Runtime/cjnative/runtime/GC/cjEnableGC
 
 # stdx.contract is not supported on cross-compilation targets
 API/stdx/contract
+# https://gitcode.com/Cangjie/cangjie_test/issues/603
+compiler/cjnative/local_modal
+compiler/cjnative/local_mode
+API/std/core/LocalModeEdge
+regression/local_mode

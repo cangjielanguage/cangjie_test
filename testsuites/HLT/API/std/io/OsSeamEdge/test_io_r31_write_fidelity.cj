@@ -114,7 +114,7 @@ func bytesMatchPrefix(b: ArrayList<Byte>, expect: Array<Byte>): Bool {
 
 @Test
 class TestIoR28WriteFidelity {
-    let pf = "${getTempDirectory()}\\cjhunt_hlt_wf_control.txt"
+    let pf = "${getTempDirectory().join("cjhunt_hlt_wf_control.txt")}"
 
     @BeforeAll
     func setup(): Unit {

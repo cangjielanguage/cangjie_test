@@ -20,7 +20,7 @@ import std.collection.*
 
 
 func tLine(name: String, line: String) {
-    let p = "${getTempDirectory()}\\cjhunt_sppc_${name}.log"
+    let p = "${getTempDirectory().join("cjhunt_sppc_${name}.log")}"
     let f = File(p, Append)
     f.write("${line}\n".toArray())
     f.close()
@@ -81,7 +81,7 @@ func waitQuiet(sub: SubProcess, sec: Int64): String {
 }
 
 func receiptText(): String {
-    let p = "${getTempDirectory()}\\cjhunt_sppc_receipt.log"
+    let p = "${getTempDirectory().join("cjhunt_sppc_receipt.log")}"
     if (!exists(p)) {
         return "NONE"
     }
@@ -102,7 +102,7 @@ func receiptText(): String {
 }
 
 func clearReceipt() {
-    let _ = removeIfExists("${getTempDirectory()}\\cjhunt_sppc_receipt.log")
+    let _ = removeIfExists("${getTempDirectory().join("cjhunt_sppc_receipt.log")}")
 }
 
 func drainAll(s: InputStream, deadline: DateTime): Int64 {
@@ -157,7 +157,7 @@ main(): Int64 {
     }
     let self = argv[0]
 
-    let payloadPath = "${getTempDirectory()}\\cjhunt_sppc_payload.bin"
+    let payloadPath = "${getTempDirectory().join("cjhunt_sppc_payload.bin")}"
     let pw = File(payloadPath, OpenMode.Write)
     var bi = 0
     while (bi < 32) {
@@ -246,7 +246,7 @@ main(): Int64 {
     check("rp1-stdin-pipe-receipt-within-8s", receiptOk,
         "parentWrite=${writeMs}ms receipt=[${receiptSeen}] lastWait=${w5} (oracle: ms-scale like gp1; issue 30)")
 
-    let _ = removeIfExists("${getTempDirectory()}\\cjhunt_sppc_ps_receipt.txt")
+    let _ = removeIfExists("${getTempDirectory().join("cjhunt_sppc_ps_receipt.txt")}")
     let psScript =
         "$s=[Console]::OpenStandardInput(); $buf=New-Object byte[] 4096; $t=0; " +
         "while(($n=$s.Read($buf,0,4096)) -gt 0){$t+=$n}; " +
@@ -266,7 +266,7 @@ main(): Int64 {
     var psOk = false
     var psSeen = "NONE"
     while (DateTime.now() < psDeadline) {
-        let rp = "${getTempDirectory()}\\cjhunt_sppc_ps_receipt.txt"
+        let rp = "${getTempDirectory().join("cjhunt_sppc_ps_receipt.txt")}"
         if (exists(rp)) {
             let rf = File(rp, OpenMode.Read)
             var acc = ArrayList<Byte>()
@@ -293,7 +293,7 @@ main(): Int64 {
     check("rp2-stdin-write-fake-completion-cross-runtime", psOk,
         "parentWrite=${writeMs6}ms psReceipt=[${psSeen}] lastWait=${w6q} (issue 34: write must deliver to the OS pipe)")
 
-    let _ = removeIfExists("${getTempDirectory()}\\cjhunt_sppc_ps_receipt.txt")
+    let _ = removeIfExists("${getTempDirectory().join("cjhunt_sppc_ps_receipt.txt")}")
 
     let _ = removeIfExists(payloadPath)
     println("failures=${failures}")

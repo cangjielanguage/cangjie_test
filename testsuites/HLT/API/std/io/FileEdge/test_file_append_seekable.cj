@@ -22,7 +22,7 @@ func strOfT(b: Array<Byte>): String {
 }
 
 func tmpT(name: String): String {
-    "${getTempDirectory()}\\cjhunt_hlt_${name}"
+    "${getTempDirectory().join("cjhunt_hlt_${name}")}"
 }
 
 func resetT(p: String): Unit {

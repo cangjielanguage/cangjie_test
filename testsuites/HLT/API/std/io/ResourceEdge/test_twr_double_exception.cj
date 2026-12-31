@@ -124,7 +124,7 @@ main(): Int64 {
     let shape6 = classifyT { let _ = r1.read(Array<Byte>(2, repeat: 0)) }
     obs("twr-read-after-failed-close", shape6)
 
-    let p = "${getTempDirectory()}\\cjhunt_twr_ctrl.txt"
+    let p = "${getTempDirectory().join("cjhunt_twr_ctrl.txt")}"
     let w = File(p, OpenMode.Write)
     w.write("ctrl".toArray())
     w.close()

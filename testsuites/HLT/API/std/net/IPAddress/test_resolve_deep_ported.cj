@@ -48,10 +48,13 @@ public class Test_ResolveDeepPorted {
     @TestCase
     func case_localhost_order_lock(): Unit {
         let r = IPAddress.resolve("localhost")
-        @Expect(r.size == 2)
-        if (r.size == 2) {
-            @Expect(r[0] == IPv4Address.parse("127.0.0.1"))
-            @Expect(r[1] == IPv6Address.parse("::1"))
+        @Expect(r.size == 1 || r.size == 2)
+        if (r.size == 1) {
+            // On WSL there would be only IPv4.
+            @Expect(r[0], IPv4Address.parse("127.0.0.1"))
+        } else if (r.size == 2) {
+            @Expect(r[0], IPv4Address.parse("127.0.0.1"))
+            @Expect(r[1], IPv6Address.parse("::1"))
         }
     }
 

@@ -149,3 +149,8 @@ API/std/unittest/xml_package
 
 # https://gitcode.com/Cangjie/cangjie_test/issues/526
 Runtime/cjnative/runtime/GC/cjEnableGC
+# https://gitcode.com/Cangjie/cangjie_test/issues/603
+compiler/cjnative/local_modal
+compiler/cjnative/local_mode
+API/std/core/LocalModeEdge
+regression/local_mode

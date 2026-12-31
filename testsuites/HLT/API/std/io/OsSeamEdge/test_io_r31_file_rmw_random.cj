@@ -21,7 +21,7 @@ import std.unittest.testmacro.*
 
 @Test
 class TestIoR31FileRmwRandom {
-    let p = "${getTempDirectory()}\\cjhunt_hlt_rmw.txt"
+    let p = "${getTempDirectory().join("cjhunt_hlt_rmw.txt")}"
 
     @BeforeAll
     func setup(): Unit {

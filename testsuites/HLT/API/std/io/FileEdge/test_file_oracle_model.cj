@@ -104,7 +104,7 @@ func drainFile16(f: File): Array<Byte> {
 }
 
 func tmpF16(name: String): String {
-    "${getTempDirectory()}\\cjhunt_fm_${name}"
+    "${getTempDirectory().join("cjhunt_fm_${name}")}"
 }
 
 func resetF16(p: String) {

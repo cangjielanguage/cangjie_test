@@ -9,7 +9,7 @@
 // LEVEL: 1
 // DEPENDENCE: A
 // (not Windows)EXEC: cp -r ./A ./'*A'
-// (not Windows)ERRCHECK:  %compiler %cmp_opt %compile_lib_opt ./*A/A.cj -o b.%middle 
+// (not Windows)EXEC-PIPE-1: %compiler %cmp_opt %compile_lib_opt "./*A/A.cj" -o b.%middle 2>&1 | compare %f
 // (not Windows)ASSERT: scan parse_expected_name
 
 import A.*

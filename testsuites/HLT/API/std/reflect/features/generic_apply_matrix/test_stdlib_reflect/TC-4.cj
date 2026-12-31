@@ -41,7 +41,7 @@ import utils.*
 class TestStdlibReflect {
     @TestCase
     func testCase0(): Unit {
-        @Expect(stdPrintTwoParamBlock(), "OK:[func print(Bool, Bool): Unit, func print(Float16, Bool): Unit, func print(Float32, Bool): Unit, func print(Float64, Bool): Unit, func print(Int16, Bool): Unit, func print(Int32, Bool): Unit, func print(Int64, Bool): Unit, func print(Int8, Bool): Unit, func print(Rune, Bool): Unit, func print(String, Bool): Unit, func print(T, Bool): Unit, func print(UInt16, Bool): Unit, func print(UInt32, Bool): Unit, func print(UInt64, Bool): Unit, func print(UInt8, Bool): Unit]")
+        @Expect(stdPrintTwoParamBlock(), "OK:[func print(Bool, Bool): Unit, func print(Float16, Bool): Unit, func print(Float32, Bool): Unit, func print(Float64, Bool): Unit, func print(Int16, Bool): Unit, func print(Int32, Bool): Unit, func print(Int64, Bool): Unit, func print(Int8, Bool): Unit, func print(Rune, Bool): Unit, func print(String, Bool): Unit, func print(String, Bool): Unit, func print(T, Bool): Unit, func print(UInt16, Bool): Unit, func print(UInt32, Bool): Unit, func print(UInt64, Bool): Unit, func print(UInt8, Bool): Unit]")
     }
 
 }

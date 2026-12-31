@@ -24,7 +24,7 @@ func strOfFm(b: Array<Byte>): String {
 }
 
 func tmpFm(name: String): String {
-    "${getTempDirectory()}\\cjhunt_hlt_fm_${name}"
+    "${getTempDirectory().join("cjhunt_hlt_fm_${name}")}"
 }
 
 func resetFm(p: String): Unit {
@@ -191,7 +191,7 @@ class TestFileAppendMultiHandle {
         w.write("KEEP".toArray())
         w.close()
         let r = File(p, OpenMode.Read)
-        let renamed = "${getTempDirectory()}\\cjhunt_hlt_fm_renamed.txt"
+        let renamed = "${getTempDirectory().join("cjhunt_hlt_fm_renamed.txt")}"
         try {
             rename(p, to: renamed)
         } catch (e: Exception) {

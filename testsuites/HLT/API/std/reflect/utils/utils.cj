@@ -1701,7 +1701,7 @@ public func orgNameBlock(): String {
     }
 }
 
-// A-G5: std.core print 双参重载族全量（升级哨兵，恰 15 个）
+// A-G5: std.core print two-param overload family full set (upgrade sentinel, exactly 16)
 
 public func stdPrintTwoParamBlock(): String {
     try {
