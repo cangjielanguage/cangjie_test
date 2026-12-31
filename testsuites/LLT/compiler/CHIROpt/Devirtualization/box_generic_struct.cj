@@ -11,7 +11,7 @@
 // EXEC: %python pick_defination.py default_CHIR/[0-9]*_Devirtualization.chirtxt "Func @_CN7default3useHv" | compare %f
 // RUN-EXEC-PIPE-0: %run main
 // ASSERT: scan Box(
-// ASSERT: regex Apply\([^\n]*->@_CIN7default1SIG_E3fooHv\$l
+// ASSERT: scan Apply(@_CIN7default1SIG_E3fooHv$l
 // ASSERT: scan-not Invoke(Class-_CN7default1IE&->@_CN7default1I3fooHv
 
 interface I {

@@ -11,7 +11,7 @@
 // EXEC: %compiler %cmp_opt %enableDevirtualization --fno-chir-function-inlining %dumpCHIRDebug -Woff all %n.cj
 // EXEC: %python pick_defination.py default_CHIR/[0-9]*_Devirtualization.chirtxt "Func @_CN7default3useHv" | compare %f
 // RUN-EXEC-PIPE-0: %run main
-// ASSERT: regex Apply\([^\n]*->@_CIN7default1R2goIG_HG_\$RN7default1SE
+// ASSERT: scan Apply(@_CIN7default1R2goIG_HG_$RN7default1SE
 // ASSERT: scan-not Invoke(Class-_CN7default6RunnerE&->@_CN7default6Runner2goIG_HG_
 
 interface I {

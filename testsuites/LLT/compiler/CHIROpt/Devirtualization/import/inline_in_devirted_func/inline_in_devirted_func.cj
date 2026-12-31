@@ -10,7 +10,7 @@
 // EXEC: %compiler %cmp_opt %enableO2 %enableDevirtualization %dumpCHIRDebug -Woff all test0.%middle %n.cj
 // EXEC: %python pick_defination.py default_CHIR/[0-9]*_Devirtualization.chirtxt "WHOLE" | compare %f
 // RUN-EXEC-PIPE-0: %run main
-// ASSERT: regex Apply\([^\n]*->@_CIN3pkg1AIG_E1aHv\$l
+// ASSERT: scan Apply(@_CIN3pkg1AIG_E1aHv$l
 // ASSERT: scan-not Invoke(Class-_CN3pkg2IIIG_E<Int64>&->@_CN3pkg2IIIG_E1aHv
 
 import pkg.*

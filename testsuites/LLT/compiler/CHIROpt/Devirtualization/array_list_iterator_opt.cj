@@ -9,7 +9,7 @@
 // EXEC: %compiler %cmp_opt %enableO2 %enableDevirtualization %dumpCHIRDebug -Woff all %n.cj
 // EXEC: %python pick_defination.py default_CHIR/[0-9]*_Devirtualization.chirtxt "Func @_CN7default6<main>Hv" | compare %f
 // RUN-EXEC-PIPE-0: %run main
-// ASSERT: regex Apply\([^\n]*->@_CINac10LinkedListIG_E8iteratorHv\$l
+// ASSERT: scan Apply(@_CINac10LinkedListIG_E8iteratorHv$l
 // ASSERT: scan-not Invoke(@_CINac10LinkedListIG_E8iteratorHv$l
 
 import std.collection.LinkedList
