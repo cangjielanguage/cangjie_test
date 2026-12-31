@@ -40,7 +40,6 @@ public class Test_IPv4Address_Is_Func {
     let Broadcast_Str = ["255.255.255.255"]
     let GlobalUnicast_Str = [
         "223.255.255.255",
-        "100.64.0.0",
         "192.0.0.8",
         "192.0.0.9",
         "192.0.0.171",

@@ -225,11 +225,13 @@ class TestIPAddr {
         @Expect(!IPv4Address(255, 255, 255, 255).isGlobalUnicast())
     }
 
-    // Issue #1657: IPv4-mapped addresses keep IPv6-bit classification (unchanged by this fix).
+    // Issue #2827 (supersedes the #1657 scope note): IPv4-mapped addresses are
+    // classified by their embedded IPv4 address - mapped loopback/private are
+    // not global unicast, mapped public stays global unicast.
     @TestCase
     func case_ipv4MappedUnchanged_01(): Unit {
-        @Expect((IPAddress.parse("::ffff:127.0.0.1") as IPv6Address).getOrThrow().isGlobalUnicast())
-        @Expect((IPAddress.parse("::ffff:10.0.0.1") as IPv6Address).getOrThrow().isGlobalUnicast())
+        @Expect(!(IPAddress.parse("::ffff:127.0.0.1") as IPv6Address).getOrThrow().isGlobalUnicast())
+        @Expect(!(IPAddress.parse("::ffff:10.0.0.1") as IPv6Address).getOrThrow().isGlobalUnicast())
         @Expect((IPAddress.parse("::ffff:8.8.8.8") as IPv6Address).getOrThrow().isGlobalUnicast())
         @Expect(!(IPAddress.parse("::ffff:127.0.0.1") as IPv6Address).getOrThrow().isLoopback())
     }
