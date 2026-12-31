@@ -28,7 +28,7 @@
 // ASSERT: scan [generic_instantiated]
 // ASSERT: scan [noReflectInfo]
 // ASSERT: scan-not [imported]
-// ASSERT: scan-not declaredParent:
+// ASSERT: scan declaredParent:
 
 import std.reflect.*
 
