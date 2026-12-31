@@ -19,7 +19,7 @@
 // EXEC: %compiler %cmp_opt -Oz %f -o %output
 // EXEC: %run %output
 // ASSERT: scan Class-_CN7default4ImplIG_E<Int64>& = ClassStaticCast(
-// ASSERT: regex Apply\([^\n]*->@_CIN7default4ImplIG_E5valueHv\$lCN7default4ImplIG_El
+// ASSERT: scan Apply(@_CIN7default4ImplIG_E5valueHv$lCN7default4ImplIG_El
 // ASSERT: scan-not Invoke(
 // ASSERT: scan-not Generic-
 

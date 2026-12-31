@@ -17,7 +17,7 @@
 // ASSERT_FROZEN: scan [generic_instantiated]
 // ASSERT_FROZEN: scan [noReflectInfo]
 // ASSERT_FROZEN: scan-not [imported]
-// ASSERT_FROZEN: scan declaredParent:
+// ASSERT_FROZEN: scan-not declaredParent:
 
 package reflclient
 

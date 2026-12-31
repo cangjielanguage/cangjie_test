@@ -9,7 +9,7 @@
 // EXEC: %compiler %cmp_opt %enableDevirtualization %dumpCHIRDebug -Woff all %n.cj
 // EXEC: %python pick_defination.py default_CHIR/[0-9]*_Devirtualization.chirtxt "Func @_CN7default6<main>Hv" | compare %f
 // RUN-EXEC-PIPE-0: %run main
-// ASSERT: regex Apply\([^\n]*->@_CIN7default2BBIG_E3fooHv\$l
+// ASSERT: scan Apply(@_CIN7default2BBIG_E3fooHv$l
 // ASSERT: scan-not Invoke(@_CIN7default2BBIG_E3fooHv$l
 
 open class AA<T> {

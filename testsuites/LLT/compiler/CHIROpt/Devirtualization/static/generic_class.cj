@@ -10,7 +10,7 @@
 // EXEC: %compiler %cmp_opt %enableO2 %enableDevirtualization %dumpCHIRDebug -Woff all %n.cj
 // EXEC: %python pick_defination.py default_CHIR/[0-9]*_Devirtualization.chirtxt "WHOLE" | compare %f
 // RUN-EXEC-PIPE-0: %run main
-// ASSERT: regex Apply\([^\n]*->@_CIN7default2A1IG_E3fooHv\$b
+// ASSERT: scan Apply(@_CIN7default2A1IG_E3fooHv$b
 // ASSERT: scan InvokeStatic(This&->@_CN7default1A3fooHv
 // ASSERT: scan-not InvokeStatic(Class-_CN7default2A1IG_E<Bool>&->@_CN7default1A3fooHv
 
